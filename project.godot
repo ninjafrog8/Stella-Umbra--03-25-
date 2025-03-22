@@ -27,6 +27,10 @@ window/size/initial_position_type=3
 window/stretch/mode="viewport"
 window/stretch/aspect="keep_height"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/MagicMacros/plugin.cfg", "res://addons/script-ide/addons/script-ide/plugin.cfg")
+
 [input]
 
 left={
