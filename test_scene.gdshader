@@ -1,13 +1,18 @@
 shader_type canvas_item;
 
-
+uniform float IDK;
 
 void vertex() {
-	// Called for every vertex the material is visible on.
+	VERTEX += vec2(sin(TIME) * 20.0, cos(TIME) * 20.0);
 }
 
 void fragment() {
-	// Called for every pixel the material is visible on.
+	if (COLOR.w > 0.1) {
+		COLOR = vec4(UV.x, UV.y, 0.5, (sin(TIME * 4.0) + UV.x + UV.y) / 3.0);
+	}
+	else {
+		COLOR = vec4(0.4, 0.6, 0.9, 0.2);
+	}
 }
 
 //void light() {
