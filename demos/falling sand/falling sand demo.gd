@@ -8,7 +8,8 @@ var pixels : Array[Pixel] = []
 
 const GRAVITY := 9.8
 
-var shape : Shape2D = RectangleShape2D
+var shape : Shape2D = RectangleShape2D.new()
+
 
 class Pixel:
 	var pos : Vector2
