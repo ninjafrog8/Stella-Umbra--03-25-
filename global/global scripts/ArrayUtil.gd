@@ -60,6 +60,14 @@ static func iterate_extend(list : Array[Variant], function : Callable):
 	var out = iterate(list, function)
 	return multidimensial_to_linear(out)
 
+static func iterate_until_true(list : Array[Variant], function : Callable) -> bool:
+	var i = 0
+	for item in list:
+		if function.call(item, i):
+			return true
+		i += 1
+	return false
+
 static func multidimensial_to_linear(array : Array[Array]) -> Array:
 	var linear = []
 	for row in array:
