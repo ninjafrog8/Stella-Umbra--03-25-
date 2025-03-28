@@ -1,7 +1,7 @@
 extends Object
 class_name ArrayUtil
 
-static func get_siblings_of_multi(array : Array[Array], target : Variant):
+static func get_siblings_of_multi(array : Array, target : Variant):
 	var siblings = []
 	for group in array:
 		if target in group:
@@ -12,7 +12,7 @@ static func get_siblings_of_multi(array : Array[Array], target : Variant):
 	return siblings
 
 
-static func create_grid(width : int, height : int, value : Variant) -> Array[Array]:
+static func create_grid(width : int, height : int, value : Variant) -> Array:
 	var grid = []
 	for y in range(height):
 		var row = []
@@ -21,10 +21,10 @@ static func create_grid(width : int, height : int, value : Variant) -> Array[Arr
 		grid.append(row)
 	return grid
 
-static func create_square_grid(size : int, value : Variant) -> Array[Array]:
+static func create_square_grid(size : int, value : Variant) -> Array:
 	return create_grid(size, size, value)
 
-static func access_grid_at(grid : Array[Array], pos : Vector2i, fail_value : Variant = null) -> Variant:
+static func access_grid_at(grid : Array, pos : Vector2i, fail_value : Variant = null) -> Variant:
 	var x = pos.x
 	var y = pos.y
 	
@@ -35,7 +35,7 @@ static func access_grid_at(grid : Array[Array], pos : Vector2i, fail_value : Var
 	return grid[y][x]
 
 ## Set the value of a grid at a given position, returns 1 if successful, 0 if not
-static func set_grid_at(grid : Array[Array], pos : Vector2i, value : Variant):
+static func set_grid_at(grid : Array, pos : Vector2i, value : Variant):
 	var x = pos.x
 	var y = pos.y
 	
@@ -68,7 +68,7 @@ static func iterate_until_true(list : Array[Variant], function : Callable) -> bo
 		i += 1
 	return false
 
-static func multidimensial_to_linear(array : Array[Array]) -> Array:
+static func multidimensial_to_linear(array : Array) -> Array:
 	var linear = []
 	for row in array:
 		for item in row:
