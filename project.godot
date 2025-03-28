@@ -100,6 +100,15 @@ reverse_rotate={
 2d_physics/layer_5="build layer 2"
 2d_physics/layer_6="build layer 3"
 
+[physics]
+
+common/physics_ticks_per_second=240
+common/max_physics_steps_per_frame=32
+2d/solver/solver_iterations=256
+2d/solver/contact_recycle_radius=0.5
+2d/solver/contact_max_separation=0.1
+2d/solver/contact_max_allowed_penetration=0.01
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0

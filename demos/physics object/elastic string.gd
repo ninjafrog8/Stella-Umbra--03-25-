@@ -19,12 +19,18 @@ func _ready():
 
 func _physics_process(_delta):
 	var dif : Vector2 = diff()
+	var l = dif.length()
 	var n = dif.normalized()
 	var start = START_BODY.global_position + (n * radius)
 	var end = END_BODY.global_position + (-n * radius)
 	apply(n, start, end)
 
 	rotated.rotate(-10 * _delta)
+
+	LINE.points[0] = START_BODY.global_position
+	LINE.points[1] = END_BODY.global_position 
+	LINE.width = (length / l) * radius * 1.9
+
 
 func diff() -> Vector2:
 	return END_BODY.global_position - START_BODY.global_position
@@ -42,5 +48,3 @@ func apply(normal : Vector2, start : Vector2, end : Vector2) -> void:
 	START_BODY.apply_force(normal * force, start) 
 	END_BODY.apply_force(-normal * force, end)
 
-	LINE.points[0] = start
-	LINE.points[1] = end 
