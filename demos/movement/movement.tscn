@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://5s233e8xmmoo"]
+
+[ext_resource type="PackedScene" uid="uid://b4aethifayxrp" path="res://demos/movement/player.tscn" id="1_h6wwy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_siesg"]
+size = Vector2(2000, 20)
+
+[node name="Movement" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_siesg")
+
+[node name="Player" parent="." instance=ExtResource("1_h6wwy")]
