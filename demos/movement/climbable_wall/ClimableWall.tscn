@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://cpw0isi1tb0j8"]
+
+[ext_resource type="Script" uid="uid://bcfsaim4q2wv1" path="res://demos/movement/climbable_wall/climable_wall.gd" id="1_aul0o"]
+
+[node name="ClimableWall" type="StaticBody2D"]
+script = ExtResource("1_aul0o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+debug_color = Color(0.795546, 0.0623058, 1, 0.42)
