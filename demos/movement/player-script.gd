@@ -18,7 +18,7 @@ func _physics_process(_delta: float) -> void:
 		direction.x += 1
 	if Input.is_action_pressed("left"):
 		direction.x -= 1
-	if Input.is_action_just_pressed("down"):
+	if Input.is_action_pressed("down"):
 		direction.y += 1
 	if Input.is_action_pressed("up"):
 		direction.y -= 1
@@ -37,16 +37,23 @@ func _physics_process(_delta: float) -> void:
 			
 	if is_on_floor():
 		unapplied_velocity.y = 0
-	elif not(is_on_floor()):
+	elif not(get_slide_collision_count() > 0):
 		unapplied_velocity.y += gravity * _delta * 120
 		
 	if is_on_floor() and Input.is_action_just_pressed("jump"):
 		unapplied_velocity.y = -jump_speed
 
 	if is_on_wall():
+		var climbable = false
+		
 		for i in range(get_slide_collision_count()):
 			if get_slide_collision(i).get_collider() is ClimbableWall:
-				unapplied_velocity = lerp(unapplied_velocity.y, direction.y * jump_speed * 0.1, _delta * 60)
+				climbable = true
+				break
+		if climbable:	
+			unapplied_velocity.y = lerp(unapplied_velocity.y, direction.y * jump_speed * 0.2, _delta * 60)
+		if not(climbable):
+			unapplied_velocity.y = 100
 		
 	if is_on_wall() and Input.is_action_just_pressed("jump"):
 		var new = ((get_wall_normal() + Vector2.UP)/ 2.0)
