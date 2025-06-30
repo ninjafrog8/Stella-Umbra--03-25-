@@ -18,6 +18,7 @@ config/features=PackedStringArray("4.4", "Forward Plus")
 [autoload]
 
 Signals="*res://global/autoload scripts/signals.gd"
+PlayerState="*res://global/autoload scripts/player_state.gd"
 
 [debug]
 

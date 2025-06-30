@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://b4aethifayxrp"]
+[gd_scene load_steps=4 format=3 uid="uid://b4aethifayxrp"]
 
 [ext_resource type="Script" uid="uid://biod6qsv1ofeg" path="res://demos/movement/player-script.gd" id="1_1r1i2"]
+[ext_resource type="Script" uid="uid://odrbyk4m65eg" path="res://demos/movement/climbing/vault wall/vault_raycast.gd" id="2_u7ppn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f6l6u"]
 radius = 30.0
@@ -12,3 +13,15 @@ script = ExtResource("1_1r1i2")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -60)
 shape = SubResource("CapsuleShape2D_f6l6u")
+
+[node name="Node" type="Node2D" parent="."]
+
+[node name="ledge-out" type="RayCast2D" parent="Node"]
+position = Vector2(90, -240)
+target_position = Vector2(0, 240)
+script = ExtResource("2_u7ppn")
+
+[node name="ledge-in" type="RayCast2D" parent="Node"]
+position = Vector2(30, -240)
+target_position = Vector2(0, 240)
+script = ExtResource("2_u7ppn")
