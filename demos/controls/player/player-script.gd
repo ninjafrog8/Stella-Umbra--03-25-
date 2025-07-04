@@ -6,7 +6,8 @@ class_name Player
 @export var gravity: float = 100
 
 @onready var ledge_vault = LedgeVault.new(self)
-var record_acceleration = RecordAcceleration.new(self)
+@onready var record_acceleration = RecordAcceleration.new(self)
+@onready var handle_interaction = HandleInteraction.new(self)
 
 func _ready():
 	pass
@@ -18,6 +19,7 @@ func _physics_process(_delta: float) -> void:
 	input_and_movement(_delta)
 	ledge_vault.process()
 	PushRigidbody.process(self)
+	handle_interaction.process(self)
 	
 func input_and_movement(_delta: float) -> void:
 	var direction = PlayerState.process_input_direction()
@@ -128,7 +130,6 @@ class PushRigidbody:
 		var body = collision.get_collider()
 		if body is RigidBody2D:
 			body.apply_central_force(collision.get_normal() * -200)
-			print(player.velocity)
 
 class RecordAcceleration:
 	var last_velocity := Vector2.ZERO
@@ -141,3 +142,29 @@ class RecordAcceleration:
 	func process(delta):
 		acceleration = (body.linear_velocity - last_velocity) / delta
 		last_velocity = body.linear_velocity
+
+class HandleInteraction:
+	var player : Player
+	var interactables = []
+	
+	func on_interactable(position, interactable):
+		interactables.append([position, interactable])
+		
+	func _init(player_parent):
+		player = player_parent
+		setup(player)
+	
+	func setup(player: Player):
+		Signals.interaction.connect(on_interactable)
+	
+	func process(player: Player):
+		var out = RandomUtil.find_closest(player.get_global_mouse_position(), interactables, func(x, _i): return x[0])
+		
+		var closest = out[0]
+		var closest_distance = out[1]
+		
+		if closest_distance < 50:
+			closest[1].modulate = Color.RED
+		
+		interactables = []
+		

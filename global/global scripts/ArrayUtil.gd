@@ -48,7 +48,7 @@ static func set_grid_at(grid : Array, pos : Vector2i, value : Variant):
 
 
 ## Passes in the value and index as it iterates over the array
-static func iterate(list : Array[Variant], function : Callable):
+static func iterate(list, function : Callable):
 	var output_list = []
 
 	for i in range(list.size()):
