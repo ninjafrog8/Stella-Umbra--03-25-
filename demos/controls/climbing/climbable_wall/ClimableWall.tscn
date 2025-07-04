@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://cpw0isi1tb0j8"]
 
-[ext_resource type="Script" uid="uid://bcfsaim4q2wv1" path="res://demos/movement/climbing/climbable_wall/climable_wall.gd" id="1_aul0o"]
+[ext_resource type="Script" uid="uid://bcfsaim4q2wv1" path="res://demos/controls/climbing/climbable_wall/climable_wall.gd" id="1_aul0o"]
 
 [node name="ClimableWall" type="StaticBody2D"]
 script = ExtResource("1_aul0o")

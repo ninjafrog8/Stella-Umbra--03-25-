@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://b4aethifayxrp"]
 
-[ext_resource type="Script" uid="uid://biod6qsv1ofeg" path="res://demos/movement/player-script.gd" id="1_1r1i2"]
-[ext_resource type="Script" uid="uid://odrbyk4m65eg" path="res://demos/movement/climbing/vault wall/vault_raycast.gd" id="2_u7ppn"]
+[ext_resource type="Script" uid="uid://biod6qsv1ofeg" path="res://demos/controls/player-script.gd" id="1_1r1i2"]
+[ext_resource type="Script" uid="uid://odrbyk4m65eg" path="res://demos/controls/climbing/vault wall/vault_raycast.gd" id="2_u7ppn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f6l6u"]
 radius = 30.0
