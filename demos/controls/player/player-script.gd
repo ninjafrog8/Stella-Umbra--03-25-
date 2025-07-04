@@ -41,13 +41,15 @@ class TimeoutProperty:
 		
 	func _await_deactive():
 		var id = highest_id + 1
+		highest_id = id
 		
 		while elapsed < TIMEOUT_TIME and is_active:
 			if id < highest_id:
 				return
 				
 			elapsed += ANY_NODE.get_process_delta_time()
-			await ANY_NODE.get_tree().process_frame
+			if is_instance_valid(ANY_NODE):
+				await ANY_NODE.get_tree().process_frame
 			## prevent parallel
 			
 		deactivate()
@@ -85,8 +87,8 @@ class HandleMovement:
 	func _init(parent_):
 		player = parent_
 		
-		jump_buffer = TimeoutProperty.new(1.0, player)
-		coyote_time = CoyoteTimeTimeout.new(1.0, player)
+		jump_buffer = TimeoutProperty.new(0.05, player)
+		coyote_time = CoyoteTimeTimeout.new(0.1, player)
 	
 	func process(_delta : float) -> void:
 		input_and_movement(_delta)
@@ -98,19 +100,27 @@ class HandleMovement:
 		## TIMEOUT PROPERTIES
 		if Input.is_action_just_pressed("jump"):
 			jump_buffer.activate()
-			
+				
 		if p.is_on_floor():
 			coyote_time.activate(coyote_time.Surface.FLOOR)
-		if p.is_on_wall():
+		elif p.is_on_wall():
 			coyote_time.activate(coyote_time.Surface.WALL)
+			
 			
 		## x input
 		if direction.x != 0:
-			if p.is_on_floor() or p.is_on_wall():
-				calculated_velocity.x = lerp(calculated_velocity.x, direction.x * speed * _delta * 120, _delta * 30)
-			else:
-				calculated_velocity.x = lerp(calculated_velocity.x, direction.x * speed * _delta * 120, _delta * 2)
-
+			var friction = 1 if p.is_on_floor() or p.is_on_wall() else 0.33
+			var multiplicand := 1.0
+			var weight := 1.0
+			
+			if Input.is_action_pressed("run") == false:
+				multiplicand = 0.5
+				weight = 0.75
+			
+			var target = direction.x * speed * multiplicand * 0.7
+			calculated_velocity.x = RandomUtil.smooth_lerp_by_duration(calculated_velocity.x, target, 1.0 / (weight * friction), _delta)	
+			#calculated_velocity.x = RandomUtil.smooth_lerp(calculated_velocity.x, direction.x * speed * max, weight, _delta)
+		
 		else: ## no x input
 			if p.is_on_floor(): #incorrect
 				calculated_velocity.x = lerp(calculated_velocity.x, 0.0, _delta * 45)
@@ -126,6 +136,7 @@ class HandleMovement:
 		if coyote_time.was_floor() and jump_buffer.is_active:
 			calculated_velocity.y = -jump_speed
 			jump_buffer.deactivate()
+			coyote_time.deactivate()
 			
 		if Input.is_action_just_released("jump"):
 			calculated_velocity.y *= 0.7
@@ -146,6 +157,7 @@ class HandleMovement:
 		if coyote_time.was_wall() and jump_buffer.is_active:
 			var new = ((p.get_wall_normal() + Vector2.UP)/ 2.0)
 			jump_buffer.deactivate()
+			coyote_time.deactivate()
 			
 			calculated_velocity.y = new.y * jump_speed
 			calculated_velocity.x = new.x * speed

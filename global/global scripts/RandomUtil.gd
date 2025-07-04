@@ -35,3 +35,18 @@ static func find_closest(target : Vector2, array, access : Variant = null):
 			closest_distance = d
 			
 	return [(array[closest_index] if closest_index != null else null), closest_pos, closest_distance]
+
+static func smooth_lerp(current : float, target : float, sharpness : float, delta : float):
+	return lerp(current, target, 1.0 - pow(sharpness, delta))
+	
+## var speed = -log(1.0 - percent) / duration  
+## So if you want to reach 99% of the target in 0.5 seconds, use speed ≈ 9.21
+static func formula_smooth_lerp(current : float, target : float, speed : float, delta : float):
+	return lerp(current, target, 1.0 - exp(-speed * delta))
+	
+static func smooth_lerp_by_duration(current: float, target: float, duration: float, delta: float, percent: float = 0.99) -> float:
+	if duration <= 0.0:
+		return target  # snap instantly if duration is zero or negative
+	var speed = -log(1.0 - percent) / duration
+	
+	return formula_smooth_lerp(current, target, speed, delta)
