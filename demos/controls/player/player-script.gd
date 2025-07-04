@@ -18,32 +18,100 @@ func _physics_process(_delta: float) -> void:
 	PushRigidbody.process(self)
 	handle_interaction.process(self)
 
+class TimeoutProperty:
+	var TIMEOUT_TIME : float
+	var is_active : bool = false
+	var data : Variant
+	var ANY_NODE : Node
+	var elapsed := -1.0
+	
+	var highest_id = 0.0
+	
+	func _init(timeout : float, any_node : Node):
+		TIMEOUT_TIME = timeout
+		ANY_NODE = any_node
+		
+		deactivate()
+		
+	func activate(data_ = null):
+		elapsed = 0.0
+		is_active = true
+		data = data_
+		await _await_deactive()
+		
+	func _await_deactive():
+		var id = highest_id + 1
+		
+		while elapsed < TIMEOUT_TIME and is_active:
+			if id < highest_id:
+				return
+				
+			elapsed += ANY_NODE.get_process_delta_time()
+			await ANY_NODE.get_tree().process_frame
+			## prevent parallel
+			
+		deactivate()
+		
+	func deactivate():
+		elapsed = -1.0
+		is_active = false
+		data = null
+		
+class CoyoteTimeTimeout extends TimeoutProperty:
+	enum Surface { NONE, FLOOR, WALL }
+		
+	func deactivate():
+		super()
+		data = Surface.NONE
+		
+	func was_wall():
+		return is_active and data == Surface.WALL	
+			
+	func was_floor():
+		return is_active and data == Surface.FLOOR
+		
 class HandleMovement:
 	
 	@export var speed: float = 2000.0
-	@export var jump_speed: float = 2000.0
-	@export var gravity: float = 100
+	@export var jump_speed: float = 1300.0
+	@export var gravity: float = 50
 	var player : Player
+	
+	var jump_buffer : TimeoutProperty = null
+	var coyote_time : CoyoteTimeTimeout = null
 	
 	var calculated_velocity := Vector2.ZERO
 	
 	func _init(parent_):
 		player = parent_
+		
+		jump_buffer = TimeoutProperty.new(1.0, player)
+		coyote_time = CoyoteTimeTimeout.new(1.0, player)
 	
 	func process(_delta : float) -> void:
 		input_and_movement(_delta)
-
+		
 	func input_and_movement(_delta: float) -> void:
 		var direction = PlayerState.process_input_direction()
 		var p = player
+		
+		## TIMEOUT PROPERTIES
+		if Input.is_action_just_pressed("jump"):
+			jump_buffer.activate()
 			
+		if p.is_on_floor():
+			coyote_time.activate(coyote_time.Surface.FLOOR)
+		if p.is_on_wall():
+			coyote_time.activate(coyote_time.Surface.WALL)
+			
+		## x input
 		if direction.x != 0:
-			if p.is_on_floor():
+			if p.is_on_floor() or p.is_on_wall():
 				calculated_velocity.x = lerp(calculated_velocity.x, direction.x * speed * _delta * 120, _delta * 30)
 			else:
 				calculated_velocity.x = lerp(calculated_velocity.x, direction.x * speed * _delta * 120, _delta * 2)
 
-		else:
+		else: ## no x input
 			if p.is_on_floor(): #incorrect
 				calculated_velocity.x = lerp(calculated_velocity.x, 0.0, _delta * 45)
 			else:
@@ -51,11 +119,13 @@ class HandleMovement:
 				
 		if p.is_on_floor():
 			calculated_velocity.y = 0
-		elif not(p.get_slide_collision_count() > 0):
+		#elif not(p.get_slide_collision_count() > 0):
+		else:
 			calculated_velocity.y += gravity * _delta * 120
 			
-		if p.is_on_floor() and Input.is_action_just_pressed("jump"):
+		if coyote_time.was_floor() and jump_buffer.is_active:
 			calculated_velocity.y = -jump_speed
+			jump_buffer.deactivate()
 			
 		if Input.is_action_just_released("jump"):
 			calculated_velocity.y *= 0.7
@@ -67,13 +137,15 @@ class HandleMovement:
 				if p.get_slide_collision(i).get_collider() is ClimbableWall:
 					climbable = true
 					break
+				
 			if climbable:	
 				calculated_velocity.y = lerp(calculated_velocity.y, direction.y * jump_speed * 0.2, _delta * 60)
 			if not(climbable):
-				calculated_velocity.y = 100
+				calculated_velocity.y = min(calculated_velocity.y * 0.7, 100)
 			
-		if p.is_on_wall() and Input.is_action_just_pressed("jump"):
+		if coyote_time.was_wall() and jump_buffer.is_active:
 			var new = ((p.get_wall_normal() + Vector2.UP)/ 2.0)
+			jump_buffer.deactivate()
 			
 			calculated_velocity.y = new.y * jump_speed
 			calculated_velocity.x = new.x * speed
