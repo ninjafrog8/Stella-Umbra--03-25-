@@ -9,7 +9,7 @@ func vault_distance():
 	
 func valid_distance(player_height : float):
 	var d = vault_distance()
-	return d > player_height * 1.5
+	return d > player_height * 0.1 and d < player_height * 2
 
 func target_point():
 	return get_collision_point()

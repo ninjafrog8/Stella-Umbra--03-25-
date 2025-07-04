@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://dkx1k6ntei0xp"]
+[gd_scene load_steps=4 format=3 uid="uid://dkx1k6ntei0xp"]
 
 [ext_resource type="Script" uid="uid://bi3eflufty6eo" path="res://demos/controls/items/abstract-item.gd" id="1_2mr60"]
 
@@ -6,11 +6,20 @@
 radius = 4.0
 height = 120.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2mr60"]
+radius = 4.0
+height = 16.0
+
 [node name="Katana" type="RigidBody2D"]
 mass = 0.1
 script = ExtResource("1_2mr60")
+inventory_item_path = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_1q4r2")
 debug_color = Color(0.523597, 0.587299, 1, 0.435294)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(40, 0)
+shape = SubResource("CapsuleShape2D_2mr60")

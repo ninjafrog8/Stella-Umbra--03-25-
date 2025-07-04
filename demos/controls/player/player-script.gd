@@ -8,6 +8,7 @@ class_name Player
 @onready var ledge_vault = LedgeVault.new(self)
 @onready var record_acceleration = RecordAcceleration.new(self)
 @onready var handle_interaction = HandleInteraction.new(self)
+@onready var inventory = Inventory.new()
 
 func _ready():
 	pass
@@ -43,6 +44,9 @@ func input_and_movement(_delta: float) -> void:
 		
 	if is_on_floor() and Input.is_action_just_pressed("jump"):
 		unapplied_velocity.y = -jump_speed
+		
+	if Input.is_action_just_released("jump"):
+		unapplied_velocity.y *= 0.7
 
 	if is_on_wall():
 		var climbable = false
@@ -83,8 +87,8 @@ class LedgeVault:
 	
 	func process():
 		if is_available():
-			if PlayerState.input_direction == Vector2.UP:
-				animate(go_point())
+			var g = go_point()
+			Signals.interaction.emit(g, func (x): animate(go_point()))
 		
 		ray_group.scale.x = PlayerState.input_direction.x if PlayerState.input_direction.x != 0 else ray_group.scale.x
 		
@@ -92,6 +96,8 @@ class LedgeVault:
 		return (ray_in.target_point() + ray_out.target_point()) / 2.0
 		
 	func is_available():
+		## use distance above ground as well?? (prevent climbing over small rocks/items)
+		
 		return ray_in.valid_distance(player_height) and ray_out.valid_distance(player_height)
 		
 	func animate(target : Vector2):
@@ -146,25 +152,53 @@ class RecordAcceleration:
 class HandleInteraction:
 	var player : Player
 	var interactables = []
+	var sprite : Sprite2D 
+	const INTERACT_CUTOFF = 100
 	
 	func on_interactable(position, interactable):
 		interactables.append([position, interactable])
 		
 	func _init(player_parent):
 		player = player_parent
+		sprite = player.get_node("InteractIcon")
 		setup(player)
 	
 	func setup(player: Player):
 		Signals.interaction.connect(on_interactable)
 	
 	func process(player: Player):
-		var out = RandomUtil.find_closest(player.get_global_mouse_position(), interactables, func(x, _i): return x[0])
+		var out = RandomUtil.find_closest(player.global_position, interactables, func(x, _i): return x[0])
 		
-		var closest = out[0]
-		var closest_distance = out[1]
+		var closest_data = out[0] if out[0] == null else out[0][1]
+		var closest_pos = out[1]
+		var closest_distance = out[2]
 		
-		if closest_distance < 50:
-			closest[1].modulate = Color.RED
+		
+		if closest_distance < INTERACT_CUTOFF:
+			process_sprite(true, closest_pos)
+			if Input.is_action_just_pressed("interact"):
+				interact(closest_data)
+			
+		else:
+			process_sprite(false, null)
 		
 		interactables = []
 		
+	func process_sprite(display : bool, pos = null):
+		sprite.visible = display
+		if display:
+			sprite.global_position = pos
+			
+	func interact(data):
+		data.call(player)
+			
+	static func pickup_item(player, item):
+		player.inventory.add_collectable_item(item)
+
+class Inventory:
+	var item_array : Array[Node2D] = []
+	
+	func add_collectable_item(item : AbstractItem):
+		var new = item.get_inventory_item()
+		item_array.append(new)
+		item.queue_free()

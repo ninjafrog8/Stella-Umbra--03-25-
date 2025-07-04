@@ -21,15 +21,17 @@ static func random_color() -> Color:
 
 
 static func find_closest(target : Vector2, array, access : Variant = null):
-	var new_array = array if access == null else ArrayUtil.iterate(array, access)
+	var new_array = (array if access == null else ArrayUtil.iterate(array, access)) as Array[Vector2]
 	
-	var closest = null
+	var closest_index = null
+	var closest_pos = null
 	var closest_distance = INF
 	for i in range(len(array)):
 		var val : Vector2 = new_array[i]
 		var d = (val).distance_to(target)
 		if d < closest_distance:
-			closest = i
+			closest_index = i
+			closest_pos = val
 			closest_distance = d
 			
-	return [(array[closest] if closest != null else null), closest_distance]
+	return [(array[closest_index] if closest_index != null else null), closest_pos, closest_distance]
