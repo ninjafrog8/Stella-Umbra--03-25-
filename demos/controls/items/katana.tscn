@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://bi3eflufty6eo" path="res://demos/controls/items/abstract-item.gd" id="1_2mr60"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1q4r2"]
-radius = 2.0
-height = 40.0
+radius = 4.0
+height = 120.0
 
 [node name="Katana" type="RigidBody2D"]
 mass = 0.1

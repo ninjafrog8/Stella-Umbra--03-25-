@@ -6,6 +6,7 @@ class_name Player
 @export var gravity: float = 100
 
 @onready var ledge_vault = LedgeVault.new(self)
+var record_acceleration = RecordAcceleration.new(self)
 
 func _ready():
 	pass
@@ -13,8 +14,12 @@ func _ready():
 var unapplied_velocity := Vector2.ZERO
 
 func _physics_process(_delta: float) -> void:
-	print(unapplied_velocity)
-
+	
+	input_and_movement(_delta)
+	ledge_vault.process()
+	PushRigidbody.process(self)
+	
+func input_and_movement(_delta: float) -> void:
 	var direction = PlayerState.process_input_direction()
 		
 	if direction.x != 0:
@@ -55,12 +60,8 @@ func _physics_process(_delta: float) -> void:
 		unapplied_velocity.y = new.y * jump_speed
 		unapplied_velocity.x = new.x * speed
 		 
-		print(unapplied_velocity)
-
-
 	velocity = unapplied_velocity
 	move_and_slide()
-	ledge_vault.process()
 	
 class LedgeVault:
 	var ray_in : LedgeRaycast
@@ -117,5 +118,26 @@ class LedgeVault:
 			await player.get_tree().process_frame
 		player.global_position.x = target_x
 		
+class PushRigidbody:
+	static func process(player: Player):
+		for i in range(player.get_slide_collision_count()):
+			var collision = player.get_slide_collision(i)
+			_push_rigidbody(collision, player)
 
-	
+	static func _push_rigidbody(collision : KinematicCollision2D, player):
+		var body = collision.get_collider()
+		if body is RigidBody2D:
+			body.apply_central_force(collision.get_normal() * -200)
+			print(player.velocity)
+
+class RecordAcceleration:
+	var last_velocity := Vector2.ZERO
+	var acceleration := Vector2.ZERO
+	var body : PhysicsBody2D
+
+	func _init(body_owner):
+		body = body_owner
+		
+	func process(delta):
+		acceleration = (body.linear_velocity - last_velocity) / delta
+		last_velocity = body.linear_velocity
