@@ -1,10 +1,7 @@
 extends CharacterBody2D
 class_name Player
 
-@export var speed: float = 2000.0
-@export var jump_speed: float = 2000.0
-@export var gravity: float = 100
-
+@onready var handle_movement = HandleMovement.new(self)
 @onready var ledge_vault = LedgeVault.new(self)
 @onready var record_acceleration = RecordAcceleration.new(self)
 @onready var handle_interaction = HandleInteraction.new(self)
@@ -13,61 +10,76 @@ class_name Player
 func _ready():
 	pass
 
-var unapplied_velocity := Vector2.ZERO
 
 func _physics_process(_delta: float) -> void:
 	
-	input_and_movement(_delta)
+	handle_movement.process(_delta)
 	ledge_vault.process()
 	PushRigidbody.process(self)
 	handle_interaction.process(self)
+
+class HandleMovement:
 	
-func input_and_movement(_delta: float) -> void:
-	var direction = PlayerState.process_input_direction()
-		
-	if direction.x != 0:
-		if is_on_floor():
-			unapplied_velocity.x = lerp(unapplied_velocity.x, direction.x * speed * _delta * 120, _delta * 30)
-		else:
-			unapplied_velocity.x = lerp(unapplied_velocity.x, direction.x * speed * _delta * 120, _delta * 2)
+	@export var speed: float = 2000.0
+	@export var jump_speed: float = 2000.0
+	@export var gravity: float = 100
+	var player : Player
+	
+	var calculated_velocity := Vector2.ZERO
+	
+	func _init(parent_):
+		player = parent_
+	
+	func process(_delta : float) -> void:
+		input_and_movement(_delta)
 
-	else:
-		if is_on_floor(): #incorrect
-			unapplied_velocity.x = lerp(unapplied_velocity.x, 0.0, _delta * 45)
-		else:
-			unapplied_velocity.x = lerp(unapplied_velocity.x, 0.0, _delta * 6)
+	func input_and_movement(_delta: float) -> void:
+		var direction = PlayerState.process_input_direction()
+		var p = player
 			
-	if is_on_floor():
-		unapplied_velocity.y = 0
-	elif not(get_slide_collision_count() > 0):
-		unapplied_velocity.y += gravity * _delta * 120
-		
-	if is_on_floor() and Input.is_action_just_pressed("jump"):
-		unapplied_velocity.y = -jump_speed
-		
-	if Input.is_action_just_released("jump"):
-		unapplied_velocity.y *= 0.7
+		if direction.x != 0:
+			if p.is_on_floor():
+				calculated_velocity.x = lerp(calculated_velocity.x, direction.x * speed * _delta * 120, _delta * 30)
+			else:
+				calculated_velocity.x = lerp(calculated_velocity.x, direction.x * speed * _delta * 120, _delta * 2)
 
-	if is_on_wall():
-		var climbable = false
-		
-		for i in range(get_slide_collision_count()):
-			if get_slide_collision(i).get_collider() is ClimbableWall:
-				climbable = true
-				break
-		if climbable:	
-			unapplied_velocity.y = lerp(unapplied_velocity.y, direction.y * jump_speed * 0.2, _delta * 60)
-		if not(climbable):
-			unapplied_velocity.y = 100
-		
-	if is_on_wall() and Input.is_action_just_pressed("jump"):
-		var new = ((get_wall_normal() + Vector2.UP)/ 2.0)
-		
-		unapplied_velocity.y = new.y * jump_speed
-		unapplied_velocity.x = new.x * speed
-		 
-	velocity = unapplied_velocity
-	move_and_slide()
+		else:
+			if p.is_on_floor(): #incorrect
+				calculated_velocity.x = lerp(calculated_velocity.x, 0.0, _delta * 45)
+			else:
+				calculated_velocity.x = lerp(calculated_velocity.x, 0.0, _delta * 6)
+				
+		if p.is_on_floor():
+			calculated_velocity.y = 0
+		elif not(p.get_slide_collision_count() > 0):
+			calculated_velocity.y += gravity * _delta * 120
+			
+		if p.is_on_floor() and Input.is_action_just_pressed("jump"):
+			calculated_velocity.y = -jump_speed
+			
+		if Input.is_action_just_released("jump"):
+			calculated_velocity.y *= 0.7
+
+		if p.is_on_wall():
+			var climbable = false
+			
+			for i in range(p.get_slide_collision_count()):
+				if p.get_slide_collision(i).get_collider() is ClimbableWall:
+					climbable = true
+					break
+			if climbable:	
+				calculated_velocity.y = lerp(calculated_velocity.y, direction.y * jump_speed * 0.2, _delta * 60)
+			if not(climbable):
+				calculated_velocity.y = 100
+			
+		if p.is_on_wall() and Input.is_action_just_pressed("jump"):
+			var new = ((p.get_wall_normal() + Vector2.UP)/ 2.0)
+			
+			calculated_velocity.y = new.y * jump_speed
+			calculated_velocity.x = new.x * speed
+			 
+		p.velocity = calculated_velocity
+		p.move_and_slide()
 	
 class LedgeVault:
 	var ray_in : LedgeRaycast

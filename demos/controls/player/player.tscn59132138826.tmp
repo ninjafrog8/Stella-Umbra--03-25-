@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://b4aethifayxrp"]
+
+[ext_resource type="Script" uid="uid://biod6qsv1ofeg" path="res://demos/controls/player/player-script.gd" id="1_1r1i2"]
+[ext_resource type="Script" uid="uid://odrbyk4m65eg" path="res://demos/controls/climbing/vault wall/vault_raycast.gd" id="2_u7ppn"]
+[ext_resource type="Texture2D" uid="uid://ced72jjlbdxbo" path="res://assets/art/icon.svg" id="3_klw2t"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f6l6u"]
+radius = 30.0
+height = 120.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_1r1i2")
+speed = null
+jump_speed = null
+gravity = null
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -60)
+shape = SubResource("CapsuleShape2D_f6l6u")
+
+[node name="Node" type="Node2D" parent="."]
+
+[node name="ledge-out" type="RayCast2D" parent="Node"]
+position = Vector2(92, -240)
+target_position = Vector2(0, 240)
+script = ExtResource("2_u7ppn")
+
+[node name="ledge-in" type="RayCast2D" parent="Node"]
+position = Vector2(32, -240)
+target_position = Vector2(0, 240)
+script = ExtResource("2_u7ppn")
+
+[node name="InteractIcon" type="Sprite2D" parent="."]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_klw2t")
