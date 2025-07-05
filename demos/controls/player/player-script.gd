@@ -160,7 +160,7 @@ class HandleMovement:
 			coyote_time.deactivate()
 			
 			calculated_velocity.y = new.y * jump_speed
-			calculated_velocity.x = new.x * speed
+			calculated_velocity.x = new.x * speed * 1.2
 			 
 		p.velocity = calculated_velocity
 		p.move_and_slide()
