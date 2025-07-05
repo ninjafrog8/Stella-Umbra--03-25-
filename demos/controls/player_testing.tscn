@@ -17,10 +17,10 @@ size = Vector2(100, 300)
 [node name="Movement" type="Node2D"]
 
 [node name="Player" parent="." instance=ExtResource("1_t53f8")]
-position = Vector2(969, 0)
+position = Vector2(-107, 0)
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(1061, -253)
+position = Vector2(-110, -253)
 zoom = Vector2(0.5, 0.5)
 
 [node name="Katana" parent="." instance=ExtResource("2_snfvn")]
