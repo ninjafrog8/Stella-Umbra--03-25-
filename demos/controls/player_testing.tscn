@@ -21,6 +21,7 @@ position = Vector2(-107, 0)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(0, -449)
+enabled = false
 zoom = Vector2(0.3, 0.3)
 position_smoothing_enabled = true
 drag_vertical_enabled = true
