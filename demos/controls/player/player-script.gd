@@ -75,7 +75,7 @@ class CoyoteTimeTimeout extends TimeoutProperty:
 class HandleMovement:
 	
 	@export var speed: float = 2000.0
-	@export var jump_speed: float = 1300.0
+	@export var jump_speed: float = 1500.0
 	@export var gravity: float = 50
 	var player : Player
 	
@@ -84,10 +84,13 @@ class HandleMovement:
 	
 	var calculated_velocity := Vector2.ZERO
 	
+	func apply_gravity(delta):
+		calculated_velocity.y += gravity * delta * 120
+	
 	func _init(parent_):
 		player = parent_
 		
-		jump_buffer = TimeoutProperty.new(0.05, player)
+		jump_buffer = TimeoutProperty.new(0.07, player)
 		coyote_time = CoyoteTimeTimeout.new(0.1, player)
 	
 	func process(_delta : float) -> void:
@@ -109,12 +112,12 @@ class HandleMovement:
 			
 		## x input
 		if direction.x != 0:
-			var friction = 1 if p.is_on_floor() or p.is_on_wall() else 0.33
+			var friction = 1 if p.is_on_floor() or p.is_on_wall() else 0.7
 			var multiplicand := 1.0
-			var weight := 1.0
+			var weight := 0.7
 			
-			if Input.is_action_pressed("run") == false:
-				multiplicand = 0.5
+			if Input.is_action_pressed("run") == true:
+				multiplicand = 0.3
 				weight = 0.75
 			
 			var target = direction.x * speed * multiplicand * 0.7
@@ -129,9 +132,8 @@ class HandleMovement:
 				
 		if p.is_on_floor():
 			calculated_velocity.y = 0
-		#elif not(p.get_slide_collision_count() > 0):
-		else:
-			calculated_velocity.y += gravity * _delta * 120
+		elif not(p.get_slide_collision_count() > 0):
+			apply_gravity(_delta)
 			
 		if coyote_time.was_floor() and jump_buffer.is_active:
 			calculated_velocity.y = -jump_speed
@@ -139,7 +141,8 @@ class HandleMovement:
 			coyote_time.deactivate()
 			
 		if Input.is_action_just_released("jump"):
-			calculated_velocity.y *= 0.7
+			if calculated_velocity.y < 0:
+				calculated_velocity.y *= 0.3
 
 		if p.is_on_wall():
 			var climbable = false
@@ -152,6 +155,7 @@ class HandleMovement:
 			if climbable:	
 				calculated_velocity.y = lerp(calculated_velocity.y, direction.y * jump_speed * 0.2, _delta * 60)
 			if not(climbable):
+				apply_gravity(_delta)
 				calculated_velocity.y = min(calculated_velocity.y * 0.7, 100)
 			
 		if coyote_time.was_wall() and jump_buffer.is_active:

@@ -19,9 +19,13 @@ size = Vector2(100, 300)
 [node name="Player" parent="." instance=ExtResource("1_t53f8")]
 position = Vector2(-107, 0)
 
-[node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(-110, -253)
-zoom = Vector2(0.5, 0.5)
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(0, -449)
+zoom = Vector2(0.3, 0.3)
+position_smoothing_enabled = true
+drag_vertical_enabled = true
+drag_top_margin = 0.9
+drag_bottom_margin = 0.0
 
 [node name="Katana" parent="." instance=ExtResource("2_snfvn")]
 position = Vector2(-144, -239)
@@ -39,8 +43,7 @@ shape = SubResource("RectangleShape2D_siesg")
 script = ExtResource("3_snfvn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D2"]
-position = Vector2(256, -92)
-scale = Vector2(0.8, 0.8)
+position = Vector2(270, -137)
 shape = SubResource("RectangleShape2D_h6wwy")
 
 [node name="ClimableWall" parent="Walls" instance=ExtResource("3_jenx2")]
