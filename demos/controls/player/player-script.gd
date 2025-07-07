@@ -5,7 +5,7 @@ class_name Player
 @onready var ledge_vault = LedgeVault.new(self)
 @onready var record_acceleration = RecordAcceleration.new(self)
 @onready var handle_interaction = HandleInteraction.new(self)
-@onready var inventory = Inventory.new()
+@onready var inventory = Inventory.new(self)
 
 func _ready():
 	pass
@@ -297,8 +297,19 @@ class HandleInteraction:
 
 class Inventory:
 	var item_array : Array[Node2D] = []
+	var player : Player
+	var hand : Node2D
+	
+	func _init(player_):
+		player = player_
+		hand = player.get_node("Node/Hand")
 	
 	func add_collectable_item(item : AbstractItem):
 		var new = item.get_inventory_item()
 		item_array.append(new)
 		item.queue_free()
+		
+		hand.add_child(new)
+		
+		
+		

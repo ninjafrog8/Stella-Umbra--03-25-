@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://5s233e8xmmoo"]
+[gd_scene load_steps=9 format=3 uid="uid://5s233e8xmmoo"]
 
 [ext_resource type="PackedScene" uid="uid://b4aethifayxrp" path="res://demos/controls/player/player.tscn" id="1_t53f8"]
 [ext_resource type="PackedScene" uid="uid://dkx1k6ntei0xp" path="res://demos/controls/items/katana.tscn" id="2_snfvn"]
 [ext_resource type="PackedScene" uid="uid://cpw0isi1tb0j8" path="res://demos/controls/climbing/climbable_wall/ClimableWall.tscn" id="3_jenx2"]
 [ext_resource type="Script" uid="uid://bcfsaim4q2wv1" path="res://demos/controls/climbing/climbable_wall/climable_wall.gd" id="3_snfvn"]
+[ext_resource type="PackedScene" uid="uid://cbv5d6nfjda4v" path="res://demos/controls/items/katana-inv.tscn" id="3_xv3ed"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_siesg"]
 size = Vector2(2000, 80)
@@ -21,7 +22,6 @@ position = Vector2(-107, 0)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(0, -449)
-enabled = false
 zoom = Vector2(0.3, 0.3)
 position_smoothing_enabled = true
 drag_vertical_enabled = true
@@ -30,6 +30,7 @@ drag_bottom_margin = 0.0
 
 [node name="Katana" parent="." instance=ExtResource("2_snfvn")]
 position = Vector2(-144, -239)
+inventory_item_scene = ExtResource("3_xv3ed")
 
 [node name="Walls" type="Node2D" parent="."]
 

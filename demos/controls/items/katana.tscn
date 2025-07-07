@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://dkx1k6ntei0xp"]
 
-[ext_resource type="Script" uid="uid://bi3eflufty6eo" path="res://demos/controls/items/abstract-item.gd" id="1_2mr60"]
+[ext_resource type="Script" uid="uid://bi3eflufty6eo" path="res://demos/controls/items/pickable_item.gd" id="1_2mr60"]
 [ext_resource type="Texture2D" uid="uid://b2x2x8ytena65" path="res://assets/art/katana.png" id="2_1q4r2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1q4r2"]
@@ -16,29 +16,29 @@ radius = 6.0
 height = 24.0
 
 [node name="Katana" type="RigidBody2D"]
+rotation = 1.5708
 mass = 0.1
 script = ExtResource("1_2mr60")
-inventory_item_path = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
-position = Vector2(7, -2)
+position = Vector2(-39, -2)
 rotation = 1.6057
 shape = SubResource("CapsuleShape2D_1q4r2")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
 visible = false
-position = Vector2(40, 0)
+position = Vector2(-6, 0)
 shape = SubResource("CapsuleShape2D_2mr60")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(-6, -8)
+position = Vector2(-52, -8)
 rotation = -1.5708
 scale = Vector2(4, 4)
 texture = ExtResource("2_1q4r2")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="."]
 visible = false
-position = Vector2(-60, -3.8147e-06)
+position = Vector2(-106, 0)
 rotation = 1.0472
 shape = SubResource("CapsuleShape2D_t35bh")

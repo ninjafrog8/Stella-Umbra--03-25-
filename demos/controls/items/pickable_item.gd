@@ -1,10 +1,11 @@
 extends RigidBody2D
 class_name AbstractItem
 
-@export var inventory_item_path : NodePath
+@export var inventory_item_scene : PackedScene
+@onready var inventory_item = inventory_item_scene.instantiate()
 
 func _physics_process(delta):
 	Signals.interaction.emit(global_position, Player.HandleInteraction.pickup_item.bind(self))
 	
 func get_inventory_item():
-	return get_node(inventory_item_path)
+	return inventory_item

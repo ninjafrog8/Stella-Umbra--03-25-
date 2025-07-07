@@ -27,6 +27,9 @@ position = Vector2(32, -240)
 target_position = Vector2(0, 240)
 script = ExtResource("2_u7ppn")
 
+[node name="Hand" type="Node2D" parent="Node"]
+position = Vector2(28, -55)
+
 [node name="InteractIcon" type="Sprite2D" parent="."]
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("3_klw2t")
