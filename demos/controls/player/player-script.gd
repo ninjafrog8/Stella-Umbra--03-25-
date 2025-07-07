@@ -293,7 +293,7 @@ class HandleInteraction:
 		data.call(player)
 			
 	static func pickup_item(player, item):
-		player.inventory.add_collectable_item(item)
+		player.inventory.add_pickupable_item(item)
 
 class Inventory:
 	var item_array : Array[Node2D] = []
@@ -304,7 +304,7 @@ class Inventory:
 		player = player_
 		hand = player.get_node("Node/Hand")
 	
-	func add_collectable_item(item : AbstractItem):
+	func add_pickupable_item(item : PickupableItem):
 		var new = item.get_inventory_item()
 		item_array.append(new)
 		item.queue_free()

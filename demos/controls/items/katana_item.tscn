@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://cbv5d6nfjda4v"]
 
 [ext_resource type="Texture2D" uid="uid://b2x2x8ytena65" path="res://assets/art/katana.png" id="1_3krlc"]
-[ext_resource type="Script" uid="uid://bvxqpa6h2nvkl" path="res://demos/controls/items/pickable_katana.gd" id="1_c4q0x"]
+[ext_resource type="Script" uid="uid://bvxqpa6h2nvkl" path="res://demos/controls/items/katana_item.gd" id="1_c4q0x"]
 
 [node name="Katana-inv" type="Node2D"]
 rotation = 1.5708

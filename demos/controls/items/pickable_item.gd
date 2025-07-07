@@ -1,5 +1,5 @@
 extends RigidBody2D
-class_name AbstractItem
+class_name PickupableItem
 
 @export var inventory_item_scene : PackedScene
 @onready var inventory_item = inventory_item_scene.instantiate()

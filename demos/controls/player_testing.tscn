@@ -1,10 +1,10 @@
 [gd_scene load_steps=9 format=3 uid="uid://5s233e8xmmoo"]
 
 [ext_resource type="PackedScene" uid="uid://b4aethifayxrp" path="res://demos/controls/player/player.tscn" id="1_t53f8"]
-[ext_resource type="PackedScene" uid="uid://dkx1k6ntei0xp" path="res://demos/controls/items/katana.tscn" id="2_snfvn"]
+[ext_resource type="PackedScene" uid="uid://dkx1k6ntei0xp" path="res://demos/controls/items/katana-pickup.tscn" id="2_snfvn"]
 [ext_resource type="PackedScene" uid="uid://cpw0isi1tb0j8" path="res://demos/controls/climbing/climbable_wall/ClimableWall.tscn" id="3_jenx2"]
 [ext_resource type="Script" uid="uid://bcfsaim4q2wv1" path="res://demos/controls/climbing/climbable_wall/climable_wall.gd" id="3_snfvn"]
-[ext_resource type="PackedScene" uid="uid://cbv5d6nfjda4v" path="res://demos/controls/items/katana-inv.tscn" id="3_xv3ed"]
+[ext_resource type="PackedScene" uid="uid://cbv5d6nfjda4v" path="res://demos/controls/items/katana_item.tscn" id="3_xv3ed"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_siesg"]
 size = Vector2(2000, 80)
