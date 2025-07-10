@@ -6,10 +6,14 @@ class_name Player
 @onready var record_acceleration = RecordAcceleration.new(self)
 @onready var handle_interaction = HandleInteraction.new(self)
 @onready var inventory = Inventory.new(self)
+@onready var entity_handler = HandleEntities.new()
 
 func _ready():
 	pass
 
+func _process(_delta: float) -> void:
+	## some are only processed for the player, does not need to check often, move more in??
+	inventory.process()
 
 func _physics_process(_delta: float) -> void:
 	
@@ -112,7 +116,7 @@ class HandleMovement:
 			
 		## x input
 		if direction.x != 0:
-			var friction = 1 if p.is_on_floor() or p.is_on_wall() else 0.7
+			var friction = 1.0 if (p.is_on_floor() or p.is_on_wall()) else 0.7
 			var multiplicand := 1.0
 			var weight := 0.7
 			
@@ -188,7 +192,7 @@ class LedgeVault:
 	func process():
 		if is_available():
 			var g = go_point()
-			Signals.interaction.emit(g, func (x): animate(go_point()))
+			Signals.interaction.emit(g, func (_x): animate(go_point()))
 		
 		ray_group.scale.x = PlayerState.input_direction.x if PlayerState.input_direction.x != 0 else ray_group.scale.x
 		
@@ -232,7 +236,7 @@ class PushRigidbody:
 			var collision = player.get_slide_collision(i)
 			_push_rigidbody(collision, player)
 
-	static func _push_rigidbody(collision : KinematicCollision2D, player):
+	static func _push_rigidbody(collision : KinematicCollision2D, _player : Player):
 		var body = collision.get_collider()
 		if body is RigidBody2D:
 			body.apply_central_force(collision.get_normal() * -200)
@@ -263,11 +267,11 @@ class HandleInteraction:
 		sprite = player.get_node("InteractIcon")
 		setup(player)
 	
-	func setup(player: Player):
+	func setup(_player_: Player):
 		Signals.interaction.connect(on_interactable)
 	
-	func process(player: Player):
-		var out = RandomUtil.find_closest(player.global_position, interactables, func(x, _i): return x[0])
+	func process(player_: Player):
+		var out = RandomUtil.find_closest(player_.global_position, interactables, func(x, _i): return x[0])
 		
 		var closest_data = out[0] if out[0] == null else out[0][1]
 		var closest_pos = out[1]
@@ -292,13 +296,15 @@ class HandleInteraction:
 	func interact(data):
 		data.call(player)
 			
-	static func pickup_item(player, item):
-		player.inventory.add_pickupable_item(item)
+	static func pickup_item(player_, item):
+		player_.inventory.add_pickupable_item(item)
 
 class Inventory:
 	var item_array : Array[Node2D] = []
 	var player : Player
 	var hand : Node2D
+
+	var held_item : WeaponItem = null
 	
 	func _init(player_):
 		player = player_
@@ -310,6 +316,35 @@ class Inventory:
 		item.queue_free()
 		
 		hand.add_child(new)
-		
-		
-		
+
+		held_item = new
+		held_item.on_inventory_add(player, hand)
+
+	func process():
+		if held_item != null:
+			process_item()
+
+	func process_item():
+		var mouse_pos = player.get_global_mouse_position()
+		var direction = (mouse_pos - hand.global_position).normalized()
+		var enemies = player.entity_handler.entities_found
+
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			held_item.attack(mouse_pos, direction, enemies)
+
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+			
+			held_item.defend(mouse_pos, direction, enemies)
+
+
+class HandleEntities:
+	var entities_found := []
+
+	func ready():
+		Signals.entity_location.connect(on_entity_location)
+
+	func process(delta):
+		entities_found = []
+
+	func on_entity_location(position: Vector2, entity: Entity):
+		entities_found.append([position, entity])
