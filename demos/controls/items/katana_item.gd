@@ -6,6 +6,7 @@ enum Attacks { STAB, SWING }
 @onready var pivot = $"Transform/Pivot"
 @onready var anim = $"AnimationPlayer"
 @onready var area = $"Transform/Pivot/Area2D"
+@onready var transform_node = $"Transform"
 
 var entities_in_item : Array[Entity]
 var entities_attacked : Array[Entity]
@@ -30,20 +31,28 @@ func do_attack_cycle(cycle: int, position: Vector2, direction: Vector2, enemies)
 
 	## bad practice, rotation causes relevant scale to be y
 	if same_sign(direction.x, global_scale.y):
-		is_attacking = true
-
-		if cycle == Attacks.STAB:
+		#if cycle == Attacks.STAB:
+		if true:
 			stab(position, direction, enemies)
 
-		if cycle == Attacks.SWING:
-			swing()
+		#if cycle == Attacks.SWING:
+		#	swing()
 
-		await anim.animation_finished
-		anim.play("RESET")
-		is_attacking = false
+
+
+func reset_anim():
+	await anim.animation_finished
+	anim.play("RESET")
+	is_attacking = false
+	transform_node.rotation_degrees = 0
 
 func stab(position: Vector2, direction: Vector2, enemies):
+	is_attacking = true
+	transform_node.look_at(position)
+
 	anim.play("Stab")
+
+	await reset_anim()
 
 func swing():
 	anim.play("Swing")
