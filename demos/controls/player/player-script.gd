@@ -22,60 +22,7 @@ func _physics_process(_delta: float) -> void:
 	PushRigidbody.process(self)
 	handle_interaction.process(self)
 
-class TimeoutProperty:
-	var TIMEOUT_TIME : float
-	var is_active : bool = false
-	var data : Variant
-	var ANY_NODE : Node
-	var elapsed := -1.0
-	
-	var highest_id = 0.0
-	
-	func _init(timeout : float, any_node : Node):
-		TIMEOUT_TIME = timeout
-		ANY_NODE = any_node
-		
-		deactivate()
-		
-	func activate(data_ = null):
-		elapsed = 0.0
-		is_active = true
-		data = data_
-		await _await_deactive()
-		
-	func _await_deactive():
-		var id = highest_id + 1
-		highest_id = id
-		
-		while elapsed < TIMEOUT_TIME and is_active:
-			if id < highest_id:
-				return
-				
-			elapsed += ANY_NODE.get_process_delta_time()
-			if is_instance_valid(ANY_NODE):
-				await ANY_NODE.get_tree().process_frame
-			## prevent parallel
-			
-		deactivate()
-		
-	func deactivate():
-		elapsed = -1.0
-		is_active = false
-		data = null
-		
-class CoyoteTimeTimeout extends TimeoutProperty:
-	enum Surface { NONE, FLOOR, WALL }
-		
-	func deactivate():
-		super()
-		data = Surface.NONE
-		
-	func was_wall():
-		return is_active and data == Surface.WALL	
-			
-	func was_floor():
-		return is_active and data == Surface.FLOOR
-		
+
 class HandleMovement:
 	
 	@export var speed: float = 2000.0
@@ -84,7 +31,7 @@ class HandleMovement:
 	var player : Player
 	
 	var jump_buffer : TimeoutProperty = null
-	var coyote_time : CoyoteTimeTimeout = null
+	var coyote_time : TimeoutProperty.CoyoteTimeTimeout = null
 	
 	var calculated_velocity := Vector2.ZERO
 	
@@ -95,7 +42,7 @@ class HandleMovement:
 		player = parent_
 		
 		jump_buffer = TimeoutProperty.new(0.07, player)
-		coyote_time = CoyoteTimeTimeout.new(0.1, player)
+		coyote_time = TimeoutProperty.CoyoteTimeTimeout.new(0.1, player)
 	
 	func process(_delta : float) -> void:
 		input_and_movement(_delta)
@@ -329,10 +276,10 @@ class Inventory:
 		var direction = (mouse_pos - hand.global_position).normalized()
 		var enemies = player.entity_handler.entities_found
 
-		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		if Input.is_action_just_pressed("left_click"):
 			held_item.attack(mouse_pos, direction, enemies)
 
-		if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		if Input.is_action_just_pressed("right_click"):
 			
 			held_item.defend(mouse_pos, direction, enemies)
 

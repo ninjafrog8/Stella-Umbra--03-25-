@@ -9,9 +9,9 @@ class_name Entity
 func _process(_delta: float) -> void:
 	Signals.entity_location.emit(global_position, self)
 
-func damage(damage: float) -> void:
+func deal_damage(damage_to_deal: float) -> void:
 	if entity_resource:
-		entity_resource.health -= damage
+		entity_resource.health -= damage_to_deal
 		if entity_resource.health <= 0:
 			queue_free()
 	else:

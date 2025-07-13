@@ -30,7 +30,7 @@ drag_top_margin = 0.9
 drag_bottom_margin = 0.0
 
 [node name="Katana" parent="." instance=ExtResource("2_snfvn")]
-position = Vector2(-144, -239)
+position = Vector2(682, -153)
 inventory_item_scene = ExtResource("3_xv3ed")
 
 [node name="Walls" type="Node2D" parent="."]
