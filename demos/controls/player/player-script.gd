@@ -186,7 +186,7 @@ class PushRigidbody:
 	static func _push_rigidbody(collision : KinematicCollision2D, _player : Player):
 		var body = collision.get_collider()
 		if body is RigidBody2D:
-			body.apply_central_force(collision.get_normal() * -200)
+			body.apply_central_force(collision.get_normal() * -500)
 
 class RecordAcceleration:
 	var last_velocity := Vector2.ZERO

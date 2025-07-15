@@ -97,3 +97,14 @@ static func find_most(array : Array[Variant], inverted : bool = false, function 
 					most_item = item
 
 	return most_item
+
+
+static func sum(array : Array[Variant]):
+	var s = 0
+	for x in array:
+		s += x
+
+	return s
+
+static func iterate_and_sum(array : Array[Variant], f : Callable):
+	return sum(iterate(array, f))

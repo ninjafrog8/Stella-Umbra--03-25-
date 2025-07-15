@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://5s233e8xmmoo"]
+[gd_scene load_steps=11 format=3 uid="uid://5s233e8xmmoo"]
 
 [ext_resource type="PackedScene" uid="uid://b4aethifayxrp" path="res://demos/controls/player/player.tscn" id="1_t53f8"]
 [ext_resource type="PackedScene" uid="uid://dkx1k6ntei0xp" path="res://demos/controls/items/katana-pickup.tscn" id="2_snfvn"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bcfsaim4q2wv1" path="res://demos/controls/climbing/climbable_wall/climable_wall.gd" id="3_snfvn"]
 [ext_resource type="PackedScene" uid="uid://cbv5d6nfjda4v" path="res://demos/controls/items/katana_item.tscn" id="3_xv3ed"]
 [ext_resource type="PackedScene" uid="uid://d3epayfgdskcg" path="res://demos/controls/entity/dummy/dummy.tscn" id="6_xv3ed"]
+[ext_resource type="PackedScene" uid="uid://bsdpeipkcf17u" path="res://demos/controls/entity/slug/slug.tscn" id="7_n0i3w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_siesg"]
 size = Vector2(2000, 80)
@@ -57,6 +58,9 @@ scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_ta6o8")
 
 [node name="Dummy" parent="." instance=ExtResource("6_xv3ed")]
-position = Vector2(984, -176)
+position = Vector2(1592, -212)
+
+[node name="Slug" parent="." instance=ExtResource("7_n0i3w")]
+position = Vector2(1013, 0)
 
 [editable path="Walls/ClimableWall"]
