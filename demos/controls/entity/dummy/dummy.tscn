@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://d3epayfgdskcg"]
 
 [ext_resource type="Script" uid="uid://qa2kequ3evno" path="res://demos/controls/entity/entity.gd" id="1_6jbyq"]
-[ext_resource type="Resource" uid="uid://b7n5c0b18eod5" path="res://demos/controls/entity/dummy_properties.tres" id="2_xokgk"]
+[ext_resource type="Resource" uid="uid://b7n5c0b18eod5" path="res://demos/controls/entity/dummy/dummy_properties.tres" id="2_xokgk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xokgk"]
 radius = 30.0

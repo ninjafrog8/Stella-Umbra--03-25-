@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cpw0isi1tb0j8" path="res://demos/controls/climbing/climbable_wall/ClimableWall.tscn" id="3_jenx2"]
 [ext_resource type="Script" uid="uid://bcfsaim4q2wv1" path="res://demos/controls/climbing/climbable_wall/climable_wall.gd" id="3_snfvn"]
 [ext_resource type="PackedScene" uid="uid://cbv5d6nfjda4v" path="res://demos/controls/items/katana_item.tscn" id="3_xv3ed"]
-[ext_resource type="PackedScene" uid="uid://d3epayfgdskcg" path="res://demos/controls/entity/dummy.tscn" id="6_xv3ed"]
+[ext_resource type="PackedScene" uid="uid://d3epayfgdskcg" path="res://demos/controls/entity/dummy/dummy.tscn" id="6_xv3ed"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_siesg"]
 size = Vector2(2000, 80)

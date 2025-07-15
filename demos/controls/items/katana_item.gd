@@ -40,7 +40,7 @@ func do_attack_cycle(cycle: int, position: Vector2, direction: Vector2, enemies)
 
 
 
-func reset_anim():
+func attack_end():
 	await anim.animation_finished
 	anim.play("Stab", -1.0, -1, true)
 	await anim.animation_finished
@@ -48,16 +48,20 @@ func reset_anim():
 	is_attacking = false
 	transform_node.rotation_degrees = 0
 
+	entities_attacked = []
+
 func stab(position: Vector2, direction: Vector2, enemies):
 	is_attacking = true
 	transform_node.look_at(position)
 
 	anim.play("Stab", -1, 2.0)
 
-	await reset_anim()
+	await attack_end()
 
 func swing():
 	anim.play("Swing")
+
+
 
 func _on_area_2d_body_entered(body):
 	if body is Entity:
