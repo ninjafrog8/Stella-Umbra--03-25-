@@ -4,7 +4,7 @@ class_name Katana
 enum Attacks { STAB, SWING }
 
 @onready var pivot = $"Transform/Pivot"
-@onready var anim = $"AnimationPlayer"
+@onready var anim : AnimationPlayer = $"AnimationPlayer"
 @onready var area = $"Transform/Pivot/Area2D"
 @onready var transform_node = $"Transform"
 
@@ -42,6 +42,8 @@ func do_attack_cycle(cycle: int, position: Vector2, direction: Vector2, enemies)
 
 func reset_anim():
 	await anim.animation_finished
+	anim.play("Stab", -1.0, -1, true)
+	await anim.animation_finished
 	anim.play("RESET")
 	is_attacking = false
 	transform_node.rotation_degrees = 0
@@ -50,7 +52,7 @@ func stab(position: Vector2, direction: Vector2, enemies):
 	is_attacking = true
 	transform_node.look_at(position)
 
-	anim.play("Stab")
+	anim.play("Stab", -1, 2.0)
 
 	await reset_anim()
 
