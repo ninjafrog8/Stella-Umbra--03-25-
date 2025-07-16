@@ -27,6 +27,7 @@ var attacks : Array[Attack] = [
 var entities_in_item : Array[Entity]
 var entities_attacked : Array[Entity]
 var is_attacking = false
+var attack_performed = null
 
 func _init():
 	ATTACK_CYCLE_END = len(Attacks)
@@ -37,7 +38,7 @@ func _process(_delta):
 		for b in entities_in_item:
 			if not(b in entities_attacked):
 				entities_attacked.append(b)
-				(b as Entity).deal_damage(damage_dealt)
+				(b as Entity).deal_damage(attack_performed.damage)
 
 static func same_sign(a, b):
 	return (a >= 0 and b >= 0) or (a <= 0 and b <= 0)
@@ -76,6 +77,7 @@ class Attack:
 	func do_attack(position: Vector2, direction: Vector2, enemies):
 		item.is_attacking = true
 		item.transform_node.look_at(position)
+		item.attack_performed = self
 
 		#item.anim.play("Stab", -1, 2.0)
 		item.anim.play.callv(anim_args)
