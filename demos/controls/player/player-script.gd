@@ -86,7 +86,7 @@ class HandleMovement:
 
 		if Input.is_action_just_pressed("jump"):
 			jump_buffer.activate()
-				
+
 		if p.is_on_floor():
 			coyote_time.activate(coyote_time.Surface.FLOOR)
 		elif p.is_on_wall():
@@ -148,7 +148,7 @@ class HandleMovement:
 			
 			calculated_velocity.y = new.y * jump_speed
 			calculated_velocity.x = new.x * speed * 1.2
-			 
+
 		p.velocity = calculated_velocity
 		p.move_and_slide()
 	

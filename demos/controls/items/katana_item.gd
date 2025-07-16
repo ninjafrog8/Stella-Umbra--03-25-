@@ -3,6 +3,22 @@ class_name Katana
 
 enum Attacks { STAB, SWING }
 
+## construct animation player args automatically? (ask for name once, speed forward and backwards)
+var attacks : Array[Attack] = [
+	Attack.new(
+		20.0,
+		["Stab", -1, 2.0],
+		["Stab", -1, -1, true],
+		self
+	),
+	Attack.new(
+		10.0,
+		["Swing", -1, 1.0],
+		["Swing", -1, -1, true],
+		self
+	)
+]
+
 @onready var pivot = $"Transform/Pivot"
 @onready var anim : AnimationPlayer = $"AnimationPlayer"
 @onready var area = $"Transform/Pivot/Area2D"
@@ -26,42 +42,45 @@ func _process(_delta):
 static func same_sign(a, b):
 	return (a >= 0 and b >= 0) or (a <= 0 and b <= 0)
 
-func do_attack_cycle(cycle: int, position: Vector2, direction: Vector2, enemies):
+func do_attack_cycle(cycle: int, pos: Vector2, direction: Vector2, enemies):
 	print(global_scale)
 
 	## bad practice, rotation causes relevant scale to be y
 	if same_sign(direction.x, global_scale.y):
-		#if cycle == Attacks.STAB:
-		if true:
-			stab(position, direction, enemies)
+		attacks[cycle].do_attack.call(pos, direction, enemies)
 
-		#if cycle == Attacks.SWING:
-		#	swing()
+class Attack:
+	var damage: float
+	var anim_args : Array
+	var anim_reset_args : Array
+	var item : Katana
 
-
-
-func attack_end():
-	await anim.animation_finished
-	anim.play("Stab", -1.0, -1, true)
-	await anim.animation_finished
-	anim.play("RESET")
-	is_attacking = false
-	transform_node.rotation_degrees = 0
-
-	entities_attacked = []
-
-func stab(position: Vector2, direction: Vector2, enemies):
-	is_attacking = true
-	transform_node.look_at(position)
-
-	anim.play("Stab", -1, 2.0)
-
-	await attack_end()
-
-func swing():
-	anim.play("Swing")
+	func _init(d, forward, back, item_) -> void:
+		damage = d
+		anim_args = forward
+		anim_reset_args = back
+		item = item_
 
 
+	func attack_end():
+		await item.anim.animation_finished
+		item.anim.play.callv(anim_reset_args)
+		#("Stab", -1.0, -1, true)
+		await item.anim.animation_finished
+		item.anim.play("RESET")
+		item.is_attacking = false
+		item.transform_node.rotation_degrees = 0
+
+		item.entities_attacked = []
+
+	func do_attack(position: Vector2, direction: Vector2, enemies):
+		item.is_attacking = true
+		item.transform_node.look_at(position)
+
+		#item.anim.play("Stab", -1, 2.0)
+		item.anim.play.callv(anim_args)
+
+		await attack_end()
 
 func _on_area_2d_body_entered(body):
 	if body is Entity:
