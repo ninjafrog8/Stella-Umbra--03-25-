@@ -8,8 +8,6 @@ var attack_cycle : int = 0
 
 var ATTACK_CYCLE_END: int = 1
 
-@export var damage_dealt : float
-
 func on_inventory_add(player_: Player, hand_: Node2D):
 	player = player_
 	hand = hand_
@@ -25,3 +23,7 @@ func do_attack_cycle(cycle: int, position: Vector2, direction: Vector2, enemies)
 
 func defend(position: Vector2, direction: Vector2, enemies):
 	pass
+
+static func same_sign(a, b):
+	return (a >= 0 and b >= 0) or (a <= 0 and b <= 0)
+

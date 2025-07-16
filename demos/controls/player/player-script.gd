@@ -311,7 +311,7 @@ class Inventory:
 		if Input.is_action_just_pressed("left_click"):
 			held_item.attack(mouse_pos, direction, enemies)
 
-		if Input.is_action_just_pressed("right_click"):
+		if Input.is_action_pressed("right_click"):
 			
 			held_item.defend(mouse_pos, direction, enemies)
 

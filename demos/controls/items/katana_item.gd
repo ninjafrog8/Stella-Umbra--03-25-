@@ -40,14 +40,16 @@ func _process(_delta):
 				entities_attacked.append(b)
 				(b as Entity).deal_damage(attack_performed.damage)
 
-static func same_sign(a, b):
-	return (a >= 0 and b >= 0) or (a <= 0 and b <= 0)
+
+func event_in_dir(dir):
+	
+	## bad practice, due to rotation of sprite in image, relevant scale is y
+	return same_sign(dir.x, global_scale.y)
 
 func do_attack_cycle(cycle: int, pos: Vector2, direction: Vector2, enemies):
 	print(global_scale)
 
-	## bad practice, rotation causes relevant scale to be y
-	if same_sign(direction.x, global_scale.y):
+	if event_in_dir(direction):
 		attacks[cycle].do_attack.call(pos, direction, enemies)
 
 class Attack:
@@ -91,3 +93,9 @@ func _on_area_2d_body_entered(body):
 func _on_area_2d_body_exited(body):
 	if body is Entity:
 		entities_in_item.erase(body)
+
+func defend(pos: Vector2, direction: Vector2, enemies):
+
+
+	if event_in_dir(direction):
+		transform_node.look_at(pos)

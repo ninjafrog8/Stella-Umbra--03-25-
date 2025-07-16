@@ -100,7 +100,6 @@ size = Vector2(135, 15)
 
 [node name="Katana-inv" type="Node2D"]
 script = ExtResource("1_c4q0x")
-damage_dealt = 20.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
