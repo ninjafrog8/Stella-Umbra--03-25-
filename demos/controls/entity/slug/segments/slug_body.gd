@@ -7,8 +7,6 @@ extends ComplexEntity
 func _ready():
 	var r = slug_segments_resource
 
-	print("loaded")
-
 	var last_center = 0
 
 	for s in r.segment_sizes:
@@ -28,7 +26,5 @@ func _ready():
 
 		new.add_child(col)
 		last_center = new_center
-
-		print(s)
 
 	super()

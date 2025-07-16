@@ -26,8 +26,6 @@ func max_health_sum():
 	return ArrayUtil.iterate_and_sum(segments, func (x, _i): return x.entity_resource.max_health)
 
 func should_entity_die():
-	print(segments_max_health, " ", health_sum())
-
 	if (1 - (health_sum() / segments_max_health)) * 100 > entity_resource.max_health:
 		die()
 

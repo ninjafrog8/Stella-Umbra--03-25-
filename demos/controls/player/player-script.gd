@@ -28,10 +28,21 @@ class HandleMovement:
 	@export var speed: float = 2000.0
 	@export var jump_speed: float = 1500.0
 	@export var gravity: float = 50
+
 	var player : Player
 	
 	var jump_buffer : TimeoutProperty = null
 	var coyote_time : TimeoutProperty.CoyoteTimeTimeout = null
+
+	var dash : TimeoutProperty = null
+	var dash_cooldown : TimeoutProperty = null
+	@export var dash_speed : float = 1000#100
+	class DashTimeoutData:
+		var dir : Vector2
+		var last_velocity : Vector2
+		func _init(d, v) -> void:
+			dir = d
+			last_velocity = v
 	
 	var calculated_velocity := Vector2.ZERO
 	
@@ -43,15 +54,36 @@ class HandleMovement:
 		
 		jump_buffer = TimeoutProperty.new(0.07, player)
 		coyote_time = TimeoutProperty.CoyoteTimeTimeout.new(0.1, player)
+
+		dash = TimeoutProperty.new(0.05, player) #0.1, player)
+		dash_cooldown = TimeoutProperty.new(0.5, player) 
 	
 	func process(_delta : float) -> void:
 		input_and_movement(_delta)
+
+	func process_dash(_delta : float, dir : Vector2):
+		if dash.is_active:
+			calculated_velocity = dash.data.dir * dash_speed
+
+			return ## dash is active, no need to process anything else
+
+		var on_cooldown_end: Callable = func ():
+			#calculated_velocity = dash.data.last_velocity
+			dash_cooldown.activate()
+
+		if Input.is_action_just_pressed("dodge") and dash_cooldown.is_active == false:
+			var data = DashTimeoutData.new(dir, calculated_velocity)
+			dash.activate(data, on_cooldown_end)
+			#calculated_velocity = Vector2.ZERO
+		
 		
 	func input_and_movement(_delta: float) -> void:
 		var direction = PlayerState.process_input_direction()
 		var p = player
 		
 		## TIMEOUT PROPERTIES
+		process_dash(_delta, direction)
+
 		if Input.is_action_just_pressed("jump"):
 			jump_buffer.activate()
 				
@@ -67,7 +99,7 @@ class HandleMovement:
 			var multiplicand := 1.0
 			var weight := 0.7
 			
-			if Input.is_action_pressed("run") == true:
+			if Input.is_action_pressed("crouch") == true:
 				multiplicand = 0.3
 				weight = 0.75
 			
@@ -290,7 +322,7 @@ class HandleEntities:
 	func ready():
 		Signals.entity_location.connect(on_entity_location)
 
-	func process(delta):
+	func process(_delta):
 		entities_found = []
 
 	func on_entity_location(position: Vector2, entity: Entity):
