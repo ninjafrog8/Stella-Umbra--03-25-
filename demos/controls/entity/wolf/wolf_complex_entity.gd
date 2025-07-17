@@ -38,7 +38,7 @@ class ManageState:
 
 		timer = Timer.new()
 		e.add_child(timer)
-		#timer.one_shot = true
+		timer.one_shot = true
 
 	func process(delta):
 		current_state.process()
@@ -49,6 +49,13 @@ class ManageState:
 
 		current_state = states[new_state]
 		current_state.enter()
+
+	func on_timeout(time : float, f : Callable):
+		var t = timer
+
+		t.start(time)
+
+		t.timeout.connect(f, CONNECT_ONE_SHOT)
 
 class State:
 	var state_type : int
@@ -73,14 +80,9 @@ class State:
 			super(o, StateTypes.IDLE)
 
 		func enter():
-			var t = manager.timer
-
-			t.start(randf_range(1.0, 5.0))
-
-			t.timeout.connect(
-				func ():
-					manager.transition_to(StateTypes.WANDER),
-				CONNECT_ONE_SHOT
+			manager.on_timeout(
+				randf_range(1.0, 5.0),
+				func (): manager.transition_to(StateTypes.WANDER),
 			)
 
 	class Wander extends State:
@@ -90,7 +92,8 @@ class State:
 		var dir : Vector2
 
 		func process():
-			manager.owner.global_position += dir * 10
+			manager.owner.velocity = dir * 100
+			manager.owner.move_and_slide()
 
 		func enter():
 			dir = [Vector2.LEFT, Vector2.RIGHT][randi_range(0, 1)]

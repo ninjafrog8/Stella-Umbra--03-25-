@@ -14,7 +14,7 @@ var attacks : Array[Attack] = [
 	Attack.new(
 		10.0,
 		["Swing", -1, 1.0],
-		["Swing", -1, -1, true],
+		["Swing", -1, -0.5, true],
 		self
 	)
 ]

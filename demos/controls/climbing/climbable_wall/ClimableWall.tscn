@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bcfsaim4q2wv1" path="res://demos/controls/climbing/climbable_wall/climable_wall.gd" id="1_aul0o"]
 
 [node name="ClimableWall" type="StaticBody2D"]
+collision_layer = 2
+collision_mask = 7
 script = ExtResource("1_aul0o")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

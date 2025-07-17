@@ -15,6 +15,7 @@ slug_segments_resource = ExtResource("2_6lumq")
 entity_resource = ExtResource("3_071t8")
 
 [node name="PhysicsObject" type="CharacterBody2D" parent="Body"]
-collision_mask = 2
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("3_41nqf")
 entity_resource = ExtResource("5_071t8")

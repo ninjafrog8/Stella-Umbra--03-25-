@@ -127,11 +127,9 @@ dodge={
 
 [layer_names]
 
-2d_physics/layer_1="ground & body bones"
+2d_physics/layer_1="objects"
 2d_physics/layer_2="ground only"
-2d_physics/layer_4="build layer 1"
-2d_physics/layer_5="build layer 2"
-2d_physics/layer_6="build layer 3"
+2d_physics/layer_3="entity segments"
 
 [physics]
 

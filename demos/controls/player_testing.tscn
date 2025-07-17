@@ -38,6 +38,8 @@ inventory_item_scene = ExtResource("3_xv3ed")
 [node name="Walls" type="Node2D" parent="."]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Walls"]
+collision_layer = 2
+collision_mask = 7
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D"]
 position = Vector2(0, 40)
@@ -45,6 +47,8 @@ scale = Vector2(10, 1)
 shape = SubResource("RectangleShape2D_siesg")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="Walls"]
+collision_layer = 2
+collision_mask = 7
 script = ExtResource("3_snfvn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D2"]
@@ -65,7 +69,7 @@ position = Vector2(1592, -212)
 position = Vector2(2633, 0)
 
 [node name="Wolf" parent="." instance=ExtResource("8_ginlc")]
-position = Vector2(1000, 0)
+position = Vector2(981, -16)
 scale = Vector2(1.4, 1.4)
 
 [editable path="Walls/ClimableWall"]

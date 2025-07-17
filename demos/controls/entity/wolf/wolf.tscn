@@ -12,12 +12,14 @@ size = Vector2(120, 60)
 [sub_resource type="CircleShape2D" id="CircleShape2D_6tqxx"]
 radius = 30.0
 
-[node name="Wolf" type="Node2D"]
+[node name="Wolf" type="CharacterBody2D"]
+collision_mask = 3
 script = ExtResource("1_h6k1s")
 entity_resource = ExtResource("2_h6k1s")
 
 [node name="Body" type="CharacterBody2D" parent="."]
-collision_mask = 2
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("2_6tqxx")
 entity_resource = ExtResource("4_8dtw7")
 
@@ -26,9 +28,21 @@ position = Vector2(0, -30)
 shape = SubResource("RectangleShape2D_5dorx")
 
 [node name="Head" type="CharacterBody2D" parent="."]
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("2_6tqxx")
 entity_resource = ExtResource("5_6fbot")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Head"]
+position = Vector2(-62, -68)
+shape = SubResource("CircleShape2D_6tqxx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_5dorx")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+visible = false
 position = Vector2(-62, -68)
 shape = SubResource("CircleShape2D_6tqxx")
