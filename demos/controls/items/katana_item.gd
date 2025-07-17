@@ -7,14 +7,14 @@ enum Attacks { STAB, SWING }
 var attacks : Array[Attack] = [
 	Attack.new(
 		20.0,
-		["Stab", -1, 2.0],
+		["Stab", -1, 1.5],
 		["Stab", -1, -1, true],
 		self
 	),
-	Attack.new(
+	RestrictedAttack.new(
 		10.0,
 		["Swing", -1, 1.0],
-		["Swing", -1, -0.5, true],
+		["SwingRev", -1, 1.0],
 		self
 	)
 ]
@@ -22,7 +22,7 @@ var attacks : Array[Attack] = [
 @onready var pivot = $"Transform/Pivot"
 @onready var anim : AnimationPlayer = $"AnimationPlayer"
 @onready var area = $"Transform/Pivot/Area2D"
-@onready var transform_node = $"Transform"
+@onready var transform_node : Node2D = $"Transform"
 
 var entities_in_item : Array[Entity]
 var entities_attacked : Array[Entity]
@@ -47,7 +47,7 @@ func event_in_dir(dir):
 	return same_sign(dir.x, global_scale.y)
 
 func do_attack_cycle(cycle: int, pos: Vector2, direction: Vector2, enemies):
-	if event_in_dir(direction):
+	if event_in_dir(direction) and is_attacking == false:
 		attacks[cycle].do_attack.call(pos, direction, enemies)
 
 class Attack:
@@ -65,24 +65,43 @@ class Attack:
 
 	func attack_end():
 		await item.anim.animation_finished
+
 		item.anim.play.callv(anim_reset_args)
 		#("Stab", -1.0, -1, true)
 		await item.anim.animation_finished
 		item.anim.play("RESET")
 		item.is_attacking = false
+
 		item.transform_node.rotation_degrees = 0
 
 		item.entities_attacked = []
 
 	func do_attack(position: Vector2, direction: Vector2, enemies):
 		item.is_attacking = true
-		item.transform_node.look_at(position)
 		item.attack_performed = self
 
+		transform_item(position, direction, enemies, item.transform_node)
 		#item.anim.play("Stab", -1, 2.0)
+		
 		item.anim.play.callv(anim_args)
 
 		await attack_end()
+
+	func transform_item(pos : Vector2, dir : Vector2, enemies, transform_node : Node2D):
+		
+		transform_node.look_at(pos)
+
+class RestrictedAttack extends Attack:
+	func transform_item(pos : Vector2, dir : Vector2, enemies, transform_node : Node2D):
+		var look_at = Vector2(100, 100).normalized() 
+
+		var left_right_dir = Vector2(-1, 1) if dir.x < 0 else Vector2(1, 1)
+
+		var new_pos = (left_right_dir * look_at) + transform_node.global_position
+
+		transform_node.look_at(
+			new_pos
+		)
 
 func _on_area_2d_body_entered(body):
 	if body is Entity:
