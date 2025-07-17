@@ -66,13 +66,14 @@ class Attack:
 	func attack_end():
 		await item.anim.animation_finished
 
+		item.is_attacking = false
 		item.anim.play.callv(anim_reset_args)
 		#("Stab", -1.0, -1, true)
 		await item.anim.animation_finished
 		item.anim.play("RESET")
-		item.is_attacking = false
 
-		item.transform_node.rotation_degrees = 0
+		if item.is_attacking == false:
+			item.transform_node.rotation_degrees = 0
 
 		item.entities_attacked = []
 
@@ -93,7 +94,7 @@ class Attack:
 
 class RestrictedAttack extends Attack:
 	func transform_item(pos : Vector2, dir : Vector2, enemies, transform_node : Node2D):
-		var look_at = Vector2(100, 100).normalized() 
+		var look_at = Vector2(100, 30).normalized() 
 
 		var left_right_dir = Vector2(-1, 1) if dir.x < 0 else Vector2(1, 1)
 
