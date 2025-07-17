@@ -47,8 +47,6 @@ func event_in_dir(dir):
 	return same_sign(dir.x, global_scale.y)
 
 func do_attack_cycle(cycle: int, pos: Vector2, direction: Vector2, enemies):
-	print(global_scale)
-
 	if event_in_dir(direction):
 		attacks[cycle].do_attack.call(pos, direction, enemies)
 

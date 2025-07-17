@@ -1,0 +1,101 @@
+extends ComplexEntity
+
+@onready var state_manager = ManageState.new(self)
+
+
+func _ready() -> void:
+	super()
+	state_manager.transition_to(state_manager.StateTypes.IDLE)
+
+## does not need to be called every frame
+func _process(delta):
+	super(delta)
+
+	state_manager.process(delta)
+
+class ManageState:
+	enum StateTypes { 
+		IDLE,
+		WANDER,
+		ATTACK
+	}
+
+	var states = {
+		StateTypes.IDLE : State.Idle.new(self),
+		StateTypes.WANDER : State.Wander.new(self),
+		StateTypes.ATTACK : State.Attack.new(self)
+	}
+
+	var current_state : State = null
+
+	var alertness : float
+
+	var owner : ComplexEntity = null
+	var timer : Timer = null
+
+	func _init(e) -> void:
+		owner = e
+
+		timer = Timer.new()
+		e.add_child(timer)
+		#timer.one_shot = true
+
+	func process(delta):
+		current_state.process()
+
+	func transition_to(new_state : int):
+		if current_state:
+			current_state.exit()
+
+		current_state = states[new_state]
+		current_state.enter()
+
+class State:
+	var state_type : int
+	var manager : ManageState
+	const StateTypes := ManageState.StateTypes 	
+
+	func _init(o : ManageState, state_type_ : int) -> void:
+		manager = o
+		state_type = state_type_
+
+	func enter():
+		pass
+
+	func exit():
+		pass
+
+	func process():
+		pass
+
+	class Idle extends State:
+		func _init(o : ManageState) -> void:
+			super(o, StateTypes.IDLE)
+
+		func enter():
+			var t = manager.timer
+
+			t.start(randf_range(1.0, 5.0))
+
+			t.timeout.connect(
+				func ():
+					manager.transition_to(StateTypes.WANDER),
+				CONNECT_ONE_SHOT
+			)
+
+	class Wander extends State:
+		func _init(o : ManageState) -> void:
+			super(o, StateTypes.WANDER)
+
+		var dir : Vector2
+
+		func process():
+			manager.owner.global_position += dir * 10
+
+		func enter():
+			dir = [Vector2.LEFT, Vector2.RIGHT][randi_range(0, 1)]
+
+	
+	class Attack extends State:
+		func _init(o : ManageState) -> void:
+			super(o, StateTypes.ATTACK)

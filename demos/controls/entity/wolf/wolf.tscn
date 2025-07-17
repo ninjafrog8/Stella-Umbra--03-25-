@@ -1,0 +1,34 @@
+[gd_scene load_steps=8 format=3 uid="uid://duesfnnhl0b1k"]
+
+[ext_resource type="Script" uid="uid://b4outq2c2t1ou" path="res://demos/controls/entity/wolf/wolf_complex_entity.gd" id="1_h6k1s"]
+[ext_resource type="Script" uid="uid://cg2j36dfapfv8" path="res://demos/controls/entity/entity_segment.gd" id="2_6tqxx"]
+[ext_resource type="Resource" uid="uid://bhphpq3pjf3t0" path="res://demos/controls/entity/wolf/wolf_complex.tres" id="2_h6k1s"]
+[ext_resource type="Resource" uid="uid://dwa28mcth1mdx" path="res://demos/controls/entity/wolf/wolf_body.tres" id="4_8dtw7"]
+[ext_resource type="Resource" uid="uid://ttg1dvxm08c7" path="res://demos/controls/entity/wolf/wolf_head.tres" id="5_6fbot"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5dorx"]
+size = Vector2(120, 60)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6tqxx"]
+radius = 30.0
+
+[node name="Wolf" type="Node2D"]
+script = ExtResource("1_h6k1s")
+entity_resource = ExtResource("2_h6k1s")
+
+[node name="Body" type="CharacterBody2D" parent="."]
+collision_mask = 2
+script = ExtResource("2_6tqxx")
+entity_resource = ExtResource("4_8dtw7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_5dorx")
+
+[node name="Head" type="CharacterBody2D" parent="."]
+script = ExtResource("2_6tqxx")
+entity_resource = ExtResource("5_6fbot")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Head"]
+position = Vector2(-62, -68)
+shape = SubResource("CircleShape2D_6tqxx")

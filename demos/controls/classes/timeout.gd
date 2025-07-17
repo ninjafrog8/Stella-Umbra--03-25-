@@ -35,10 +35,10 @@ func _await_deactive():
 		if id < highest_id:
 			return
 			
-		elapsed += ANY_NODE.get_process_delta_time()
 		if is_instance_valid(ANY_NODE):
+			elapsed += ANY_NODE.get_process_delta_time()
 			await ANY_NODE.get_tree().process_frame
-		## prevent parallel
+		## prevent parallel instances
 		
 	if on_timeout is Callable:
 		on_timeout.call()
