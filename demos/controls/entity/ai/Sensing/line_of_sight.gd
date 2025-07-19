@@ -39,8 +39,6 @@ func check_ray(dg : float):
 	if raycast.is_colliding():
 		data.add_value(dg, raycast)
 
-		#await get_tree().create_timer(0).timeout
-
 class RaycastSweepData:
 	var SIZE : int
 
@@ -83,6 +81,16 @@ class RaycastSweepData:
 
 	func get_entry(dg) -> RaycastSweepData.DataEntry:
 		return dict.get(dg)
+
+	func get_entries_by_obj(obj : CollisionObject2D) -> Array:
+		## could be made more efficient
+
+		var correct_keys = []
+		for key in dict.keys():
+			if dict[key].collider == obj:
+				correct_keys.append(key)
+		return correct_keys
+ 
 
 	func _to_string() -> String:
 

@@ -9,7 +9,7 @@ class_name Player
 @onready var entity_handler = HandleEntities.new()
 
 func _ready():
-	pass
+	self.add_to_group("player")
 
 func _process(_delta: float) -> void:
 	## some are only processed for the player, does not need to check often, move more in??
