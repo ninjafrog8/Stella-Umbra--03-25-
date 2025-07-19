@@ -100,7 +100,7 @@ static func find_most(array : Array[Variant], inverted : bool = false, function 
 
 
 static func sum(array : Array[Variant]):
-	var s = 0
+	var s : Variant = 0 if array is Array[int] or array is Array[float] or array[0] is float or array[0] is int else ""
 	for x in array:
 		s += x
 
@@ -108,3 +108,10 @@ static func sum(array : Array[Variant]):
 
 static func iterate_and_sum(array : Array[Variant], f : Callable):
 	return sum(iterate(array, f))
+
+static func zip(a: Array, b: Array) -> Array:
+	var result := []
+	var count : int = min(a.size(), b.size())
+	for i in range(count):
+		result.append([a[i], b[i]])
+	return result

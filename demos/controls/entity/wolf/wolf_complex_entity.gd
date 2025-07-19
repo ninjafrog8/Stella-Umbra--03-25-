@@ -1,7 +1,8 @@
 extends ComplexEntity
 
 @onready var state_manager = ManageState.new(self)
-
+@onready var brain = Brain.new(self)
+@onready var vision = Vision.new(self)
 
 func _ready() -> void:
 	super()
@@ -17,18 +18,18 @@ class ManageState:
 	enum StateTypes { 
 		IDLE,
 		WANDER,
+		TARGET, 
 		ATTACK
 	}
 
 	var states = {
 		StateTypes.IDLE : State.Idle.new(self),
 		StateTypes.WANDER : State.Wander.new(self),
-		StateTypes.ATTACK : State.Attack.new(self)
+		StateTypes.ATTACK : State.Attack.new(self),
+		StateTypes.TARGET : State.Target.new(self)
 	}
 
 	var current_state : State = null
-
-	var alertness : float
 
 	var owner : ComplexEntity = null
 	var timer : Timer = null
@@ -92,13 +93,38 @@ class State:
 		var dir : Vector2
 
 		func process():
-			manager.owner.velocity = dir * 100
+			manager.owner.velocity = dir * 200
 			manager.owner.move_and_slide()
 
 		func enter():
 			dir = [Vector2.LEFT, Vector2.RIGHT][randi_range(0, 1)]
 
+	class Target extends State:
+		func _init(o : ManageState) -> void:
+			super(o, StateTypes.ATTACK)
+
+		func enter():
+			pass
 	
 	class Attack extends State:
 		func _init(o : ManageState) -> void:
 			super(o, StateTypes.ATTACK)
+
+class Brain:
+	var owner : ComplexEntity
+
+	var alertness : float
+
+	func _init(e) -> void:
+		owner = e
+
+
+class Vision:
+	var owner : ComplexEntity
+	var sensing : SimpleSensing
+
+	func _init(e) -> void:
+		owner = e
+		sensing = owner.get_node("SimpleSensing")
+
+	
