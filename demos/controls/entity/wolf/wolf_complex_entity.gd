@@ -1,7 +1,7 @@
 extends ComplexEntity
 
 @onready var brain : Brain = Brain.new(self)
-@onready var vision : Vision = Vision.new(self)
+@onready var senses : Senses = Senses.new(self)
 @onready var state_manager : ManageState = ManageState.new(self)
 
 func _ready() -> void:
@@ -19,14 +19,14 @@ class ManageState:
 		IDLE,
 		WANDER,
 		ATTACK,
-		TARGET	
+		HUNT	
 	}
 
 	var states = {
 		StateTypes.IDLE : State.Idle.new(self),
 		StateTypes.WANDER : State.Wander.new(self),
 		StateTypes.ATTACK : State.Attack.new(self),
-		StateTypes.TARGET : State.Target.new(self)
+		StateTypes.HUNT : State.Hunt.new(self)
 	}
 
 	var current_state : State = null
@@ -42,7 +42,7 @@ class ManageState:
 		timer.one_shot = true
 
 		for s in states.values():
-			s._on_manager_init()
+			s._ready()
 
 	func process(delta):
 		current_state.process()
@@ -68,16 +68,20 @@ class State:
 	const StateTypes := ManageState.StateTypes 
 	var state_type : StateTypes
 	var brain : Brain
-	var vision : Vision
+	var senses : Senses
 
 	func _init(o : ManageState, state_type_ : StateTypes) -> void:
 		manager = o
 		state_type = state_type_
 
-	func _on_manager_init():
+	func _ready():
 		owner = manager.owner
 		brain = owner.brain
-		vision = owner.vision
+		senses = owner.senses
+		ready()
+
+	func ready():
+		pass
 
 
 	func enter():
@@ -109,16 +113,16 @@ class State:
 			owner.velocity = dir * 200
 			owner.move_and_slide()
 
-			if vision.is_player_detected():
-				manager.transition_to(StateTypes.TARGET)
+			if senses.is_player_detected():
+				manager.transition_to(StateTypes.HUNT)
 
 
 		func enter():
 			dir = [Vector2.LEFT, Vector2.RIGHT][randi_range(0, 1)]
 
-	class Target extends State:
+	class Hunt extends State:
 		func _init(o : ManageState) -> void:
-			super(o, StateTypes.TARGET)
+			super(o, StateTypes.HUNT)
 
 		func process():
 			var dir = owner.global_position.direction_to(brain.player_last_seen)
@@ -126,14 +130,41 @@ class State:
 			owner.velocity = dir * Vector2(500, 0)
 			owner.move_and_slide()
 
-			vision.is_player_detected()
+			senses.is_player_detected()
+
+			for b in senses.bite_area.get_overlapping_bodies():
+				if b is Player:
+					manager.transition_to(StateTypes.ATTACK)
+					break
 
 		func enter():
 			pass
 	
 	class Attack extends State:
+		var finished : bool
+
 		func _init(o : ManageState) -> void:
 			super(o, StateTypes.ATTACK)
+
+		func enter():
+			finished = false
+
+		func process():
+			senses.is_player_detected()
+
+			if finished == false:
+				for b in senses.bite_area.get_overlapping_bodies():
+					if b is Player:
+						b.deal_damage(20)
+						print("bit player")
+						finished = true
+						manager.on_timeout(
+							0.5,
+							func(): manager.transition_to(StateTypes.HUNT)
+						)
+
+
+		
 
 class Brain:
 	var owner : ComplexEntity
@@ -146,13 +177,16 @@ class Brain:
 		owner = e
 
 
-class Vision:
+class Senses:
 	var owner : ComplexEntity
 	var sensing : SimpleSensing
+
+	var bite_area : Area2D
 
 	func _init(e) -> void:
 		owner = e
 		sensing = owner.get_node("SimpleSensing")
+		bite_area = owner.get_node("Area2D")
 
 
 	func has_detected_player():

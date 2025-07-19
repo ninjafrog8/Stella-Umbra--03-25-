@@ -69,7 +69,6 @@ position = Vector2(1592, -212)
 position = Vector2(2633, 0)
 
 [node name="Wolf" parent="." instance=ExtResource("8_ginlc")]
-position = Vector2(981, -16)
-scale = Vector2(1.4, 1.4)
+position = Vector2(981, 0)
 
 [editable path="Walls/ClimableWall"]
