@@ -36,7 +36,7 @@ func _init():
 func _process(_delta):
 	if is_attacking:
 		for b in entities_in_item:
-			if not(b in entities_attacked):
+			if not(b in entities_attacked) and not(b is Player):
 				entities_attacked.append(b)
 				(b as Entity).deal_damage(attack_performed.damage)
 

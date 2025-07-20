@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://dwa28mcth1mdx" path="res://demos/controls/entity/wolf/resources/wolf_body.tres" id="4_8dtw7"]
 [ext_resource type="Resource" uid="uid://ttg1dvxm08c7" path="res://demos/controls/entity/wolf/resources/wolf_head.tres" id="5_6fbot"]
 [ext_resource type="Texture2D" uid="uid://d2ps4iahf8ral" path="res://assets/art/wolf/wolf_body.png" id="5_qboom"]
-[ext_resource type="PackedScene" uid="uid://cjncb427npl8o" path="res://demos/controls/entity/ai/Sensing/SimpleSensing.tscn" id="6_8dtw7"]
+[ext_resource type="PackedScene" uid="uid://cjncb427npl8o" path="res://demos/controls/entity/components/Sensing/SimpleSensing.tscn" id="6_8dtw7"]
 [ext_resource type="Texture2D" uid="uid://cc6vkq5jnx8q2" path="res://assets/art/wolf/wolf_head.png" id="7_rbn2v"]
 [ext_resource type="Resource" uid="uid://dwqqstv1new1w" path="res://demos/controls/entity/wolf/resources/wolf_backleg1.tres" id="8_8xhkb"]
 [ext_resource type="Texture2D" uid="uid://en34vn4c8ykm" path="res://assets/art/wolf/wolf_backleg1.png" id="8_wvelb"]
@@ -71,6 +71,7 @@ rotation = 1.46632
 shape = SubResource("CapsuleShape2D_ge0bx")
 
 [node name="Head" type="CharacterBody2D" parent="."]
+position = Vector2(-47, -77)
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("2_6tqxx")
@@ -78,14 +79,14 @@ entity_resource = ExtResource("5_6fbot")
 
 [node name="Sprite2D" type="Sprite2D" parent="Head"]
 modulate = Color(0, 0, 0, 1)
-position = Vector2(-5.75203, -8.57979)
+position = Vector2(41.248, 68.42)
 rotation = 0.0488692
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("7_rbn2v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Head"]
 visible = false
-position = Vector2(-58, -92)
+position = Vector2(-11, -15)
 shape = SubResource("CircleShape2D_6tqxx")
 
 [node name="Backleg1" type="CharacterBody2D" parent="."]

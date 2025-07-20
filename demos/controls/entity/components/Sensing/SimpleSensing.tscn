@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3 uid="uid://cjncb427npl8o"]
 
-[ext_resource type="Script" uid="uid://bnyfy1vyym0ce" path="res://demos/controls/entity/ai/Sensing/line_of_sight.gd" id="1_72qv7"]
-[ext_resource type="Script" uid="uid://brp5qwl0ss0cr" path="res://demos/controls/entity/ai/Sensing/simple_sensing.gd" id="1_e15pw"]
-[ext_resource type="Script" uid="uid://s1iaiu27xx4c" path="res://demos/controls/entity/ai/Sensing/line_of_sight_resource.gd" id="2_hphtd"]
+[ext_resource type="Script" uid="uid://bnyfy1vyym0ce" path="res://demos/controls/entity/components/Sensing/line_of_sight.gd" id="1_72qv7"]
+[ext_resource type="Script" uid="uid://brp5qwl0ss0cr" path="res://demos/controls/entity/components/Sensing/simple_sensing.gd" id="1_e15pw"]
+[ext_resource type="Script" uid="uid://s1iaiu27xx4c" path="res://demos/controls/entity/components/Sensing/line_of_sight_resource.gd" id="2_hphtd"]
 
 [sub_resource type="Curve" id="Curve_e15pw"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.683367, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -8.02858, 0.0, 0, 0]

@@ -1,8 +1,17 @@
 extends ComplexEntity
+class_name Wolf
 
 @onready var brain : Brain = Brain.new(self)
 @onready var senses : Senses = Senses.new(self)
 @onready var state_manager : ManageState = ManageState.new(self)
+@onready var body_manager : Body = Body.new(self)
+
+class Body:
+	var o : ComplexEntity
+	var head : EntitySegment
+	func _init(owner : ComplexEntity):
+		o = owner
+		head = o.get_node("Head")
 
 func _ready() -> void:
 	super()
@@ -19,14 +28,16 @@ class ManageState:
 		IDLE,
 		WANDER,
 		ATTACK,
-		HUNT	
+		HUNT,
+		LOCATE	
 	}
 
 	var states = {
 		StateTypes.IDLE : State.Idle.new(self),
 		StateTypes.WANDER : State.Wander.new(self),
 		StateTypes.ATTACK : State.Attack.new(self),
-		StateTypes.HUNT : State.Hunt.new(self)
+		StateTypes.HUNT : State.Hunt.new(self),
+		StateTypes.LOCATE : State.Locate.new(self)
 	}
 
 	var current_state : State = null
@@ -78,6 +89,7 @@ class State:
 		owner = manager.owner
 		brain = owner.brain
 		senses = owner.senses
+		assert(manager.states[state_type] == self,"{0} has wrongly named class".format(self))
 		ready()
 
 	func ready():
@@ -103,6 +115,11 @@ class State:
 				func (): manager.transition_to(StateTypes.WANDER),
 			)
 
+		func process():
+			## low alertness?
+			if senses.is_player_detected():
+				manager.transition_to(StateTypes.HUNT)
+
 	class Wander extends State:
 		func _init(o : ManageState) -> void:
 			super(o, StateTypes.WANDER)
@@ -121,21 +138,37 @@ class State:
 			dir = [Vector2.LEFT, Vector2.RIGHT][randi_range(0, 1)]
 
 	class Hunt extends State:
+		var los_on_player : bool 
+
 		func _init(o : ManageState) -> void:
 			super(o, StateTypes.HUNT)
 
 		func process():
-			var dir = owner.global_position.direction_to(brain.player_last_seen)
+			var p_pos = Player.get_player_from_node(owner).global_position
+			var dir = owner.global_position.direction_to(p_pos)
 
 			owner.velocity = dir * Vector2(500, 0)
 			owner.move_and_slide()
 
-			senses.is_player_detected()
+			owner.body_manager.head.look_at(p_pos)
+			owner.body_manager.head.rotation_degrees += 180
+
+			var los = senses.is_player_detected()
+
+			if los == false and los_on_player == true:
+				manager.on_timeout(
+					1.0,
+					func(): manager.transition_to(StateTypes.LOCATE)
+				)
+			los_on_player = los
 
 			for b in senses.bite_area.get_overlapping_bodies():
 				if b is Player:
 					manager.transition_to(StateTypes.ATTACK)
 					break
+
+
+				
 
 		func enter():
 			pass
@@ -148,6 +181,10 @@ class State:
 
 		func enter():
 			finished = false
+			manager.on_timeout(
+				0.5,
+				func(): manager.transition_to(StateTypes.HUNT)
+			)
 
 		func process():
 			senses.is_player_detected()
@@ -158,20 +195,27 @@ class State:
 						b.deal_damage(20)
 						print("bit player")
 						finished = true
-						manager.on_timeout(
-							0.5,
-							func(): manager.transition_to(StateTypes.HUNT)
-						)
 
+						break
 
-		
+	class Locate extends State:
+
+		func _init(o : ManageState) -> void:
+			super(o, StateTypes.LOCATE)
+
+		func enter():
+			pass
+
+		func process():
+			if senses.is_player_detected():
+				manager.transition_to(StateTypes.HUNT)
 
 class Brain:
 	var owner : ComplexEntity
 
 	var alertness : float
 
-	var player_last_seen : Vector2
+	var player_last_seen : bool
 
 	func _init(e) -> void:
 		owner = e
@@ -198,7 +242,8 @@ class Senses:
 		var b = randf() <= has_detected_player()
 
 		## inpure, refactor (object_detected_location is also inpure, see simple sensing)
-		if b:
-			owner.brain.player_last_seen = sensing.object_detected_location
+		#if b:
+		#	owner.brain.player_last_seen = sensing.object_detected_location
+		owner.brain.player_last_seen = b
 
 		return b

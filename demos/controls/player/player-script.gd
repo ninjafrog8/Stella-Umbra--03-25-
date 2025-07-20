@@ -327,3 +327,7 @@ class HandleEntities:
 
 	func on_entity_location(position: Vector2, entity: Entity):
 		entities_found.append([position, entity])
+
+
+static func get_player_from_node(any_node : Node):
+	return any_node.get_tree().get_nodes_in_group("Player").front()

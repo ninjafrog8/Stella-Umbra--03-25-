@@ -24,3 +24,7 @@ func deal_damage(damage_to_deal: float) -> void:
 
 func die():
 	queue_free()
+
+
+func get_player() -> Player:
+	return Player.get_player_from_node(self)
