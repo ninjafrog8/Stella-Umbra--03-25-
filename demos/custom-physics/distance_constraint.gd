@@ -13,7 +13,9 @@ extends Node2D
 func _ready() -> void:
 	assert((null in children_bodies) == false, "missing child body")
 
-func _physics_process(_delta: float) -> void:
+	PhysicsManager.physics_constraint_process.connect(process)
+
+func process(_delta: float) -> void:
 	if on == false:
 		return
 
@@ -26,20 +28,12 @@ func _physics_process(_delta: float) -> void:
 
 	var midpint_to_target = (dir * constraint_length * 0.5)
 
-	var t1 = midpoint - midpint_to_target
-	var t2 = midpoint + midpint_to_target
-
-	var targets = [t1, t2]
+	var targets = [-1, +1].map(func(x): return midpoint + (x * midpint_to_target))
 
 	for i in range(2):
 		var b = children_bodies[i]
 
-		b.global_position = targets[i]
-		#b.move_and_collide(SolverMath.vector_from_to(b.global_position, targets[i]))
+		var relative_adjustment = SolverMath.vector_from_to(b.global_position, targets[i])
+		b.constraint_adjustments += relative_adjustment
 
-		#children_bodies[0].move_and_collide(SolverMath.vector_from_to(children_bodies[0].global_position, t1) * delta)
-		#children_bodies[1].move_and_collide(SolverMath.vector_from_to(children_bodies[1].global_position, t2) * delta)
-	
 	line.points = children_bodies.map(func (x): return x.global_position)
-
-	print(targets)

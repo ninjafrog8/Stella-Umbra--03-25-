@@ -41,23 +41,27 @@ end_cap_mode = 2
 [node name="Ball1" type="CharacterBody2D" parent="."]
 position = Vector2(215, 220)
 script = ExtResource("1_c0hrq")
-bouncyness = 0.8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball1"]
 shape = SubResource("CircleShape2D_duygd")
 
 [node name="Ball2" type="CharacterBody2D" parent="."]
-position = Vector2(71, 196)
+position = Vector2(143, 208)
 script = ExtResource("1_c0hrq")
-bouncyness = 0.8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball2"]
 shape = SubResource("CircleShape2D_duygd")
 
 [node name="Ball3" type="CharacterBody2D" parent="."]
-position = Vector2(336, 181)
+position = Vector2(45, -78)
 script = ExtResource("1_c0hrq")
-bouncyness = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball3"]
+shape = SubResource("CircleShape2D_duygd")
+
+[node name="Ball4" type="CharacterBody2D" parent="."]
+position = Vector2(216, 102)
+script = ExtResource("1_c0hrq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball4"]
 shape = SubResource("CircleShape2D_duygd")

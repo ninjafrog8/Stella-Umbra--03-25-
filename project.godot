@@ -15,6 +15,10 @@ config/version="0.0"
 run/main_scene="res://demos/tests/shaders/shader test.tscn"
 config/features=PackedStringArray("4.4", "Forward Plus")
 
+[autoload]
+
+PhysicsManager="*res://demos/custom-physics/globals/physics_manager_autoload.gd"
+
 [debug]
 
 settings/gdscript/max_call_stack=2047

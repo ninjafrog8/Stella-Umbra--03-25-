@@ -6,10 +6,15 @@ var gravity : Vector2 = Vector2.DOWN * 980
 
 const JITTER_THRESOLD = 0.1
 
+var constraint_adjustments : Vector2 = Vector2.ZERO
+
+func _ready() -> void:
+	PhysicsManager.physics_object_process.connect(process)
+
 func calculate_acceleration():
 	return gravity
 
-func _physics_process(delta_time: float) -> void:
+func process(delta_time: float) -> void:
 	var acceleration = calculate_acceleration()
 	physics_step(delta_time, acceleration)
 
@@ -19,7 +24,8 @@ func physics_step(delta_time : float, acceleration : Vector2):
 
 
 
-	var start_pos : Vector2 = global_position
+	var start_pos : Vector2 = global_position + constraint_adjustments
+	constraint_adjustments = Vector2.ZERO
 
 	## use last delta time for more accuracy??
 	var implicit_velocity = SolverMath.vector_from_to(last_pos, start_pos) / delta_time
