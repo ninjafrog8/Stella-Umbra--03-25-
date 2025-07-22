@@ -1,19 +1,33 @@
 extends Node2D
+class_name DistanceConstraint
 
 @export var constraint_length : float = 100
 @export var on : bool = true
 
 @onready var line = $"Line2D"
 
-@export_node_path var body1_path
-@export_node_path var body2_path
+@export var body1 : CustomPhysicsBody
+@export var body2 : CustomPhysicsBody
 
-@onready var children_bodies : Array[CustomPhysicsBody] = [get_node(body1_path), get_node(body2_path)]
+var children_bodies : Array[CustomPhysicsBody]
+
+#func _init(body1_, body2_, d : float) -> void:
+#	if body1_ is CustomPhysicsBody:
+#		body1 = body1_
+#	if body1_ is CustomPhysicsBody:
+#		body2 = body2_
+#	else:
+#		print(" custom physics not body recieved")
+
+#	constraint_length = d
 
 func _ready() -> void:
-	assert((null in children_bodies) == false, "missing child body")
+	children_bodies = [body1, body2]
+	if( null in children_bodies):
+		print("missing child body")
 
-	PhysicsManager.physics_constraint_process.connect(process)
+	else:
+		PhysicsManager.physics_constraint_process.connect(process)
 
 func process(_delta: float) -> void:
 	if on == false:
@@ -34,6 +48,7 @@ func process(_delta: float) -> void:
 		var b = children_bodies[i]
 
 		var relative_adjustment = SolverMath.vector_from_to(b.global_position, targets[i])
-		b.constraint_adjustments += relative_adjustment
+		b.constraint_adjustments.append(relative_adjustment)
 
-	line.points = children_bodies.map(func (x): return x.global_position)
+	if line != null:
+		line.points = children_bodies.map(func (x): return x.global_position)

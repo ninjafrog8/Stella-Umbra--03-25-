@@ -1,0 +1,79 @@
+extends Node2D
+class_name CircleConstraint
+
+var particles : Array[CustomPhysicsBody] = []
+
+@export var child_particle : CustomPhysicsBody
+@export var child_constraint : DistanceConstraint
+@export var radius : float = 50
+@export var point_count : int = 10
+@export var start_dg : float = 0.0
+
+var desired_area : float 
+@export var scaling_coefficient : float
+
+func _ready() -> void:
+	var start = Vector2.UP.rotated(deg_to_rad(start_dg)) * radius
+
+	for i in range(point_count):
+		var new_particle = child_particle.duplicate()
+		new_particle.position = start
+
+		start = start.rotated(2 * PI / point_count)
+		
+		add_child(new_particle)
+
+		particles.append(new_particle)
+
+	var particle_distance = particles[1].global_position.distance_to(particles[2].global_position) 
+
+	for i in range(point_count):
+		var b1 = particles[i - 1]
+		var b2 = particles[i]
+
+		var constraint = child_constraint.duplicate()
+		constraint.body1 = b1
+		constraint.body2 = b2
+		constraint.constraint_length = particle_distance 
+
+		get_tree().get_root().add_child.call_deferred(constraint)
+
+
+	child_particle.queue_free()
+	child_constraint.queue_free()
+
+	var points = SolverMath.node_positions(particles)
+	desired_area = SolverMath.area_of_polygon2(points)
+
+	PhysicsManager.physics_constraint_process.connect(process)
+
+func process(delta):
+	dilation(delta)
+
+func dilation(delta : float):
+	var points = SolverMath.node_positions(particles)
+	var current_area = SolverMath.area_of_polygon2(points)
+
+	var scale_multiplicand = scaling_coefficient * (desired_area - current_area)
+
+	#SolverMath.print_num_list([desired_area, current_area])
+
+	for i in range(particles.size()):
+		scale_particle(i, scale_multiplicand, delta)
+
+func scale_particle(index : int, scale_multiplicand : float, delta : float):
+	var next = particles[wrap_particle_index(index + 1)].global_position
+	var before = particles[index - 1].global_position
+
+	var from_to = SolverMath.vector_from_to(before, next)
+	var normal = from_to.normalized()
+
+	var perp = normal.rotated(deg_to_rad(-90))
+
+	particles[index].constraint_adjustments.append(perp * scale_multiplicand * 0.01)
+	#print(perp * scale_multiplicand * 0.01, (perp * scale_multiplicand * 0.01).length())
+	print(scale_multiplicand)
+
+
+func wrap_particle_index(index : int):
+	return index % particles.size()
