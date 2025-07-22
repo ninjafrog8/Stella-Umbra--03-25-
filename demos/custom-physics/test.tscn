@@ -8,6 +8,7 @@
 size = Vector2(2000, 50)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_duygd"]
+radius = 2.0
 
 [node name="Test" type="Node2D"]
 
@@ -19,9 +20,11 @@ shape = SubResource("RectangleShape2D_ibucq")
 
 [node name="Ball1" type="CharacterBody2D" parent="."]
 script = ExtResource("1_c0hrq")
+bouncyness = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball1"]
 shape = SubResource("CircleShape2D_duygd")
+debug_color = Color(1, 1, 1, 0.42)
 
 [node name="DistanceConstraint" type="Node2D" parent="."]
 script = ExtResource("1_duygd")
@@ -37,6 +40,6 @@ position = Vector2(231, 35)
 script = ExtResource("2_duygd")
 child_particle = NodePath("../Ball1")
 child_constraint = NodePath("../DistanceConstraint")
-radius = 100.0
+radius = 60.0
 point_count = 20
 scaling_coefficient = 1.5

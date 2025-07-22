@@ -72,7 +72,8 @@ func scale_particle(index : int, scale_multiplicand : float, delta : float):
 
 	particles[index].constraint_adjustments.append(perp * scale_multiplicand * 0.01)
 	#print(perp * scale_multiplicand * 0.01, (perp * scale_multiplicand * 0.01).length())
-	print(scale_multiplicand)
+	
+	#print(scale_multiplicand)
 
 
 func wrap_particle_index(index : int):

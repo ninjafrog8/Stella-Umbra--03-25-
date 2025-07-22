@@ -10,6 +10,7 @@ var constraint_adjustments : Array[Vector2] = []
 
 func _ready() -> void:
 	PhysicsManager.physics_object_process.connect(process)
+	PhysicsManager.enforce_constraint_process.connect(enforce_constraints)
 
 func calculate_acceleration():
 	return gravity
@@ -17,6 +18,9 @@ func calculate_acceleration():
 func process(delta_time: float) -> void:
 	var acceleration = calculate_acceleration()
 	physics_step(delta_time, acceleration)
+
+func enforce_constraints(delta_time : float):
+	physics_constraint_step(delta_time)
 
 @onready var last_pos : Vector2 = global_position
 
@@ -35,8 +39,6 @@ func physics_step(delta_time : float, acceleration : Vector2):
 
 	var col : KinematicCollision2D = move_and_collide(relative_pos, false, 0.08, true)
 
-
-
 	var end_pos : Vector2 = global_position
 	
 	last_pos = start_pos
@@ -53,7 +55,24 @@ func physics_step(delta_time : float, acceleration : Vector2):
 
 	#SolverMath.print_num_list([end_pos, implicit_velocity])
 
+func physics_constraint_step(_delta_time : float):
+	var adjust = constraint_adjustments.reduce(func(accum, v): return accum + v, Vector2.ZERO) / max(1, len(constraint_adjustments))
 
+	var relative_pos = adjust
+	
+	constraint_adjustments = []
 
+	var col : KinematicCollision2D = move_and_collide(relative_pos, false, 0.08, true)
+
+	var end_pos : Vector2 = global_position
+	
+	#last_pos = start_pos
+
+	if col != null:
+		pass
+
+		## 0.98 seems to prevent gain of height, should correct code more
+		
+		#last_pos = end_pos - (relative_pos.bounce(col.get_normal()) * 0.98 * bouncyness)
 
 	
