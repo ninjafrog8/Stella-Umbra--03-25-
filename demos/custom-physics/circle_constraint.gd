@@ -49,17 +49,27 @@ func _ready() -> void:
 	PhysicsManager.physics_constraint_process.connect(constraint_process)
 	PhysicsManager.physics_object_process.connect(object_process)
 
+	var largest_point : Vector2 = points.max()
+
+	p.uv = points.map(func(x): return x )
+
 func constraint_process(delta):
 	dilation(delta)
 
 func object_process(_delta):
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		var target = get_global_mouse_position()
-		var avg_pos = SolverMath.average(get_points(), Vector2.ZERO)
+		var avg_pos = get_center()
 
 		var dir = avg_pos.direction_to(target)
 
 		apply_force(dir * 2000)
+
+
+@onready var p : Polygon2D = get_parent().get_node("Polygon2D")
+
+func _process(delta: float) -> void:
+	p.polygon = get_points()
 
 func dilation(delta : float):
 	var points = get_points()
@@ -94,3 +104,6 @@ func apply_force(force : Vector2):
 
 func get_points():
 	return SolverMath.node_positions(particles)
+
+func get_center():
+	return SolverMath.average(get_points(), Vector2.ZERO)

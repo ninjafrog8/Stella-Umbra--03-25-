@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://cub3stdrwwrxm"]
+[gd_scene load_steps=7 format=3 uid="uid://cub3stdrwwrxm"]
 
 [ext_resource type="Script" uid="uid://ba3imnht3m8ua" path="res://demos/custom-physics/custom_physics.gd" id="1_c0hrq"]
 [ext_resource type="Script" uid="uid://m3wwxmgelstq" path="res://demos/custom-physics/distance_constraint.gd" id="1_duygd"]
 [ext_resource type="Script" uid="uid://du2vd7o880rrs" path="res://demos/custom-physics/circle_constraint.gd" id="2_duygd"]
+[ext_resource type="Texture2D" uid="uid://ced72jjlbdxbo" path="res://assets/art/icon.svg" id="4_bvg1p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ibucq"]
 size = Vector2(480, 8)
@@ -45,6 +46,7 @@ script = ExtResource("1_c0hrq")
 bouncyness = 0.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball1"]
+visible = false
 shape = SubResource("CircleShape2D_duygd")
 debug_color = Color(0.643175, 0.505057, 0.257799, 0.42)
 
@@ -54,6 +56,7 @@ constraint_length = 10.0
 on = false
 
 [node name="Line2D" type="Line2D" parent="DistanceConstraint"]
+visible = false
 width = 2.0
 default_color = Color(0.823529, 0.760784, 0.996078, 0.568627)
 begin_cap_mode = 2
@@ -66,3 +69,8 @@ child_particle = NodePath("../Ball1")
 child_constraint = NodePath("../DistanceConstraint")
 radius = 60.0
 point_count = 16
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+texture = ExtResource("4_bvg1p")
+texture_offset = Vector2(-130, -50)
+texture_scale = Vector2(0.8, 0.8)
