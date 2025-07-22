@@ -39,3 +39,9 @@ static func area_of_polygon2(points : Array):
 
 static func node_positions(nodes : Array):
 	return nodes.map(func (x): return x.global_position)
+
+static func sum(array : Array, start : Variant = 0):
+	return array.reduce(func(accum, x): return accum + x, start)
+
+static func average(array : Array, start : Variant = 0):
+	return sum(array, start) / max(1, len(array))

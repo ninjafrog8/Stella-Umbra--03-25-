@@ -78,3 +78,5 @@ func scale_particle(index : int, scale_multiplicand : float, delta : float):
 
 func wrap_particle_index(index : int):
 	return index % particles.size()
+
+

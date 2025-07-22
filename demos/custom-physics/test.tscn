@@ -24,7 +24,7 @@ bouncyness = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball1"]
 shape = SubResource("CircleShape2D_duygd")
-debug_color = Color(1, 1, 1, 0.42)
+debug_color = Color(0.583805, 0.506575, 0.19269, 0.42)
 
 [node name="DistanceConstraint" type="Node2D" parent="."]
 script = ExtResource("1_duygd")
@@ -42,4 +42,5 @@ child_particle = NodePath("../Ball1")
 child_constraint = NodePath("../DistanceConstraint")
 radius = 60.0
 point_count = 20
-scaling_coefficient = 1.5
+start_dg = null
+scaling_coefficient = 1.0
