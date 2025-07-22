@@ -50,5 +50,7 @@ func process(_delta: float) -> void:
 		var relative_adjustment = SolverMath.vector_from_to(b.global_position, targets[i])
 		b.constraint_adjustments.append(relative_adjustment)
 
+## not physics calc, so only needs to be done on frame render
+func _process(_delta: float) -> void:
 	if line != null:
 		line.points = children_bodies.map(func (x): return x.global_position)

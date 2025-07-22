@@ -15,7 +15,9 @@ func _ready() -> void:
 	PhysicsManager.enforce_constraint_process.connect(enforce_constraints)
 
 func calculate_acceleration():
-	return SolverMath.sum(forces + CONSTANT_FORCES, Vector2.ZERO)
+	var f = SolverMath.sum(forces + CONSTANT_FORCES, Vector2.ZERO)
+	forces = []
+	return f
 
 func process(delta_time: float) -> void:
 	var acceleration = calculate_acceleration()

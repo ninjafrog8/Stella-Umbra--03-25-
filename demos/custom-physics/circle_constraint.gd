@@ -10,7 +10,7 @@ var particles : Array[CustomPhysicsBody] = []
 @export var start_dg : float = 0.0
 
 var desired_area : float 
-@export var scaling_coefficient : float
+@export var scaling_coefficient : float = 0.01
 
 func _ready() -> void:
 	var start = Vector2.UP.rotated(deg_to_rad(start_dg)) * radius
@@ -45,10 +45,20 @@ func _ready() -> void:
 	var points = SolverMath.node_positions(particles)
 	desired_area = SolverMath.area_of_polygon2(points)
 
-	PhysicsManager.physics_constraint_process.connect(process)
+	PhysicsManager.physics_constraint_process.connect(constraint_process)
+	PhysicsManager.physics_object_process.connect(object_process)
 
-func process(delta):
+func constraint_process(delta):
 	dilation(delta)
+
+func object_process(_delta):
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		var target = get_global_mouse_position()
+		var avg_pos = SolverMath.average(SolverMath.node_positions(particles), Vector2.ZERO)
+
+		var dir = avg_pos.direction_to(target)
+
+		apply_force(dir * 2000)
 
 func dilation(delta : float):
 	var points = SolverMath.node_positions(particles)
@@ -61,7 +71,7 @@ func dilation(delta : float):
 	for i in range(particles.size()):
 		scale_particle(i, scale_multiplicand, delta)
 
-func scale_particle(index : int, scale_multiplicand : float, delta : float):
+func scale_particle(index : int, scale_multiplicand : float, _delta : float):
 	var next = particles[wrap_particle_index(index + 1)].global_position
 	var before = particles[index - 1].global_position
 
@@ -70,13 +80,13 @@ func scale_particle(index : int, scale_multiplicand : float, delta : float):
 
 	var perp = normal.rotated(deg_to_rad(-90))
 
-	particles[index].constraint_adjustments.append(perp * scale_multiplicand * 0.01)
-	#print(perp * scale_multiplicand * 0.01, (perp * scale_multiplicand * 0.01).length())
-	
-	#print(scale_multiplicand)
+	particles[index].constraint_adjustments.append(perp * scale_multiplicand)
 
 
 func wrap_particle_index(index : int):
 	return index % particles.size()
 
 
+func apply_force(force : Vector2):
+	for p in particles:
+		p.apply_force(force)

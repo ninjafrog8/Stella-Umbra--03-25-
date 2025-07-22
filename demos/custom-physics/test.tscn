@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://du2vd7o880rrs" path="res://demos/custom-physics/circle_constraint.gd" id="2_duygd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ibucq"]
-size = Vector2(2000, 50)
+size = Vector2(480, 8)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_duygd"]
 radius = 2.0
@@ -15,12 +15,34 @@ radius = 2.0
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(-115, 325)
+position = Vector2(241, 303)
+shape = SubResource("RectangleShape2D_ibucq")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D"]
+position = Vector2(239, -4)
+shape = SubResource("RectangleShape2D_ibucq")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D2"]
+position = Vector2(-2, 119)
+rotation = 1.57079
+shape = SubResource("RectangleShape2D_ibucq")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="StaticBody2D/StaticBody2D2"]
+position = Vector2(485, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D2/StaticBody2D2"]
+position = Vector2(-2, 119)
+rotation = 1.57079
 shape = SubResource("RectangleShape2D_ibucq")
 
 [node name="Ball1" type="CharacterBody2D" parent="."]
+collision_layer = 2
 script = ExtResource("1_c0hrq")
-bouncyness = 0.0
+bouncyness = 0.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball1"]
 shape = SubResource("CircleShape2D_duygd")
@@ -36,11 +58,9 @@ begin_cap_mode = 2
 end_cap_mode = 2
 
 [node name="CircleConstraint" type="Node2D" parent="." node_paths=PackedStringArray("child_particle", "child_constraint")]
-position = Vector2(231, 35)
+position = Vector2(211, 134)
 script = ExtResource("2_duygd")
 child_particle = NodePath("../Ball1")
 child_constraint = NodePath("../DistanceConstraint")
 radius = 60.0
 point_count = 20
-start_dg = null
-scaling_coefficient = 1.0
