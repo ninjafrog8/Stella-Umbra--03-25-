@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.4", "Forward Plus")
 
 Signals="*res://global/autoload scripts/signals.gd"
 PlayerState="*res://global/autoload scripts/player_state.gd"
+PhysicsManager="*res://demos/custom-physics/globals/physics_manager_autoload.gd"
 
 [debug]
 
@@ -133,12 +134,15 @@ dodge={
 
 [physics]
 
-common/physics_ticks_per_second=240
-common/max_physics_steps_per_frame=32
+common/physics_ticks_per_second=120
 2d/solver/solver_iterations=256
 2d/solver/contact_recycle_radius=0.5
 2d/solver/contact_max_separation=0.1
 2d/solver/contact_max_allowed_penetration=0.01
+
+[physics]
+
+common/physics_ticks_per_second=120
 
 [rendering]
 
