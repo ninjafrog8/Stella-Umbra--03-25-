@@ -38,5 +38,5 @@ script = ExtResource("2_duygd")
 child_particle = NodePath("../Ball1")
 child_constraint = NodePath("../DistanceConstraint")
 radius = 100.0
-point_count = 8
-scaling_coefficient = 1.0
+point_count = 20
+scaling_coefficient = 1.5

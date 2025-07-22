@@ -23,14 +23,15 @@ func process(delta_time: float) -> void:
 func physics_step(delta_time : float, acceleration : Vector2):
 	var adjust = constraint_adjustments.reduce(func(accum, v): return accum + v, Vector2.ZERO) / max(1, len(constraint_adjustments))
 
-	var start_pos : Vector2 = global_position + adjust
-	constraint_adjustments = []
+	var start_pos : Vector2 = global_position 
 
 	## use last delta time for more accuracy??
 	var implicit_velocity = SolverMath.vector_from_to(last_pos, start_pos) / delta_time
 
 	var delta_velocity = acceleration * delta_time
-	var relative_pos = (delta_velocity + implicit_velocity) * delta_time 
+	var relative_pos = (delta_velocity + implicit_velocity) * delta_time + adjust
+	
+	constraint_adjustments = []
 
 	var col : KinematicCollision2D = move_and_collide(relative_pos, false, 0.08, true)
 
