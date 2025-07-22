@@ -34,6 +34,7 @@ func _ready() -> void:
 		var constraint = child_constraint.duplicate()
 		constraint.body1 = b1
 		constraint.body2 = b2
+		constraint.on = true
 		constraint.constraint_length = particle_distance 
 
 		get_tree().get_root().add_child.call_deferred(constraint)
@@ -42,7 +43,7 @@ func _ready() -> void:
 	child_particle.queue_free()
 	child_constraint.queue_free()
 
-	var points = SolverMath.node_positions(particles)
+	var points = get_points()
 	desired_area = SolverMath.area_of_polygon2(points)
 
 	PhysicsManager.physics_constraint_process.connect(constraint_process)
@@ -54,14 +55,14 @@ func constraint_process(delta):
 func object_process(_delta):
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		var target = get_global_mouse_position()
-		var avg_pos = SolverMath.average(SolverMath.node_positions(particles), Vector2.ZERO)
+		var avg_pos = SolverMath.average(get_points(), Vector2.ZERO)
 
 		var dir = avg_pos.direction_to(target)
 
 		apply_force(dir * 2000)
 
 func dilation(delta : float):
-	var points = SolverMath.node_positions(particles)
+	var points = get_points()
 	var current_area = SolverMath.area_of_polygon2(points)
 
 	var scale_multiplicand = scaling_coefficient * (desired_area - current_area)
@@ -90,3 +91,6 @@ func wrap_particle_index(index : int):
 func apply_force(force : Vector2):
 	for p in particles:
 		p.apply_force(force)
+
+func get_points():
+	return SolverMath.node_positions(particles)

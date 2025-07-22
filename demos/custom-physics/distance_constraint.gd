@@ -22,12 +22,13 @@ var children_bodies : Array[CustomPhysicsBody]
 #	constraint_length = d
 
 func _ready() -> void:
-	children_bodies = [body1, body2]
-	if( null in children_bodies):
-		print("missing child body")
+	if on == true:
+		children_bodies = [body1, body2]
+		if( null in children_bodies):
+			print("missing child body")
 
-	else:
-		PhysicsManager.physics_constraint_process.connect(process)
+		else:
+			PhysicsManager.physics_constraint_process.connect(process)
 
 func process(_delta: float) -> void:
 	if on == false:
