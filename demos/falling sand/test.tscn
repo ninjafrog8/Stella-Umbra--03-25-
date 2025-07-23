@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://dvy68ps1xvkdu"]
+
+[ext_resource type="Script" uid="uid://djrkoc2omf1dw" path="res://demos/falling sand/falling_sand.gd" id="1_yu7ax"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_okpq2"]
+size = Vector2(600, 20)
+
+[node name="Test" type="Node2D"]
+script = ExtResource("1_yu7ax")
+
+[node name="Step" type="Timer" parent="."]
+wait_time = 0.05
+autostart = true
+
+[node name="Spawn" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(245, 299)
+shape = SubResource("RectangleShape2D_okpq2")
