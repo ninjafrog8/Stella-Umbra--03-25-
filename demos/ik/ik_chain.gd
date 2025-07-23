@@ -23,7 +23,7 @@ func _ready() -> void:
 	for p in chain_points:
 		pass
 
-func process():
+func _process(delta):
 
 	if Input.is_action_pressed("left_click"):
 		target = get_global_mouse_position()
