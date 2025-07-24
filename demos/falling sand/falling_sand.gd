@@ -2,11 +2,10 @@ extends Node2D
 class_name FallingSand
 
 @onready var spawn_timer : Timer = $"Spawn"
-@onready var step_timer : Timer = $"Step"
 @onready var sprite : Sprite2D = $"Sprite2D"
-@onready var pixel_state = PixelState.new(self, 4)
+@onready var sand_state = SandState.new(self, 4)
 
-class PixelState extends RefCounted:
+class SandState extends RefCounted:
 	var owner : Node2D
 
 	var size : Vector2i
@@ -16,8 +15,11 @@ class PixelState extends RefCounted:
 	
 	const EMPTY_CELL: Color = Color(0, 0, 0, 0)
 	const INVALID_CELL: Color = Color(0, 0, 0, 1)
+
+	var pixel_manager = Pixels.new(self)
 	
 	var pixel_data : Image # compressed texture?
+	var collision_data : BitMap
 	
 	var dirty: bool = true
 	
@@ -48,12 +50,6 @@ class PixelState extends RefCounted:
 			owner.sprite.texture = texture
 		
 		dirty = false
-	
-		#for_each_pixel(
-		#func(pos : Vector2i, p : Color):
-		#	pixel_rect.position = pos * display_size
-		#	owner.draw_rect(pixel_rect, Color.RED)
-		#)
 		
 	func spawn_pixel():
 		var pos := Vector2i(size.x / 2, size.y / 4)
@@ -67,8 +63,10 @@ class PixelState extends RefCounted:
 
 
 	func process_pixel(pos : Vector2i, pixel : Color):
-		set_cell(pos, EMPTY_CELL)
-		set_cell(pos + Vector2i(0, 1), pixel)
+		var instance = pixel_manager.material_instances[Pixels.SAND]	
+	
+		instance.load(pos, pixel)
+	
 
 	func for_each_cell(f : Callable, reverse_x : bool = false, reverse_y : bool = false):
 
@@ -100,13 +98,11 @@ class PixelState extends RefCounted:
 		dirty = true
 
 func _ready() -> void:
-	spawn_timer.timeout.connect(pixel_state.spawn_pixel)
-	#step_timer.timeout.connect(pixel_state.falling_sand_step)
-
-
-func _draw() -> void:
-	pixel_state.draw_pixels()
+	
+	spawn_timer.timeout.connect(sand_state.spawn_pixel)
+	#step_timer.timeout.connect(sand_state.falling_sand_step)
 
 func _process(delta: float) -> void:
-	pixel_state.falling_sand_step()
-	queue_redraw()
+	sand_state.falling_sand_step()
+
+	sand_state.draw_pixels()
