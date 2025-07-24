@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3 uid="uid://cn45kuwjcg6bt"]
 
-[ext_resource type="Script" path="res://demos/custom-physics/custom_physics.gd" id="1_c0hrq"]
-[ext_resource type="Script" path="res://demos/custom-physics/distance_constraint.gd" id="1_duygd"]
-[ext_resource type="Script" path="res://demos/custom-physics/circle_constraint.gd" id="2_duygd"]
+[ext_resource type="Script" uid="uid://ba3imnht3m8ua" path="res://demos/custom-physics/custom_physics.gd" id="1_c0hrq"]
+[ext_resource type="Script" uid="uid://m3wwxmgelstq" path="res://demos/custom-physics/distance_constraint.gd" id="1_duygd"]
+[ext_resource type="Script" uid="uid://du2vd7o880rrs" path="res://demos/custom-physics/circle_constraint.gd" id="2_duygd"]
 [ext_resource type="Texture2D" uid="uid://ced72jjlbdxbo" path="res://assets/art/icon.svg" id="4_bvg1p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ibucq"]
