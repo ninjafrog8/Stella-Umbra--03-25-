@@ -1,9 +1,10 @@
 extends RefCounted
 class_name Pixels
 
-enum {SAND, WATER, SOLID}
+enum {EMPTY, SAND, WATER, SOLID}
 
-var material_instances : Dictionary[int, BasePixel] = {
+var material_instances : Dictionary[int, Variant] = {
+	EMPTY : null,
 	SAND : SandPixel.instance,
 	WATER : WaterPixel.instance,
 	SOLID : SolidPixel.instance
@@ -11,7 +12,16 @@ var material_instances : Dictionary[int, BasePixel] = {
 
 func _init(state : FallingSand.SandState):
 	for pixel_type in material_instances.values():
-		pixel_type.init(state)
+		if pixel_type is BasePixel:
+			pixel_type.init(state)
+
+func set_shader_colors(sprite : Sprite2D):
+	var colors = material_instances.values().map(func(x): return FallingSandUtil.col_vec4f(x.DISPLAY_COLOR) if x != null else Color(0, 0, 0, 0))
+
+	var m : ShaderMaterial = sprite.material
+	m.set_shader_parameter("pixel_colors", colors)
+
+
 
 class BasePixel:
 	var state : FallingSand.SandState
@@ -38,6 +48,7 @@ class BasePixel:
 
 class SandPixel extends BasePixel: 
 	static var instance : BasePixel = SandPixel.new()
+	static var DISPLAY_COLOR = Color8(255, 0, 0, 255)
 	
 	func process():
 		return pos + Vector2i.DOWN
@@ -45,7 +56,9 @@ class SandPixel extends BasePixel:
 	
 class WaterPixel extends BasePixel:
 	static var instance : BasePixel = WaterPixel.new()
+	static var DISPLAY_COLOR = Color.BLUE
 	
 class SolidPixel extends BasePixel:
 	static var instance : BasePixel = SolidPixel.new()
+	static var DISPLAY_COLOR = Color.BROWN
 	
