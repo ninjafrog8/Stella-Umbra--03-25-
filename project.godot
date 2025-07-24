@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Stella Umbra (03-25)"
 config/version="0.0"
-run/main_scene="res://demos/tests/shaders/shader test.tscn"
+run/main_scene="uid://dvy68ps1xvkdu"
 config/features=PackedStringArray("4.4", "Forward Plus")
 
 [autoload]
