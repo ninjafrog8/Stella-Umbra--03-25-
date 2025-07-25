@@ -17,10 +17,10 @@ class BitmapData extends RefCounted:
 	var solid_pixels : BitMap = BitMap.new()
 
 	var static_bodies : BitMap = BitMap.new()
-	var physics_bodies : BitMap	= BitMap.new()
+	var dynamic_bodies : BitMap	= BitMap.new()
 	var solid_cells : BitMap = BitMap.new()
 
-	var bitmaps = [any_pixels, solid_pixels, static_bodies, physics_bodies, solid_cells]
+	var bitmaps = [any_pixels, solid_pixels, static_bodies, dynamic_bodies, solid_cells]
 	var dirty : bool = false
 
 	func _init(size_ : Vector2i) -> void:
@@ -29,6 +29,30 @@ class BitmapData extends RefCounted:
 
 		for b in bitmaps:
 			b.create(size)
+
+
+	func ready_static_bodies(parent: Node2D):
+		var bodies = CollisionObjects.get_bodies_of_category(parent, CollisionObjects.CollisionCategories.STATIC)
+		__ready_static_bodies(bodies)
+
+	func __ready_static_bodies(bodies : Array[CollisionObject2D] = []):
+		## if static bodies are ever moved/dynamic constantly, this will be useless, and may as well use the other bitmap
+		#static_bodies.set_bit_rect(SandState.FULL_RECT, false)
+
+		for col in bodies:
+			__add_collision_object_to_bitmap(col, static_bodies)
+			
+
+	func process_dynamic_bodies(parent : Node):
+		var bodies = CollisionObjects.get_bodies_of_category(parent, CollisionObjects.CollisionCategories.DYNAMIC)
+		__process_dynamic_bodies(bodies)
+
+	func __process_dynamic_bodies(bodies : Array[CollisionObject2D] = []):
+		dynamic_bodies.set_bit_rect(SandState.FULL_RECT, false)
+
+		for col in bodies:
+			__add_collision_object_to_bitmap(col, dynamic_bodies)
+
 
 	func pixel_written(pos : Vector2i, pixel_state : Color):
 		dirty = true
@@ -40,10 +64,10 @@ class BitmapData extends RefCounted:
 		any_pixels.set_bitv(pos, any)
 
 	func is_cell_occupied(pos : Vector2i):
-		return any_pixels.get_bitv(pos) or physics_bodies.get_bitv(pos)
+		return any_pixels.get_bitv(pos) or static_bodies.get_bitv(pos) or dynamic_bodies.get_bitv(pos) 
 
 	func is_cell_solid(pos : Vector2i):
-		return solid_pixels.get_bitv(pos) or physics_bodies.get_bitv(pos)
+		return solid_pixels.get_bitv(pos) or static_bodies.get_bitv(pos) or dynamic_bodies.get_bitv(pos) 
 
 	func __add_collision_object_to_bitmap(obj : CollisionObject2D, b : BitMap) -> void:
 		var body_rid = obj.get_rid()
@@ -276,14 +300,13 @@ func _ready() -> void:
 		for x in [0, 1, sand_state.size.x -2, sand_state.size.x - 1]:
 			sand_state.set_cell(Vector2i(x, y), Pixels.STATE_FROM_MATERIAL(Pixels.GROUND))
 
+	sand_state.bitmap_data.ready_static_bodies.call_deferred(self)
+
 
 func _process(delta: float) -> void:
 	draw_material()
 
-	sand_state.bitmap_data.physics_bodies.set_bit_rect(SandState.FULL_RECT, false)
-
-	for col in CollisionObjects.get_collision_objects(self):
-		sand_state.bitmap_data.__add_collision_object_to_bitmap(col, sand_state.bitmap_data.physics_bodies)
+	sand_state.bitmap_data.process_dynamic_bodies(self)
 
 	sand_state.falling_sand_step()
 
@@ -320,7 +343,7 @@ func draw_material():
 
 class CollisionObjects:
 
-	enum CollisionCategories {STATIC, PHYSICS}
+	enum CollisionCategories {STATIC, DYNAMIC}
 
 	static func get_collision_objects(node : Node2D) -> Array[CollisionObject2D]:
 		var obj : Array[CollisionObject2D] = []
@@ -329,22 +352,27 @@ class CollisionObjects:
 			if child is CollisionObject2D:
 				obj.append(child)
 
-		return obj
+		return obj as Array[CollisionObject2D]
 
 	static func categorise_bodies(col : Array[CollisionObject2D]):
 
-		var bodies : Dictionary[CollisionCategories, Array] = {
-			CollisionCategories.STATIC: [],
-			CollisionCategories.PHYSICS: []
+		var bodies : Dictionary[int, Array] = {
+			CollisionCategories.STATIC: [] as Array[CollisionObject2D],
+			CollisionCategories.DYNAMIC: [] as Array[CollisionObject2D]
 		}
 
 		for child in col:
 			if child is StaticBody2D:
 				bodies[CollisionCategories.STATIC].append(child)
 			else:
-				bodies[CollisionCategories.PHYSICS].append(child)
+				bodies[CollisionCategories.DYNAMIC].append(child)
 
 		return bodies
+
+	static func get_bodies_of_category(node : Node2D, category : CollisionCategories) -> Array[CollisionObject2D]:
+		var bodies = categorise_bodies(get_collision_objects(node))
+		var categorised : Array[CollisionObject2D] = bodies[category]
+		return categorised 
 
 	static func shapes_from_collision_object(obj : CollisionObject2D) -> Array[Shape2D]:
 		var shapes : Array[Shape2D] = []
