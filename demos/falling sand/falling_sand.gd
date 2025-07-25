@@ -1,7 +1,7 @@
 extends Node2D
 class_name FallingSand
 
-const DISPLAY_SIZE = 4
+const DISPLAY_SIZE = 3
 
 @onready var spawn_timer : Timer = $"Spawn"
 @onready var sprite : Sprite2D = $"Sprite2D"
@@ -86,14 +86,16 @@ class BitmapData extends RefCounted:
 				Vector2(half_extents.x, -half_extents.y),
 				Vector2(half_extents.x, half_extents.y),
 				Vector2(-half_extents.x, half_extents.y)
-			].map(func(v : Vector2): return local_transform * v)
+			]#.map(func(v : Vector2): return local_transform * v)
 
-			var polygon = PackedVector2Array(corners)
-			real_polygon_to_bitmap(polygon, Transform2D.IDENTITY, collision_object, bitmap, )
+			#var polygon = PackedVector2Array(corners)
 
+
+			#real_polygon_to_bitmap(polygon, Transform2D.IDENTITY, collision_object, bitmap, )
+			real_polygon_to_bitmap(corners, local_transform, collision_object, bitmap, )
 
 		static func real_circle_to_bitmap(radius : float, local_transform : Transform2D, collision_object : CollisionObject2D, bitmap : BitMap, ):
-			var center = local_transform.origin + collision_object.global_position
+			var center = collision_object.global_transform * local_transform.origin 
 
 			var cell_radius = SandState.real_to_cell_value(radius)
 			var cell_center = SandState.real_pos_to_cell_pos(center)
@@ -101,6 +103,8 @@ class BitmapData extends RefCounted:
 			circle_to_bitmap(cell_radius, cell_center, bitmap, )
 			
 		static func circle_to_bitmap(radius : int, center: Vector2i, bitmap : BitMap, ):	
+
+			## bounds should be capped by bitmap rect (SandState.FULL_RECT as of writing this)
 			for y in range(center.y - radius, center.y + radius):
 				for x in range(center.x - radius, center.x + radius):
 					var p = Vector2(x, y)
@@ -113,7 +117,7 @@ class BitmapData extends RefCounted:
 			var transformed_polygon = ArrayUtil.iterate(
 				polygon, 
 				func(v : Vector2, _i): 
-					return SandState.real_pos_to_cell_pos((local_transform * v) + collision_object.global_position)
+					return SandState.real_pos_to_cell_pos(collision_object.global_transform * (local_transform * v))
 			) as PackedVector2Array
 
 
@@ -132,7 +136,7 @@ class BitmapData extends RefCounted:
 				y_min = min(y_min, point.y)
 				y_max = max(y_max, point.y)
 			
-			return Rect2(Vector2(x_min, y_min), Vector2(x_max - x_min, y_max - y_min))
+			return Rect2(Vector2(x_min, y_min), Vector2(x_max - x_min, y_max - y_min)).intersection(SandState.FULL_RECT)
 
 		static func polygon_to_bitmap(polygon : PackedVector2Array, bitmap : BitMap):
 			var bounds = ShapeToBitmap.polygon_bounds(polygon)
@@ -290,7 +294,7 @@ var draw_index = 0
 var last_mouse_cell : Vector2i = Vector2i.ZERO
 func draw_material():
 	const size = 1
-	const materials = [Pixels.SAND, Pixels.WATER, Pixels.GROUND]
+	const materials = [Pixels.SAND, Pixels.WATER, Pixels.GROUND, ]
 
 	var mouse_cell =  SandState.real_pos_to_cell_pos(get_global_mouse_position())
 	## toggle
