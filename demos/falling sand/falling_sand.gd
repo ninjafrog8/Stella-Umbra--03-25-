@@ -187,6 +187,10 @@ class SandState extends RefCounted:
 
 		dirty = true
 
+	static func real_pos_to_cell_pos(pos : Vector2) -> Vector2i:
+		return floor(pos / DISPLAY_SIZE) as Vector2i
+		
+
 func _ready() -> void:
 	#spawn_timer.timeout.connect(sand_state.spawn_pixel.bind())
 
@@ -213,10 +217,12 @@ func _process(delta: float) -> void:
 
 
 var draw_index = 0
+var last_mouse_cell : Vector2i = Vector2i.ZERO
 func draw_material():
 	const size = 1
 	const materials = [Pixels.SAND, Pixels.WATER, Pixels.GROUND]
 
+	var mouse_cell =  SandState.real_pos_to_cell_pos(get_global_mouse_position())
 	## toggle
 	if Input.is_action_just_pressed("right_click"):
 		draw_index += 1
@@ -224,16 +230,19 @@ func draw_material():
 			draw_index = 0
 
 	if Input.is_action_pressed("left_click"):
-		var pos = Vector2i(floor(get_global_mouse_position().x / sand_state.display_size), floor(get_global_mouse_position().y / sand_state.display_size))
-		
 
-		for x in range(-size, size + 1):
-			for y in range(-size, size + 1):
-				var new_pos = pos + Vector2i(x, y)
-				if new_pos.x >= 0 and new_pos.x < sand_state.size.x and new_pos.y >= 0 and new_pos.y < sand_state.size.y:
-					if sand_state.bitmap_data.is_cell_occupied(new_pos) == false:
-						## set the material
-						sand_state.set_cell(new_pos, Pixels.STATE_FROM_MATERIAL(materials[draw_index]))
+		var line = Geometry2D.bresenham_line(last_mouse_cell, mouse_cell)
+
+		for pos in line:
+			for x in range(-size, size + 1):
+				for y in range(-size, size + 1):
+					var new_pos = pos + Vector2i(x, y)
+					if new_pos.x >= 0 and new_pos.x < sand_state.size.x and new_pos.y >= 0 and new_pos.y < sand_state.size.y:
+						if sand_state.bitmap_data.is_cell_occupied(new_pos) == false:
+							## set the material
+							sand_state.set_cell(new_pos, Pixels.STATE_FROM_MATERIAL(materials[draw_index]))
+
+	last_mouse_cell = mouse_cell
 
 class CollisionObjects:
 
