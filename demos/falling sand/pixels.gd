@@ -49,18 +49,7 @@ class BasePixel:
 		sand_state = sand_state_
 		
 	func process(pos_ : Vector2i, pixel_state_: Color):
-		pos = pos_
-		pixel_state = pixel_state_
-		
-		var old_pos = pos
-		var new_pos = get_new_position()
-	
-		if new_pos != old_pos:
-		
-			var swap = __get_cell(new_pos) 
-
-			sand_state.set_cell(old_pos, swap)
-			sand_state.set_cell(new_pos, pixel_state)
+		return 
 		
 	func get_new_position() -> Vector2i:
 		return pos
@@ -76,10 +65,25 @@ class BasePixel:
 
 		return Pixels.STATE_TO_MATERIAL(p)
 
+class BaseProcessedPixel extends BasePixel:
+	
+	func process(pos_ : Vector2i, pixel_state_: Color):
+		pos = pos_
+		pixel_state = pixel_state_
+
+		var old_pos = pos
+		var new_pos = get_new_position()
+	
+		if new_pos != old_pos:
+		
+			var swap = __get_cell(new_pos) 
+
+			sand_state.set_cell(old_pos, swap)
+			sand_state.set_cell(new_pos, pixel_state)
 
 
-class SandPixel extends BasePixel: 
-	static var instance : BasePixel = SandPixel.new()
+class SandPixel extends BaseProcessedPixel: 
+	static var instance : BaseProcessedPixel = SandPixel.new()
 
 	func __is_available(new_pos) -> bool:
 		return sand_state.bitmap_data.is_cell_solid(new_pos) == false
@@ -101,8 +105,8 @@ class SandPixel extends BasePixel:
 		return pos
 
 	
-class WaterPixel extends BasePixel:
-	static var instance : BasePixel = WaterPixel.new()
+class WaterPixel extends BaseProcessedPixel:
+	static var instance : BaseProcessedPixel = WaterPixel.new()
 
 	func get_new_position():
 		var down = pos + Vector2i.DOWN
