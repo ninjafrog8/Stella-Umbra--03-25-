@@ -3,7 +3,7 @@ class_name FallingSand
 
 @onready var spawn_timer : Timer = $"Spawn"
 @onready var sprite : Sprite2D = $"Sprite2D"
-@onready var sand_state = SandState.new(self, 2)
+@onready var sand_state = SandState.new(self, 4)
 
 class BitmapData extends RefCounted:
 	var size : Vector2i
@@ -37,11 +37,47 @@ class BitmapData extends RefCounted:
 		any_pixels.set_bitv(pos, any)
 
 	func is_cell_occupied(pos : Vector2i):
-		return any_pixels.get_bitv(pos)
+		return any_pixels.get_bitv(pos) or physics_bodies.get_bitv(pos)
 
 	func is_cell_solid(pos : Vector2i):
-		return solid_pixels.get_bitv(pos)
-		
+		return solid_pixels.get_bitv(pos) or physics_bodies.get_bitv(pos)
+
+	func __add_collision_object_to_bitmap(obj : CollisionObject2D, b : BitMap, display_size : int) -> void:
+		for shape in CollisionObjects.shapes_from_collision_object(obj):
+			__add_collision_shape_to_bitmap(shape, b , obj, display_size)
+
+
+	func __add_collision_shape_to_bitmap(shape : Shape2D, b : BitMap, collision_object : CollisionObject2D, display_size : int) -> void:
+	
+		var display_bounding_box = shape.get_rect()
+		var local_pos = display_bounding_box.position as Vector2i
+		var global_pos = collision_object.global_position as Vector2i
+
+		var pos = global_pos + local_pos
+
+		var display_box_size = Vector2i(ceil(display_bounding_box.size.x), ceil(display_bounding_box.size.y))
+
+		var FULL = Rect2i(Vector2i.ZERO, size)
+
+		if shape is RectangleShape2D:
+			#var matrix_bounding_box = display_bounding_box * Transform2D.scaled(display_size, display_size)
+
+			var display_size_to_matrix_size = (1.0 / display_size)
+			
+			var new_pos = Vector2i(pos * display_size_to_matrix_size)
+			var new_size = Vector2i(display_box_size * display_size_to_matrix_size)
+
+			var matrix_bounding_box= Rect2i(new_pos, new_size)
+			matrix_bounding_box = matrix_bounding_box.intersection(FULL)
+
+			print(local_pos)
+			print(matrix_bounding_box)
+
+			b.set_bit_rect(matrix_bounding_box, true)
+
+		elif shape is CircleShape2D:
+			pass
+
 
 class SandState extends RefCounted:
 	var owner : Node2D
@@ -163,6 +199,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	draw_material()
 
+	for col in CollisionObjects.get_collision_objects(self):
+		sand_state.bitmap_data.__add_collision_object_to_bitmap(col, sand_state.bitmap_data.physics_bodies, sand_state.display_size)
+
 	sand_state.falling_sand_step()
 
 	sand_state.draw_pixels()
@@ -187,8 +226,52 @@ func draw_material():
 			for y in range(-size, size + 1):
 				var new_pos = pos + Vector2i(x, y)
 				if new_pos.x >= 0 and new_pos.x < sand_state.size.x and new_pos.y >= 0 and new_pos.y < sand_state.size.y:
-					if sand_state.get_cell(new_pos) == FallingSand.SandState.EMPTY_CELL:
+					if sand_state.bitmap_data.is_cell_occupied(new_pos) == false:
 						## set the material
 						sand_state.set_cell(new_pos, Pixels.STATE_FROM_MATERIAL(materials[draw_index]))
 
-		
+class CollisionObjects:
+
+	enum CollisionCategories {STATIC, PHYSICS}
+
+	static func get_collision_objects(node : Node) -> Array[CollisionObject2D]:
+		var obj : Array[CollisionObject2D] = []
+
+		for child in node.get_children():
+			if child is CollisionObject2D:
+				obj.append(child)
+
+		return obj
+
+	static func categorise_bodies(col : Array[CollisionObject2D]):
+
+		var bodies : Dictionary[CollisionCategories, Array] = {
+			CollisionCategories.STATIC: [],
+			CollisionCategories.PHYSICS: []
+		}
+
+		for child in col:
+			if child is StaticBody2D:
+				bodies[CollisionCategories.STATIC].append(child)
+			else:
+				bodies[CollisionCategories.PHYSICS].append(child)
+
+		return bodies
+
+	static func shapes_from_collision_object(obj : CollisionObject2D) -> Array[Shape2D]:
+		var shapes : Array[Shape2D] = []
+
+		for owner_id in obj.get_shape_owners():
+			for shape_id in range(obj.shape_owner_get_shape_count(owner_id)):
+				var shape = obj.shape_owner_get_shape(owner_id, shape_id)
+				shapes.append(shape)
+
+		return shapes
+
+	static func shapes_from_collision_objects(col : Array[CollisionObject2D]) -> Array[Shape2D]:
+		var shapes : Array[Shape2D] = []
+
+		for obj in col:
+			shapes.append_array(shapes_from_collision_object(obj))
+
+		return shapes

@@ -8,4 +8,3 @@ static func should_reverse_range(is_reversed : bool, value : int):
 
 static func reversed_range(value : int):
 	return range(value -1, -1, -1)
-	

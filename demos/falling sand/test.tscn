@@ -21,9 +21,9 @@ wait_time = 0.1
 autostart = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(241, 217)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(242, 217)
 shape = SubResource("RectangleShape2D_okpq2")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
