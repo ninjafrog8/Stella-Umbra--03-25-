@@ -5,6 +5,31 @@ class_name FallingSand
 @onready var sprite : Sprite2D = $"Sprite2D"
 @onready var sand_state = SandState.new(self, 4)
 
+class BitmapData extends RefCounted:
+	var size : Vector2i
+	
+	## could be done using bitmap from image alpha - however materials need to be listed by solidity
+	var solid_pixels : BitMap = BitMap.new()
+
+	var static_bodies : BitMap = BitMap.new()
+	var physics_bodies : BitMap	= BitMap.new()
+	var solid_cells : BitMap = BitMap.new()
+
+	var bitmaps = [solid_pixels, static_bodies, physics_bodies, solid_cells]
+	var dirty : bool = false
+
+	func _init(size_ : Vector2i) -> void:
+		size = size_
+
+		for b in bitmaps:
+			b.create(size)
+
+	func pixel_written(pos : Vector2i, pixel_state : Color):
+		dirty = true
+
+		var is_solid = Pixels.IS_STATE_SOLID(pixel_state)
+		solid_pixels.set_bitv(pos, is_solid)
+
 class SandState extends RefCounted:
 	var owner : Node2D
 
@@ -18,8 +43,8 @@ class SandState extends RefCounted:
 
 	var pixel_manager = Pixels.new(self)
 	
-	var pixel_data : Image 
-	var collision_data : BitMap
+	var pixels_state : Image 
+	var bitmap_data : BitmapData
 	
 	var dirty: bool = true
 	
@@ -31,7 +56,8 @@ class SandState extends RefCounted:
 		if size == Vector2i.ZERO:
 			size = owner_.get_viewport_rect().size / display_size
 			
-		pixel_data = Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
+		pixels_state = Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
+		bitmap_data = BitmapData.new(size)
 
 		pixel_rect = Rect2()
 		
@@ -45,30 +71,39 @@ class SandState extends RefCounted:
 
 		pixel_manager.set_shader_colors(s)
 
-
 	func draw_pixels():
 	
 		if dirty == true:
-			var texture : ImageTexture = ImageTexture.create_from_image(pixel_data)
+			var texture : ImageTexture = ImageTexture.create_from_image(pixels_state)
 			owner.sprite.texture = texture
 		
 		dirty = false
 		
-	func spawn_pixel(pixel_material : int):
-		var pos := Vector2i(size.x / 2, size.y / 4)
-	
-		set_cell(pos, Color8(randf(), randf(), randf(), pixel_material))
+	func spawn_pixel():
+
+		var material = [Pixels.SAND, Pixels.WATER, Pixels.WATER, Pixels.WATER, Pixels.WATER]
+
+		for x in range(-5, 6):
+				
+			material.shuffle()
+			var pixel_material = material[0]
+
+			var pos := Vector2i((size.x / 2) + (x * 5), 0)
+		
+			set_cell(pos, Pixels.STATE_FROM_MATERIAL(pixel_material))
 
 
 	func falling_sand_step():
-	
-		for_each_pixel(process_pixel, false, true)
+
+		for_each_pixel(process_pixel, true, true)
+		
+		print(bitmap_data.solid_pixels.get_true_bit_count())
 
 
 	func process_pixel(pos : Vector2i, pixel : Color):
 		var instance = pixel_manager.material_instances[pixel.a8]	
 	
-		instance.load(pos, pixel)
+		instance.process(pos, pixel)
 	
 
 	func for_each_cell(f : Callable, reverse_x : bool = false, reverse_y : bool = false):
@@ -92,20 +127,59 @@ class SandState extends RefCounted:
 		
 	## INVALID_CELL if out of bounds
 	func get_cell(pos : Vector2i) -> Color:
-		var c: Color = pixel_data.get_pixelv(pos)
+		var c: Color = pixels_state.get_pixelv(pos)
 		
 		return c
 
 	func set_cell(pos : Vector2i, value : Color):
-		pixel_data.set_pixelv(pos, value)
+		pixels_state.set_pixelv(pos, value)
+
+		bitmap_data.pixel_written(pos, value)
+
 		dirty = true
 
 func _ready() -> void:
 	
-	spawn_timer.timeout.connect(sand_state.spawn_pixel.bind(Pixels.SAND))
-	#step_timer.timeout.connect(sand_state.falling_sand_step)
+	#spawn_timer.timeout.connect(sand_state.spawn_pixel.bind())
+
+	for x in range(2, sand_state.size.x - 2):
+		for y in range(2, 5):
+			sand_state.pixels_state.set_pixel(x, sand_state.size.y - y, Pixels.STATE_FROM_MATERIAL(Pixels.GROUND))
+
+	for y in range(5, sand_state.size.y - 1):
+		for x in [0, 1, sand_state.size.x -2, sand_state.size.x - 1]:
+			sand_state.set_cell(Vector2i(x, y), Pixels.STATE_FROM_MATERIAL(Pixels.GROUND))
+
 
 func _process(delta: float) -> void:
+	draw_material()
+
 	sand_state.falling_sand_step()
 
 	sand_state.draw_pixels()
+
+
+var draw_index = 0
+func draw_material():
+	const size = 1
+	const materials = [Pixels.SAND, Pixels.WATER, Pixels.GROUND]
+
+	## toggle
+	if Input.is_action_just_pressed("right_click"):
+		draw_index += 1
+		if draw_index >= materials.size():
+			draw_index = 0
+
+	if Input.is_action_pressed("left_click"):
+		var pos = Vector2i(floor(get_global_mouse_position().x / sand_state.display_size), floor(get_global_mouse_position().y / sand_state.display_size))
+		
+
+		for x in range(-size, size + 1):
+			for y in range(-size, size + 1):
+				var new_pos = pos + Vector2i(x, y)
+				if new_pos.x >= 0 and new_pos.x < sand_state.size.x and new_pos.y >= 0 and new_pos.y < sand_state.size.y:
+					if sand_state.get_cell(new_pos) == FallingSand.SandState.EMPTY_CELL:
+						## set the material
+						sand_state.set_cell(new_pos, Pixels.STATE_FROM_MATERIAL(materials[draw_index]))
+
+		
