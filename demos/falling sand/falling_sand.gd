@@ -3,11 +3,13 @@ class_name FallingSand
 
 @onready var spawn_timer : Timer = $"Spawn"
 @onready var sprite : Sprite2D = $"Sprite2D"
-@onready var sand_state = SandState.new(self, 4)
+@onready var sand_state = SandState.new(self, 2)
 
 class BitmapData extends RefCounted:
 	var size : Vector2i
 	
+	var any_pixels : BitMap = BitMap.new()
+
 	## could be done using bitmap from image alpha - however materials need to be listed by solidity
 	var solid_pixels : BitMap = BitMap.new()
 
@@ -15,10 +17,11 @@ class BitmapData extends RefCounted:
 	var physics_bodies : BitMap	= BitMap.new()
 	var solid_cells : BitMap = BitMap.new()
 
-	var bitmaps = [solid_pixels, static_bodies, physics_bodies, solid_cells]
+	var bitmaps = [any_pixels, solid_pixels, static_bodies, physics_bodies, solid_cells]
 	var dirty : bool = false
 
 	func _init(size_ : Vector2i) -> void:
+
 		size = size_
 
 		for b in bitmaps:
@@ -28,7 +31,17 @@ class BitmapData extends RefCounted:
 		dirty = true
 
 		var is_solid = Pixels.IS_STATE_SOLID(pixel_state)
+		var any = Pixels.STATE_IS_MATERIAL(pixel_state, Pixels.EMPTY) == false
+
 		solid_pixels.set_bitv(pos, is_solid)
+		any_pixels.set_bitv(pos, any)
+
+	func is_cell_occupied(pos : Vector2i):
+		return any_pixels.get_bitv(pos)
+
+	func is_cell_solid(pos : Vector2i):
+		return solid_pixels.get_bitv(pos)
+		
 
 class SandState extends RefCounted:
 	var owner : Node2D
@@ -39,7 +52,6 @@ class SandState extends RefCounted:
 	var pixel_rect : Rect2i
 	
 	const EMPTY_CELL: Color = Color8(0, 0, 0, 0)
-	const INVALID_CELL: Color = Color8(1, 0, 0, 0)
 
 	var pixel_manager = Pixels.new(self)
 	
@@ -96,8 +108,6 @@ class SandState extends RefCounted:
 	func falling_sand_step():
 
 		for_each_pixel(process_pixel, true, true)
-		
-		print(bitmap_data.solid_pixels.get_true_bit_count())
 
 
 	func process_pixel(pos : Vector2i, pixel : Color):
@@ -119,13 +129,12 @@ class SandState extends RefCounted:
 	func for_each_pixel(f : Callable, reverse_x : bool = false, reverse_y : bool = false):
 	
 		var per_cell : Callable = func(pos : Vector2i, cell : Color):
-			if cell != EMPTY_CELL and cell != INVALID_CELL:
-				
+			if cell != EMPTY_CELL:
 				f.call(pos, cell)
 	
 		for_each_cell(per_cell, reverse_x, reverse_y )
 		
-	## INVALID_CELL if out of bounds
+	## ERROR if out of bounds
 	func get_cell(pos : Vector2i) -> Color:
 		var c: Color = pixels_state.get_pixelv(pos)
 		
