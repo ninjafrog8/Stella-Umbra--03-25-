@@ -1,9 +1,12 @@
 extends Node2D
 class_name FallingSand
 
+const DISPLAY_SIZE = 4
+
 @onready var spawn_timer : Timer = $"Spawn"
 @onready var sprite : Sprite2D = $"Sprite2D"
-@onready var sand_state = SandState.new(self, 4)
+@onready var sand_state = SandState.new(self, DISPLAY_SIZE)
+
 
 class BitmapData extends RefCounted:
 	var size : Vector2i
@@ -46,7 +49,6 @@ class BitmapData extends RefCounted:
 		for shape in CollisionObjects.shapes_from_collision_object(obj):
 			__add_collision_shape_to_bitmap(shape, b , obj, display_size)
 
-
 	func __add_collision_shape_to_bitmap(shape : Shape2D, b : BitMap, collision_object : CollisionObject2D, display_size : int) -> void:
 	
 		var display_bounding_box = shape.get_rect()
@@ -55,9 +57,9 @@ class BitmapData extends RefCounted:
 
 		var pos = global_pos + local_pos
 
-		var display_box_size = Vector2i(ceil(display_bounding_box.size.x), ceil(display_bounding_box.size.y))
+		var display_box_size = display_bounding_box.size as Vector2i
 
-		var FULL = Rect2i(Vector2i.ZERO, size)
+		
 
 		if shape is RectangleShape2D:
 			#var matrix_bounding_box = display_bounding_box * Transform2D.scaled(display_size, display_size)
@@ -68,10 +70,7 @@ class BitmapData extends RefCounted:
 			var new_size = Vector2i(display_box_size * display_size_to_matrix_size)
 
 			var matrix_bounding_box= Rect2i(new_pos, new_size)
-			matrix_bounding_box = matrix_bounding_box.intersection(FULL)
-
-			print(local_pos)
-			print(matrix_bounding_box)
+			matrix_bounding_box = matrix_bounding_box.intersection(SandState.FULL_RECT)
 
 			b.set_bit_rect(matrix_bounding_box, true)
 
@@ -95,14 +94,19 @@ class SandState extends RefCounted:
 	var bitmap_data : BitmapData
 	
 	var dirty: bool = true
+
+	static var FULL_RECT : Rect2i
 	
 	func _init(owner_ : Node2D, display_size_ : int = 2, size_ : Vector2i = Vector2i.ZERO) -> void:
+
 		owner = owner_
 		display_size = display_size_
 		
 		size = size_
 		if size == Vector2i.ZERO:
 			size = owner_.get_viewport_rect().size / display_size
+
+		FULL_RECT = Rect2i(Vector2i.ZERO, size)
 			
 		pixels_state = Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
 		bitmap_data = BitmapData.new(size)
@@ -184,7 +188,6 @@ class SandState extends RefCounted:
 		dirty = true
 
 func _ready() -> void:
-	
 	#spawn_timer.timeout.connect(sand_state.spawn_pixel.bind())
 
 	for x in range(2, sand_state.size.x - 2):
@@ -198,6 +201,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	draw_material()
+
+	sand_state.bitmap_data.physics_bodies.set_bit_rect(SandState.FULL_RECT, false)
 
 	for col in CollisionObjects.get_collision_objects(self):
 		sand_state.bitmap_data.__add_collision_object_to_bitmap(col, sand_state.bitmap_data.physics_bodies, sand_state.display_size)

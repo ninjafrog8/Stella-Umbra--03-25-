@@ -11,7 +11,7 @@ shader = ExtResource("2_okpq2")
 shader_parameter/pixel_colors = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6tri8"]
-size = Vector2(100, 30)
+size = Vector2(100, 40)
 
 [node name="Test" type="Node2D"]
 script = ExtResource("1_yu7ax")
@@ -21,7 +21,7 @@ wait_time = 0.1
 autostart = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
-position = Vector2(241, 217)
+position = Vector2(240, 280)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 shape = SubResource("RectangleShape2D_okpq2")
@@ -31,7 +31,7 @@ material = SubResource("ShaderMaterial_6tri8")
 position = Vector2(1, 0)
 
 [node name="RigidBody2D" type="RigidBody2D" parent="."]
-position = Vector2(125, 80)
+position = Vector2(120, 80)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
 rotation = 0.785398
