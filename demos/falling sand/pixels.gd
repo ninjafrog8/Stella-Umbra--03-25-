@@ -117,41 +117,19 @@ class WaterPixel extends BaseProcessedPixel:
 
 
 		##SIDE DOWN
-		var x_order = [-1, 1]
+		var x_order = [Vector2i.LEFT, Vector2i.RIGHT]
 		x_order.shuffle()
 
 		for x in x_order:
-			var side = down + Vector2i(x, 0)
-			if __is_available(side):
-				return side
+			var side_down = down + x
+			if __is_available(side_down):
+				return side_down
 
 		## FLOW
-		var lowest : Dictionary = {
-			-1: INF,
-			1: INF
-		}
-
-		var other = INF
-		for d in [-1, 1]:
-			for x in range(1, 200):
-					var new_side = down + Vector2i(d * x, 0)
-					if __is_available(new_side) or x > other:
-						lowest[d] = x
-						break
-					if __is_available(pos + Vector2i(d * x, 0)) == false:
-						lowest[d] = INF
-						break
-
-			other = lowest[d]
-
-		var lowest_val = lowest.values().min()
-		if lowest_val != INF:
-			if lowest[-1] == lowest[1]:
-				return pos + Vector2i(x_order[0], 0)
-
-			if lowest[-1] == lowest_val:
-				return pos + Vector2i(-1, 0)
-			return pos + Vector2i(1, 0)
+		for x in x_order:	
+			var side = pos + x
+			if __is_available(side):
+				return side
 
 		return pos
 	
