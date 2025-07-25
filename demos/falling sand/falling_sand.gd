@@ -45,38 +45,103 @@ class BitmapData extends RefCounted:
 	func is_cell_solid(pos : Vector2i):
 		return solid_pixels.get_bitv(pos) or physics_bodies.get_bitv(pos)
 
-	func __add_collision_object_to_bitmap(obj : CollisionObject2D, b : BitMap, display_size : int) -> void:
-		for shape in CollisionObjects.shapes_from_collision_object(obj):
-			__add_collision_shape_to_bitmap(shape, b , obj, display_size)
+	func __add_collision_object_to_bitmap(obj : CollisionObject2D, b : BitMap) -> void:
+		var body_rid = obj.get_rid()
 
-	func __add_collision_shape_to_bitmap(shape : Shape2D, b : BitMap, collision_object : CollisionObject2D, display_size : int) -> void:
-	
-		var display_bounding_box = shape.get_rect()
-		var local_pos = display_bounding_box.position as Vector2i
-		var global_pos = collision_object.global_position as Vector2i
+		var shape_count = PhysicsServer2D.body_get_shape_count(body_rid)
+		for i in shape_count:
+			var shape_rid = PhysicsServer2D.body_get_shape(body_rid, i)
 
-		var pos = global_pos + local_pos
+			var shape_type = PhysicsServer2D.shape_get_type(shape_rid)
+			var shape_data = PhysicsServer2D.shape_get_data(shape_rid)
+			var shape_transform = PhysicsServer2D.body_get_shape_transform(body_rid, i)
 
-		var display_box_size = display_bounding_box.size as Vector2i
+			__add_collision_shape_to_bitmap(shape_type, shape_data, shape_transform, b, obj)
 
+	func __add_collision_shape_to_bitmap(shape_type : int, shape_data : Variant, shape_transform : Transform2D, bitmap : BitMap, collision_object : CollisionObject2D) -> void:
 		
 
-		if shape is RectangleShape2D:
-			#var matrix_bounding_box = display_bounding_box * Transform2D.scaled(display_size, display_size)
+		if shape_type == PhysicsServer2D.SHAPE_RECTANGLE:
+			var half_extents : Vector2 = shape_data as Vector2
 
-			var display_size_to_matrix_size = (1.0 / display_size)
+			ShapeToBitmap.rectangle_to_bitmap(half_extents, shape_transform, collision_object, bitmap, )
+
+		elif shape_type == PhysicsServer2D.SHAPE_CIRCLE:
+			var radius : float = shape_data as float
+
+			ShapeToBitmap.real_circle_to_bitmap(radius, shape_transform, collision_object, bitmap, )
+
+		elif shape_type == PhysicsServer2D.SHAPE_CONVEX_POLYGON:
+			var polygon : PackedVector2Array = shape_data as PackedVector2Array
+			ShapeToBitmap.real_polygon_to_bitmap(polygon, shape_transform, collision_object, bitmap, )
+
+		else:
+			print("Unsupported shape type: " + str(shape_type))
+
+	class ShapeToBitmap:
+		static func rectangle_to_bitmap(half_extents : Vector2, local_transform : Transform2D, collision_object : CollisionObject2D, bitmap : BitMap, ):
+
+			var corners = [
+				Vector2(-half_extents.x, -half_extents.y),
+				Vector2(half_extents.x, -half_extents.y),
+				Vector2(half_extents.x, half_extents.y),
+				Vector2(-half_extents.x, half_extents.y)
+			].map(func(v : Vector2): return local_transform * v)
+
+			var polygon = PackedVector2Array(corners)
+			real_polygon_to_bitmap(polygon, Transform2D.IDENTITY, collision_object, bitmap, )
+
+
+		static func real_circle_to_bitmap(radius : float, local_transform : Transform2D, collision_object : CollisionObject2D, bitmap : BitMap, ):
+			var center = local_transform.origin + collision_object.global_position
+
+			var cell_radius = SandState.real_to_cell_value(radius)
+			var cell_center = SandState.real_pos_to_cell_pos(center)
+
+			circle_to_bitmap(cell_radius, cell_center, bitmap, )
 			
-			var new_pos = Vector2i(pos * display_size_to_matrix_size)
-			var new_size = Vector2i(display_box_size * display_size_to_matrix_size)
+		static func circle_to_bitmap(radius : int, center: Vector2i, bitmap : BitMap, ):	
+			for y in range(center.y - radius, center.y + radius):
+				for x in range(center.x - radius, center.x + radius):
+					var p = Vector2(x, y)
+					if Geometry2D.is_point_in_circle(p, center, radius):
+						bitmap.set_bitv(p, true)
 
-			var matrix_bounding_box= Rect2i(new_pos, new_size)
-			matrix_bounding_box = matrix_bounding_box.intersection(SandState.FULL_RECT)
+		static func real_polygon_to_bitmap(polygon : PackedVector2Array, local_transform : Transform2D, collision_object : CollisionObject2D, bitmap : BitMap, ):
+			
+			## avoid type casting
+			var transformed_polygon = ArrayUtil.iterate(
+				polygon, 
+				func(v : Vector2, _i): 
+					return SandState.real_pos_to_cell_pos((local_transform * v) + collision_object.global_position)
+			) as PackedVector2Array
 
-			b.set_bit_rect(matrix_bounding_box, true)
 
-		elif shape is CircleShape2D:
-			pass
+			polygon_to_bitmap(transformed_polygon, bitmap)
 
+		static func polygon_bounds(polygon: PackedVector2Array) -> Rect2:
+			var x_min = INF
+			var x_max = -INF
+
+			var y_min = INF
+			var y_max = -INF
+
+			for point in polygon:
+				x_min = min(x_min, point.x)
+				x_max = max(x_max, point.x)
+				y_min = min(y_min, point.y)
+				y_max = max(y_max, point.y)
+			
+			return Rect2(Vector2(x_min, y_min), Vector2(x_max - x_min, y_max - y_min))
+
+		static func polygon_to_bitmap(polygon : PackedVector2Array, bitmap : BitMap):
+			var bounds = ShapeToBitmap.polygon_bounds(polygon)
+
+			for y in range(bounds.position.y, bounds.end.y):
+				for x in range(bounds.position.x, bounds.end.x):
+					var p = Vector2(x, y)
+					if Geometry2D.is_point_in_polygon(p, polygon):
+						bitmap.set_bit(x, y, true)
 
 class SandState extends RefCounted:
 	var owner : Node2D
@@ -187,8 +252,13 @@ class SandState extends RefCounted:
 
 		dirty = true
 
+	## TO DEPRICATE
+	## USE const TRANSFORM2D??
 	static func real_pos_to_cell_pos(pos : Vector2) -> Vector2i:
-		return floor(pos / DISPLAY_SIZE) as Vector2i
+		return real_to_cell_value(pos) as Vector2i
+
+	static func real_to_cell_value(value : Variant) -> Variant:
+		return floor(value / DISPLAY_SIZE)
 		
 
 func _ready() -> void:
@@ -209,7 +279,7 @@ func _process(delta: float) -> void:
 	sand_state.bitmap_data.physics_bodies.set_bit_rect(SandState.FULL_RECT, false)
 
 	for col in CollisionObjects.get_collision_objects(self):
-		sand_state.bitmap_data.__add_collision_object_to_bitmap(col, sand_state.bitmap_data.physics_bodies, sand_state.display_size)
+		sand_state.bitmap_data.__add_collision_object_to_bitmap(col, sand_state.bitmap_data.physics_bodies)
 
 	sand_state.falling_sand_step()
 
@@ -248,7 +318,7 @@ class CollisionObjects:
 
 	enum CollisionCategories {STATIC, PHYSICS}
 
-	static func get_collision_objects(node : Node) -> Array[CollisionObject2D]:
+	static func get_collision_objects(node : Node2D) -> Array[CollisionObject2D]:
 		var obj : Array[CollisionObject2D] = []
 
 		for child in node.get_children():
@@ -280,7 +350,7 @@ class CollisionObjects:
 				var shape = obj.shape_owner_get_shape(owner_id, shape_id)
 				shapes.append(shape)
 
-		return shapes
+		return shapes		
 
 	static func shapes_from_collision_objects(col : Array[CollisionObject2D]) -> Array[Shape2D]:
 		var shapes : Array[Shape2D] = []
