@@ -55,10 +55,12 @@ class BasePixel:
 		var old_pos = pos
 		var new_pos = get_new_position()
 	
-		var swap = __get_cell(new_pos) 
+		if new_pos != old_pos:
+		
+			var swap = __get_cell(new_pos) 
 
-		sand_state.set_cell(old_pos, swap)
-		sand_state.set_cell(new_pos, pixel_state)
+			sand_state.set_cell(old_pos, swap)
+			sand_state.set_cell(new_pos, pixel_state)
 		
 	func get_new_position() -> Vector2i:
 		return pos
