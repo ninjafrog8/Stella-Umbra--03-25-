@@ -3,9 +3,11 @@ class_name FallingSand
 
 const DISPLAY_SIZE = 3
 
-@onready var spawn_timer : Timer = $"Spawn"
 @onready var sprite : Sprite2D = $"Sprite2D"
 @onready var sand_state = SandState.new(self, DISPLAY_SIZE)
+
+
+@onready var ball : CharacterBody2D = $"Bouncy Ball"
 
 
 class BitmapData extends RefCounted:
@@ -43,15 +45,43 @@ class BitmapData extends RefCounted:
 			__add_collision_object_to_bitmap(col, static_bodies)
 			
 
-	func process_dynamic_bodies(parent : Node):
+	func process_dynamic_bodies(parent : Node, sand_state : SandState):
 		var bodies = CollisionObjects.get_bodies_of_category(parent, CollisionObjects.CollisionCategories.DYNAMIC)
-		__process_dynamic_bodies(bodies)
+		__process_dynamic_bodies(bodies, sand_state)
 
-	func __process_dynamic_bodies(bodies : Array[CollisionObject2D] = []):
+	func __process_dynamic_bodies(bodies : Array[CollisionObject2D], sand_state : SandState):
+		var old : BitMap = dynamic_bodies.duplicate()
 		dynamic_bodies.set_bit_rect(SandState.FULL_RECT, false)
 
 		for col in bodies:
 			__add_collision_object_to_bitmap(col, dynamic_bodies)
+
+		FallingSandUtil.iterate_rect(
+			func(pos : Vector2i, ):
+				var newly_dynamic = dynamic_bodies.get_bitv(pos) == true
+				var pixel_at_cell = any_pixels.get_bitv(pos) == true
+
+				if pixel_at_cell and newly_dynamic:
+					pass
+
+					## prevents from going back out of the boundry
+
+
+					## pixels can be converted to particles or smt
+
+					for n in range(30):
+						for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+							var new_pos = pos + (d * 10)
+							if is_cell_occupied(new_pos) == false:
+								sand_state.set_cell(new_pos, sand_state.get_cell(pos))
+								sand_state.set_cell(pos, SandState.EMPTY_CELL)
+
+								break,
+
+			SandState.FULL_RECT,
+			SandState.REVERSE_X, 
+			SandState.REVERSE_Y
+		)	
 
 
 	func pixel_written(pos : Vector2i, pixel_state : Color):
@@ -64,6 +94,9 @@ class BitmapData extends RefCounted:
 		any_pixels.set_bitv(pos, any)
 
 	func is_cell_occupied(pos : Vector2i):
+		if SandState.FULL_RECT.has_point(pos) == false:
+			return true
+
 		return any_pixels.get_bitv(pos) or static_bodies.get_bitv(pos) or dynamic_bodies.get_bitv(pos) 
 
 	func is_cell_solid(pos : Vector2i):
@@ -171,6 +204,12 @@ class BitmapData extends RefCounted:
 					if Geometry2D.is_point_in_polygon(p, polygon):
 						bitmap.set_bit(x, y, true)
 
+	class BitmapUtil:
+		static func search_bitmap_at_point(bitmap : BitMap, pos : Vector2i, dirs : Array[Vector2i]) :
+			pass
+
+			
+
 class SandState extends RefCounted:
 	var owner : Node2D
 
@@ -180,6 +219,8 @@ class SandState extends RefCounted:
 	var pixel_rect : Rect2i
 	
 	const EMPTY_CELL: Color = Color8(0, 0, 0, 0)
+	const REVERSE_X = true
+	const REVERSE_Y = true
 
 	var pixel_manager = Pixels.new(self)
 	
@@ -240,11 +281,11 @@ class SandState extends RefCounted:
 
 	func falling_sand_step():
 
-		for_each_pixel(process_pixel, true, true)
+		for_each_pixel(process_pixel, REVERSE_X, REVERSE_Y)
 
 
 	func process_pixel(pos : Vector2i, pixel : Color):
-		var instance = pixel_manager.material_instances[pixel.a8]	
+		var instance = pixel_manager.material_instances[Pixels.STATE_TO_MATERIAL(pixel)]	
 	
 		instance.process(pos, pixel)
 	
@@ -306,7 +347,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	draw_material()
 
-	sand_state.bitmap_data.process_dynamic_bodies(self)
+	sand_state.bitmap_data.process_dynamic_bodies(self, sand_state)
 
 	sand_state.falling_sand_step()
 
@@ -317,16 +358,25 @@ var draw_index = 0
 var last_mouse_cell : Vector2i = Vector2i.ZERO
 func draw_material():
 	const size = 1
-	const materials = [Pixels.SAND, Pixels.WATER, Pixels.GROUND, ]
+	const materials = [Pixels.SAND, Pixels.WATER, Pixels.GROUND]
 
-	var mouse_cell =  SandState.real_pos_to_cell_pos(get_global_mouse_position())
+	var real_mouse_pos = get_global_mouse_position()
+	var mouse_cell =  SandState.real_pos_to_cell_pos(real_mouse_pos)
 	## toggle
 	if Input.is_action_just_pressed("right_click"):
 		draw_index += 1
 		if draw_index >= materials.size():
 			draw_index = 0
 
+	if Input.is_action_just_pressed("jump"):
+			var new = ball.duplicate()
+			new.global_position = real_mouse_pos
+			add_child(new)
+			return
+
 	if Input.is_action_pressed("left_click"):
+
+	
 
 		var line = Geometry2D.bresenham_line(last_mouse_cell, mouse_cell)
 
