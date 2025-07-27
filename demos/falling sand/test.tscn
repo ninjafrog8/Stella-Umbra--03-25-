@@ -1,6 +1,5 @@
-[gd_scene load_steps=9 format=4 uid="uid://dvy68ps1xvkdu"]
+[gd_scene load_steps=8 format=4 uid="uid://dvy68ps1xvkdu"]
 
-[ext_resource type="Script" uid="uid://djrkoc2omf1dw" path="res://demos/falling sand/falling_sand.gd" id="1_yu7ax"]
 [ext_resource type="Shader" uid="uid://cjdndk3emaq6" path="res://demos/falling sand/display_pixel.gdshader" id="2_okpq2"]
 [ext_resource type="Script" uid="uid://ba3imnht3m8ua" path="res://demos/custom-physics/custom_physics.gd" id="3_6tri8"]
 [ext_resource type="Script" uid="uid://bjlgcfyviqhiq" path="res://demos/falling sand/c#/FallingSand.cs" id="4_fny0m"]
@@ -18,7 +17,7 @@ size = Vector2(100, 40)
 [sub_resource type="CircleShape2D" id="CircleShape2D_fny0m"]
 
 [node name="Test" type="Node2D"]
-script = ExtResource("1_yu7ax")
+script = ExtResource("4_fny0m")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 position = Vector2(248, 294)
