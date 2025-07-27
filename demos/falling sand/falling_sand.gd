@@ -22,7 +22,7 @@ class BitmapData extends RefCounted:
 	var dynamic_bodies : BitMap	= BitMap.new()
 	var solid_cells : BitMap = BitMap.new()
 
-	var bitmaps = [any_pixels, solid_pixels, static_bodies, dynamic_bodies, solid_cells]
+	var bitmaps: Array[Variant] = [any_pixels, solid_pixels, static_bodies, dynamic_bodies, solid_cells]
 	var dirty : bool = false
 
 	func _init(size_ : Vector2i) -> void:
