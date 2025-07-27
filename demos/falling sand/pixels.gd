@@ -1,12 +1,15 @@
 extends RefCounted
 class_name Pixels
 
-enum {EMPTY, WATER, SAND, GROUND}
+enum {EMPTY, WATER, SAND, SALT, DISSOlVED_SALT, ABSORBENT, GROUND, }
 
 var material_instances : Dictionary[int, Variant] = {
 	EMPTY : null,
 	WATER : WaterPixel.instance,
 	SAND : SandPixel.instance,
+	SALT : SnowPixel.instance,
+	DISSOlVED_SALT : WaterPixel.instance, 
+	ABSORBENT : Absorbent.instance,
 	GROUND : GroundPixel.instance
 }
 
@@ -16,6 +19,9 @@ static var material_properties : Dictionary[int, MaterialProperties] = {
 	EMPTY : MaterialProperties.new(Color.TRANSPARENT, FLUID),
 	WATER : MaterialProperties.new(Color.BLUE, FLUID),
 	SAND : MaterialProperties.new(Color.SANDY_BROWN, SOLID),
+	SALT : MaterialProperties.new(Color.PAPAYA_WHIP, SOLID),
+	DISSOlVED_SALT : MaterialProperties.new(Color.ALICE_BLUE, FLUID),
+	ABSORBENT : MaterialProperties.new(Color.RED, SOLID),
 	GROUND : MaterialProperties.new(Color.DARK_GREEN, SOLID)
 }
 
@@ -65,6 +71,9 @@ class BasePixel:
 
 		return Pixels.STATE_TO_MATERIAL(p)
 
+	func __not_solid(at_pos) -> bool:
+		return sand_state.bitmap_data.is_cell_solid(at_pos) == false
+
 class BaseProcessedPixel extends BasePixel:
 	
 	func process(pos_ : Vector2i, pixel_state_: Color):
@@ -75,20 +84,21 @@ class BaseProcessedPixel extends BasePixel:
 		var new_pos = get_new_position()
 	
 		if new_pos != old_pos:
-		
-			var swap = __get_cell(new_pos) 
+			__swap(old_pos, new_pos)
 
-			sand_state.set_cell(old_pos, swap)
-			sand_state.set_cell(new_pos, pixel_state)
-
-
-class SandPixel extends BaseProcessedPixel: 
-	static var instance : BaseProcessedPixel = SandPixel.new()
-
-	func __is_available(new_pos) -> bool:
-		return sand_state.bitmap_data.is_cell_solid(new_pos) == false
+	func __swap(old_pos : Vector2i, new_pos : Vector2i):
 	
-	func get_new_position():
+		var swap = __get_cell(new_pos) 
+		
+		swap = _before_swap(swap)
+
+		sand_state.set_cell(old_pos, swap)
+		sand_state.set_cell(new_pos, pixel_state)
+
+	func _before_swap(pixel_swapped : Color):
+		return pixel_swapped
+
+	func __sand_fall():
 		var down = pos + Vector2i.DOWN
 
 		if __is_available(down):			
@@ -104,11 +114,7 @@ class SandPixel extends BaseProcessedPixel:
 
 		return pos
 
-	
-class WaterPixel extends BaseProcessedPixel:
-	static var instance : BaseProcessedPixel = WaterPixel.new()
-
-	func get_new_position():
+	func __fluid_process():
 		var down = pos + Vector2i.DOWN
 
 		## DOWN
@@ -132,6 +138,49 @@ class WaterPixel extends BaseProcessedPixel:
 				return side
 
 		return pos
+
+class SandPixel extends BaseProcessedPixel: 
+	static var instance : BaseProcessedPixel = SandPixel.new()
+
+	func __is_available(new_pos) -> bool:
+		return __not_solid(new_pos)
+	
+	func get_new_position():
+		return __sand_fall()
+
+class SnowPixel extends BaseProcessedPixel:
+	static var instance : BaseProcessedPixel = SnowPixel.new()
+
+	func __is_available(new_pos) -> bool:
+		return __not_solid(new_pos)
+
+	func get_new_position():
+		return __sand_fall()
+
+	func _before_swap(pixel_swapping : Color):
+		
+		if Pixels.STATE_IS_MATERIAL(pixel_swapping, Pixels.WATER):
+			if randi() % 3 == 0:
+				pixel_state = Pixels.STATE_FROM_MATERIAL(Pixels.DISSOlVED_SALT)
+			else:
+				pixel_state = Pixels.STATE_FROM_MATERIAL(Pixels.EMPTY)
+		
+		return pixel_swapping
+
+class Absorbent extends BaseProcessedPixel:
+	static var instance : BaseProcessedPixel = Absorbent.new()
+
+	func get_new_position():
+		return __sand_fall()
+
+	func _before_swap(pixel_swapping : Color):
+		return Pixels.STATE_FROM_MATERIAL(Pixels.EMPTY)
+
+class WaterPixel extends BaseProcessedPixel:
+	static var instance : BaseProcessedPixel = WaterPixel.new()
+
+	func get_new_position():
+		return __fluid_process()
 	
 class GroundPixel extends BasePixel:
 	static var instance : BasePixel = GroundPixel.new()

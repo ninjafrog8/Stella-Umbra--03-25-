@@ -76,10 +76,10 @@ class BitmapData extends RefCounted:
 								sand_state.set_cell(new_pos, sand_state.get_cell(pos))
 								sand_state.set_cell(pos, SandState.EMPTY_CELL)
 
-								break,
+								return, 
 
 			SandState.FULL_RECT,
-			SandState.REVERSE_X, 
+			SandState.reverse_x, 
 			SandState.REVERSE_Y
 		)	
 
@@ -219,8 +219,8 @@ class SandState extends RefCounted:
 	var pixel_rect : Rect2i
 	
 	const EMPTY_CELL: Color = Color8(0, 0, 0, 0)
-	const REVERSE_X = true
-	const REVERSE_Y = true
+	static var  reverse_x = true
+	static var REVERSE_Y = true
 
 	var pixel_manager = Pixels.new(self)
 	
@@ -231,6 +231,8 @@ class SandState extends RefCounted:
 
 	static var FULL_RECT : Rect2i
 	
+
+	## bitmap for updated pixels, so can create dirty rects
 	func _init(owner_ : Node2D, display_size_ : int = 2, size_ : Vector2i = Vector2i.ZERO) -> void:
 
 		owner = owner_
@@ -280,8 +282,9 @@ class SandState extends RefCounted:
 
 
 	func falling_sand_step():
+		reverse_x = not(reverse_x)
 
-		for_each_pixel(process_pixel, REVERSE_X, REVERSE_Y)
+		for_each_pixel(process_pixel, reverse_x, REVERSE_Y)
 
 
 	func process_pixel(pos : Vector2i, pixel : Color):
@@ -358,7 +361,7 @@ var draw_index = 0
 var last_mouse_cell : Vector2i = Vector2i.ZERO
 func draw_material():
 	const size = 1
-	const materials = [Pixels.SAND, Pixels.WATER, Pixels.GROUND]
+	var materials = [Pixels.SAND, Pixels.WATER, Pixels.GROUND, Pixels.SALT, Pixels.ABSORBENT]
 
 	var real_mouse_pos = get_global_mouse_position()
 	var mouse_cell =  SandState.real_pos_to_cell_pos(real_mouse_pos)
