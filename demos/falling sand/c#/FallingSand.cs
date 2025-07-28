@@ -8,12 +8,14 @@ namespace FallingSand
 	public partial class FallingSand : Node2D
 	{
 		private Sim Sim;
-		private const float DisplaySize = 4;
+		private const float DisplaySize = 3;
 		
 		// sprite texture must be UN centered
 		private Sprite2D Sprite;
 
 		private DrawPixels Draw;
+		
+		private Image Image = new Image();
 		public override void _Ready()
 
 		{
@@ -31,13 +33,14 @@ namespace FallingSand
 			
 			Sim.Update();
 			
-			Sprite.Texture = Sim.Matrix.AsTexture(new Image());
+			Sprite.Texture = Sim.Matrix.AsTexture(Image);
 		}
 
 		private class DrawPixels
 		{
 			private FallingSand Parent;
 			private Vector2I? LastPos;  
+			public Pixel.MaterialType Material = Pixel.MaterialType.Sand;
 			
 			public DrawPixels(FallingSand parent)
 			{
@@ -45,13 +48,25 @@ namespace FallingSand
 			}
 			public void DrawWithMouse()
 			{
+				if (Input.IsActionJustPressed("right_click"))
+				{
+					Material = Material == Pixel.MaterialType.Sand ? Pixel.MaterialType.Water : Pixel.MaterialType.Sand;
+				}
+				
 				Vector2I? pos = GetMousePos();
 
 				if (pos.HasValue && LastPos.HasValue && Input.IsActionPressed("left_click"))
 				{
 					foreach (Vector2I point in Geometry2D.BresenhamLine(pos.Value, LastPos.Value))
 					{
-						Parent.Sim.Matrix[point] = new Pixel.State(Pixel.MaterialType.Sand, new CompactColor(255, 0, 0));
+						if (Material == Pixel.MaterialType.Sand)
+						{
+							Parent.Sim.Matrix[point] = new Pixel.State(Pixel.MaterialType.Sand, new CompactColor(255, 0, 0), Vector2.Zero);
+						}
+						else
+						{
+							Parent.Sim.Matrix[point] = new Pixel.State(Pixel.MaterialType.Water, new CompactColor(0, 0, 255), Vector2.Zero);
+						}
 					}
 				}
 				LastPos = pos;
@@ -78,7 +93,7 @@ namespace FallingSand
 	public class Sim
 	{
 		public StateMatrix Matrix { get; }
-		private bool _processTurn = false;
+		public bool ProcessTurn = false;
 
 		public Sim(StateMatrix matrix)
 		{
@@ -93,24 +108,20 @@ namespace FallingSand
 		
 		public void Update()
 		{
-			// make (reversable) rect iterator
-			for (int x = 0; x < Matrix.Size.X; x++)
-			{
-				for (int y = Matrix.Size.Y - 1; y >= 0; y--)
-				//for (int y = 0; y < Matrix.Size.Y; y++)
-				{
-					Vector2I pos = new Vector2I(x, y);
-					Pixel.State state = Matrix[pos];
-
-					if (state.processed == _processTurn)
+			Matrix.ForEach(
+				function: (Vector2I pos, Pixel.State state) => {
+					if (state.Processed == false)
 					{
 						Vector2I newPos = UpdatePixel(pos, state);
-						Matrix[newPos] = state with { processed = !_processTurn };
+						Matrix[newPos] = state with { Processed = true };
 					}
-				}
-			}
-
-			_processTurn = !(_processTurn);
+				},
+				revX: false,
+				revY: true
+			);
+				
+			// reset
+			Matrix.Modify((Vector2I pos, Pixel.State state) => state with { Processed = false });
 		}
 
 		private Vector2I UpdatePixel(Vector2I pos, Pixel.State state)
@@ -123,7 +134,7 @@ namespace FallingSand
 				}
 				case Pixel.MaterialType.Water:
 				{
-					break;
+					return Pixel.WaterPixel.Update(Matrix, pos, state);
 				}
 				case Pixel.MaterialType.Stone:
 				{

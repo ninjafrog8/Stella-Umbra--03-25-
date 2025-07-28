@@ -54,6 +54,31 @@ namespace FallingSand.SimData {
 
 			return ImageTexture.CreateFromImage(image);
 		}
-			
+
+		public void ForEach(Action<Vector2I, Pixel.State> function, bool revX = false, bool revY = false)
+		{
+			Util.IteratePos(
+				rect:Rect,
+				function: (Vector2I pos) =>
+				{
+					Pixel.State state = this[pos];
+					function(pos, state);
+				},
+				revX: revX,
+				revY: revY
+			);
+		}
+
+		public void Modify(Func<Vector2I, Pixel.State, Pixel.State> function, bool revX = false, bool revY = false)
+		{
+			ForEach(
+				function: (Vector2I pos, Pixel.State state) =>
+				{
+					this[pos] = function(pos, state);
+				},
+				revX: revX,
+				revY: revY
+			);
+		}
 	}
 }
