@@ -1,15 +1,10 @@
-[gd_scene load_steps=8 format=4 uid="uid://dvy68ps1xvkdu"]
+[gd_scene load_steps=6 format=3 uid="uid://dvy68ps1xvkdu"]
 
-[ext_resource type="Shader" uid="uid://cjdndk3emaq6" path="res://demos/falling sand/display_pixel.gdshader" id="2_okpq2"]
 [ext_resource type="Script" uid="uid://ba3imnht3m8ua" path="res://demos/custom-physics/custom_physics.gd" id="3_6tri8"]
 [ext_resource type="Script" uid="uid://bjlgcfyviqhiq" path="res://demos/falling sand/c#/FallingSand.cs" id="4_fny0m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_okpq2"]
 size = Vector2(600, 20)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6tri8"]
-shader = ExtResource("2_okpq2")
-shader_parameter/pixel_colors = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6tri8"]
 size = Vector2(100, 40)
@@ -26,8 +21,8 @@ position = Vector2(248, 294)
 shape = SubResource("RectangleShape2D_okpq2")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-material = SubResource("ShaderMaterial_6tri8")
-position = Vector2(1, 0)
+visible = false
+centered = false
 
 [node name="RigidBody2D" type="RigidBody2D" parent="."]
 position = Vector2(157, 116)
@@ -45,6 +40,3 @@ shape = SubResource("CircleShape2D_fny0m")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 offset = Vector2(240, 150)
-
-[node name="Node2D" type="Node2D" parent="."]
-script = ExtResource("4_fny0m")
