@@ -23,5 +23,22 @@ namespace FallingSand
 				}
 			}
 		}
+
+		public static int RandIndex(int index, int rand) => rand == 0 ? index : 1 - index;
+
+		public static Vector2I[] ShuffleTwoDir(Vector2I[] dirs)
+		{
+			int rand = (int)GD.Randi() % 2;
+			
+			Vector2I[] newdirs = new Vector2I[2];
+			
+			for (int i = 0; i < 2; i++)
+			{
+				newdirs[i] = dirs[RandIndex(i, rand)];
+			}
+			
+			return newdirs;
+		}
 	}
 }
+

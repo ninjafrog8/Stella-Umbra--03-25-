@@ -6,8 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="5f997d22-8256-49ed-9acd-1adae8ebd337" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stella Umbra (03-25).sln.DotSettings.user" beforeDir="false" afterPath="$PROJECT_DIR$/Stella Umbra (03-25).sln.DotSettings.user" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demos/falling sand/c#/FallingSand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/falling sand/c#/FallingSand.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demos/falling sand/c#/Pixel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/falling sand/c#/Pixel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/falling sand/c#/Util.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/falling sand/c#/Util.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -160,6 +162,8 @@
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/9ef7fcc0a17ae82dc3bdd08c20e6b2f5c283ab99/Godot.NativeInterop.NativeFuncs.generated.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/e22bcf169adb524555a64f74392d7b4eba35ddbdb0126ae71bf1508fd2ce/Math.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="mock://C:/Users/tomas/OneDrive/Desktop/Other stuff/Coding/Godot Projects/Stella Umbra/stella-umbra-(03-25)/demos/falling sand/c#/FallingSand.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
@@ -177,7 +181,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    ".NET Executable.Play.executor": "dotTrace Profiler",
+    ".NET Executable.Play.executor": "Debug",
     ".NET Executable.Player.executor": "Debug",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -263,7 +267,7 @@
       <workItem from="1753615788201" duration="1484000" />
       <workItem from="1753617832793" duration="7594000" />
       <workItem from="1753632658625" duration="733000" />
-      <workItem from="1753638100066" duration="42856000" />
+      <workItem from="1753638100066" duration="46177000" />
     </task>
     <task id="LOCAL-00001" summary="added water mechanics, velocity-based movement, and utility methods for matrix and pixel processing">
       <option name="closed" value="true" />
@@ -289,7 +293,15 @@
       <option name="project" value="LOCAL" />
       <updated>1753798983901</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="adjusted water flow logic to use random lateral offsets">
+      <option name="closed" value="true" />
+      <created>1753799523168</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1753799523168</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -313,7 +325,8 @@
     <MESSAGE value="added water mechanics, velocity-based movement, and utility methods for matrix and pixel processing" />
     <MESSAGE value="expanded simulation mechanics with brush tool, added `LastActive` state tracking, and improved material update logic" />
     <MESSAGE value="sand no longer moves along diagonal during fall, by checking for LastActive&#10;&#10;refactored `IsEmpty` to `IsAvailable`, split logic into smaller utility methods for improved readability and reuse" />
-    <option name="LAST_COMMIT_MESSAGE" value="sand no longer moves along diagonal during fall, by checking for LastActive&#10;&#10;refactored `IsEmpty` to `IsAvailable`, split logic into smaller utility methods for improved readability and reuse" />
+    <MESSAGE value="adjusted water flow logic to use random lateral offsets" />
+    <option name="LAST_COMMIT_MESSAGE" value="adjusted water flow logic to use random lateral offsets" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

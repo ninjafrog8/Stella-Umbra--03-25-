@@ -47,7 +47,7 @@ namespace FallingSand.Pixel
 	public class BasePixel
 	{
 		public static readonly Vector2I[] Sides = new Vector2I[] { Vector2I.Left, Vector2I.Right}; 
-		public static readonly Vector2 Gravity = Vector2.Down * 9; 
+		public static readonly Vector2 Gravity = Vector2.Down / FallingSand.DisplaySize; 
 
 		public static bool IsAvailable(StateMatrix matrix, Vector2I pos) => PosInMatrix(matrix, pos) && IsEmptyUnsafe(matrix, pos);
 
@@ -100,36 +100,37 @@ namespace FallingSand.Pixel
 	{
 		public static Vector2I Update(StateMatrix matrix, Vector2I pos, State state)
 		{
-			Vector2 newVelocity = state.Velocity + Gravity;
+			Vector2 MaxVelocity = Gravity * 5;
+			
+			Vector2 newVelocity = (state.Velocity + Gravity).Max(MaxVelocity);
 			state = state with { Velocity = newVelocity };
 			
 			Vector2I applyVelocity = pos + (Vector2I)(newVelocity.Round());
 			
-			
 			Vector2I down = pos + Vector2I.Down;
 			
 			// move down
-			//Vector2I newPos = TestMoveAndCollide(matrix, pos, applyVelocity);
-			Vector2I newPos = down;
+			Vector2I newPos = TestMoveAndCollide(matrix, pos, applyVelocity);
+			//Vector2I newPos = down;
 			
-			//if (newPos != pos)
-			if (IsAvailable(matrix, newPos))
+			if (newPos != pos)
+			//if (IsAvailable(matrix, newPos))
 			{
 				UpdatePos(matrix, newPos, pos, state);
 				return newPos;
-			}
+			} 
+			state = state with { Velocity = Vector2.Zero }; // collision so reset gravity
 			
-			if (PosInMatrix(matrix, down) && matrix[down].LastActive == false) // avoid moving diagonals when piece below is also falling
+			//if (PosInMatrix(matrix, down) && matrix[down].LastActive == false) // avoid moving diagonals when piece below is also falling
+			
+			// move diagonals 
+			foreach (Vector2I offset in Util.ShuffleTwoDir(Sides))
 			{
-				// move diagonals 
-				foreach (Vector2I offset in Sides)
+				Vector2I diagonal = down + offset;
+				if (IsAvailable(matrix, diagonal))
 				{
-					Vector2I diagonal = down + offset;
-					if (IsAvailable(matrix, diagonal))
-					{
-						UpdatePos(matrix, diagonal, pos, state);
-						return diagonal;
-					}
+					UpdatePos(matrix, diagonal, pos, state);
+					return diagonal;
 				}
 			}
 			
@@ -149,12 +150,15 @@ namespace FallingSand.Pixel
 			// could not move down/diagonals
 			if (newPos == pos)
 			{
-				uint rand = GD.Randi() % 2; // 0 or 1
 				// flow
-				for (int i = 0; i < 2; i++) // 0 and 1 inc
-				{
-					Vector2I offset = rand + 1 == 1 ? Vector2I.Left : Vector2I.Right;
+				
+				//uint rand = GD.Randi() % 2; // 0 or 1
+				//for (int i = 0; i < 2; i++) // 0 and 1 inc
+				//{
+				//	Vector2I offset = Sides[Util.RandIndex(i, (int)rand)];
 					
+				foreach (Vector2I offset in Util.ShuffleTwoDir(Sides))
+				{
 					Vector2I side = pos + offset;
 					if (IsAvailable(matrix, side))
 					{

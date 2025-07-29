@@ -8,7 +8,7 @@ namespace FallingSand
 	public partial class FallingSand : Node2D
 	{
 		private Sim Sim;
-		private const float DisplaySize = 3;
+		public const float DisplaySize = 2;
 		
 		// sprite texture must be UN centered
 		private Sprite2D Sprite;
@@ -112,7 +112,7 @@ namespace FallingSand
 	public class Sim
 	{
 		public StateMatrix Matrix { get; }
-		public bool EvenProcessTurn = false;
+		public bool IsEvenProcessTurn = false;
 
 		public Sim(StateMatrix matrix)
 		{
@@ -130,8 +130,7 @@ namespace FallingSand
 			
 			// reset process 
 			Matrix.Modify((Vector2I pos, Pixel.State state) => state with { Processed = false, });
-			
-			EvenProcessTurn = !EvenProcessTurn;
+			IsEvenProcessTurn = !IsEvenProcessTurn;
 			
 			Matrix.ForEach(
 				function: (Vector2I pos, Pixel.State state) =>
@@ -143,7 +142,7 @@ namespace FallingSand
 
 					}
 				},
-				revX: false, // alternate between left/right
+				revX: IsEvenProcessTurn, // alternate between left/right
 				revY: true
 			);
 				
