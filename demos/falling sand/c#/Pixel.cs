@@ -49,10 +49,11 @@ namespace FallingSand.Pixel
 		public static readonly Vector2I[] Sides = new Vector2I[] { Vector2I.Left, Vector2I.Right}; 
 		public static readonly Vector2 Gravity = Vector2.Down * 9; 
 
-		public static bool IsEmpty(StateMatrix matrix, Vector2I pos)
-		{
-			return matrix.Rect.HasPoint(pos) && matrix[pos].Material == MaterialType.Empty;
-		}
+		public static bool IsAvailable(StateMatrix matrix, Vector2I pos) => PosInMatrix(matrix, pos) && IsEmptyUnsafe(matrix, pos);
+
+		public static bool IsEmptyUnsafe(StateMatrix matrix, Vector2I pos) => matrix[pos].Material == MaterialType.Empty;
+
+		public static bool PosInMatrix(StateMatrix matrix, Vector2I pos) => matrix.Rect.HasPoint(pos);
 
 		public static Vector2I TestMoveAndCollide(StateMatrix matrix, Vector2I pos, Vector2I newPos)
 		{
@@ -68,7 +69,7 @@ namespace FallingSand.Pixel
 			{
 				if (point != path[0])
 				{
-					if (!IsEmpty(matrix, point))
+					if (!IsAvailable(matrix, point))
 					{
 						return path[i];
 					}
@@ -112,21 +113,23 @@ namespace FallingSand.Pixel
 			Vector2I newPos = down;
 			
 			//if (newPos != pos)
-			if (IsEmpty(matrix, down))
-				
+			if (IsAvailable(matrix, newPos))
 			{
 				UpdatePos(matrix, newPos, pos, state);
 				return newPos;
 			}
 			
-			// move diagonals 
-			foreach (Vector2I offset in Sides)
+			if (PosInMatrix(matrix, down) && matrix[down].LastActive == false) // avoid moving diagonals when piece below is also falling
 			{
-				Vector2I diagonal = down + offset;
-				if (IsEmpty(matrix, diagonal))
+				// move diagonals 
+				foreach (Vector2I offset in Sides)
 				{
-					UpdatePos(matrix, diagonal, pos, state);
-					return diagonal;
+					Vector2I diagonal = down + offset;
+					if (IsAvailable(matrix, diagonal))
+					{
+						UpdatePos(matrix, diagonal, pos, state);
+						return diagonal;
+					}
 				}
 			}
 			
@@ -150,7 +153,7 @@ namespace FallingSand.Pixel
 				foreach (Vector2I offset in Sides)
 				{
 					Vector2I side = pos + offset;
-					if (IsEmpty(matrix, side))
+					if (IsAvailable(matrix, side))
 					{
 						UpdatePos(matrix, side, pos, state);
 						return side;
