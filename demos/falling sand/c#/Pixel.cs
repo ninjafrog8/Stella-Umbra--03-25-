@@ -149,9 +149,12 @@ namespace FallingSand.Pixel
 			// could not move down/diagonals
 			if (newPos == pos)
 			{
+				uint rand = GD.Randi() % 2; // 0 or 1
 				// flow
-				foreach (Vector2I offset in Sides)
+				for (int i = 0; i < 2; i++) // 0 and 1 inc
 				{
+					Vector2I offset = rand + 1 == 1 ? Vector2I.Left : Vector2I.Right;
+					
 					Vector2I side = pos + offset;
 					if (IsAvailable(matrix, side))
 					{

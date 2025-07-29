@@ -8,7 +8,7 @@ namespace FallingSand
 	public partial class FallingSand : Node2D
 	{
 		private Sim Sim;
-		private const float DisplaySize = 1;
+		private const float DisplaySize = 3;
 		
 		// sprite texture must be UN centered
 		private Sprite2D Sprite;
