@@ -7,7 +7,7 @@ namespace FallingSand
 {
 	public class Util
 	{
-		// parallel variant
+		// todo parallellise
 		public static void IteratePos(Rect2I rect, Action<Vector2I> function, bool revX = false, bool revY = false)
 		{
 			for (int x = 0; x < rect.Size.X; x++)

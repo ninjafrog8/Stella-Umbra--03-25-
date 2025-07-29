@@ -1,17 +1,24 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using FallingSand.SimData;
 using Godot;
-using Godot.Collections;
 
 namespace FallingSand.Pixel
 {
-	public enum MaterialType : byte {Empty, Sand, Water, Stone}
+	public enum MaterialType : byte
+	{
+		Empty,
+		Sand,
+		Water,
+		Stone
+	}
 
 	// maybe readonly is taking up data by needing to be rewritten???
 	public readonly record struct State(
-		MaterialType Material, 
+		MaterialType Material,
 		CompactColor Color,
-		Vector2 Velocity, 
+		Vector2 Velocity,
 		bool Processed = false,
 		bool LastActive = false
 	);
@@ -24,155 +31,58 @@ namespace FallingSand.Pixel
 		{
 			return new CompactColor((byte)color.R8, (byte)color.G8, (byte)color.B8, (byte)color.A8);
 		}
-		
+
 		public byte[] ToBytes()
 		{
 			return new byte[] { this.R8, this.G8, this.B8, this.A8 };
 		}
+
 		public static CompactColor FromBytes(byte[] bytes)
 		{
 			return new CompactColor(bytes[0], bytes[1], bytes[2], bytes[3]);
 		}
-	}
 
-	public interface IPixel
-	{
-		// todo dependancy injection on sim?? 
-		public static Vector2I Update(StateMatrix matrix, Vector2I pos, State state, Sim.ProcessTurn processTurn)
+		public CompactColor Vary(float maxVariation)
 		{
-			return pos;
-		}
-	}
-	
-	public class BasePixel
-	{
-		public static readonly Vector2I[] Sides = new Vector2I[] { Vector2I.Left, Vector2I.Right}; 
-		public static readonly Vector2 DisplayUnit = Vector2.One / FallingSand.DisplaySize;
-		public static readonly Vector2 Gravity = Vector2.Down * DisplayUnit;
-
-		public static bool IsAvailable(StateMatrix matrix, Vector2I pos) => PosInMatrix(matrix, pos) && IsEmptyUnsafe(matrix, pos);
-
-		public static bool IsEmptyUnsafe(StateMatrix matrix, Vector2I pos) => matrix[pos].Material == MaterialType.Empty;
-
-		public static bool PosInMatrix(StateMatrix matrix, Vector2I pos) => matrix.Rect.HasPoint(pos);
-
-		public static Vector2I TestMoveAndCollide(StateMatrix matrix, Vector2I pos, Vector2I newPos)
-		{
-			if (pos == newPos)
-			{
-				return pos;
-			}
-			
-			Array<Vector2I> path = Geometry2D.BresenhamLine(pos, newPos);
-
-			int i = 0;
-			foreach (Vector2I point in path)
-			{
-				if (point != path[0])
+			return FromBytes(ToBytes().Select(
+				(_byte, i) =>
 				{
-					if (!IsAvailable(matrix, point))
-					{
-						return path[i];
-					}
-
-					i++;
-				}
-			}
-
-			return newPos;
-		}
-
-		public static void UpdatePos(StateMatrix matrix, Vector2I newPos, Vector2I oldPos, State state)
-		{
-
-			bool active = newPos != oldPos;
-			
-			if (active)
-			{
-				// default empty state?
-				matrix[oldPos] = new State(MaterialType.Empty, new CompactColor(0, 0, 0, 0), Vector2.Zero);
-			}
-
-			matrix[newPos] = state with {Processed = true, LastActive = active};
+					if (i == 3) return _byte; // alpha is fixed
+					float vary = (GD.Randf() * maxVariation) - (0.5f * maxVariation);
+					float newVal = _byte + (_byte * vary);
+					return (byte)Math.Clamp(newVal, 0f, 255f);
+				}).ToArray()
+			);
 		}
 	}
-
-	public class SandPixel : BasePixel, IPixel
+	class Properties
 	{
-		public static Vector2I Update(StateMatrix matrix, Vector2I pos, State state, Sim.ProcessTurn processTurn)
+		public static Dictionary<MaterialType, MaterialProperty> MaterialProperties = new Dictionary<MaterialType, MaterialProperty>
 		{
-			Vector2 maxVelocity = Vector2.Down * DisplayUnit * 15;
-			
-			Vector2 newVelocity = (state.Velocity + Gravity).Min(maxVelocity);
-			state = state with { Velocity = newVelocity };
-			
-			Vector2I appliedVelocity = pos + (Vector2I)(newVelocity.Round());
-			
-			Vector2I down = pos + Vector2I.Down;
-			
-			// move down
-			Vector2I newPos = TestMoveAndCollide(matrix, pos, appliedVelocity);
-			if (newPos != pos)
-			{
-				UpdatePos(matrix, newPos, pos, state);
-				return newPos;
-			} 
-			
-			// move diagonals 
-			if (IsAvailable(matrix, down) == false)
-			{
-				state = state with { Velocity = Vector2.Zero }; // collision so reset gravity
-				for (int i = 0; i < 2; i++) // 0 and 1 inc
-				{
+			{ MaterialType.Empty , new MaterialProperty(
+					new CompactColor(0, 0, 0, 0)
+				)},
+			{ MaterialType.Sand , new MaterialProperty(
+				new CompactColor(244, 164, 96, 255)
+				)},
+			{ MaterialType.Water , new MaterialProperty(
+				new CompactColor(0, 0, 255)
+			)},
+			{ MaterialType.Stone , new MaterialProperty(
+				new CompactColor(128, 128, 128)
+			)}
+		};
 
-					// todo this needs to be random/alternate by pixel to further minimise weird diagonal lines behaviour
-					Vector2I offset = Sides[Util.RevIndexByTurn(i, processTurn)];
+		public readonly record struct MaterialProperty(CompactColor Color);
 
-					Vector2I diagonal = down + offset;
-					if (IsAvailable(matrix, diagonal))
-					{
-						UpdatePos(matrix, diagonal, pos, state);
-						return diagonal;
-					}
-				}
-			}
-			
-			// stay
-			UpdatePos(matrix, pos, pos, state);
-			return pos;
+		public static State NewState(MaterialType material)
+		{
+			return new Pixel.State(
+				material, 
+				MaterialProperties[material].Color.Vary(0.1f),
+				Vector2.Zero
+			);
 		}
 	}
 
-	public class WaterPixel : BasePixel, IPixel
-	{
-		public static Vector2I Update(StateMatrix matrix, Vector2I pos, State state, Sim.ProcessTurn processTurn)
-		{
-			// try to move down or in diagonals
-			Vector2I newPos = SandPixel.Update(matrix, pos, state, processTurn);
-			
-			// could not move down or in diagonals
-			if (newPos == pos && !IsAvailable(matrix, pos + Vector2I.Down)) 
-			{
-				for (int i = 0; i < 2; i++) // 0 and 1 inc
-				{
-					Vector2I offset = Sides[Util.RevIndexByTurn(i, processTurn)];
-					
-					Vector2I side = pos + offset;
-					if (IsAvailable(matrix, side))
-					{
-						UpdatePos(matrix, side, pos, state);
-						return side;
-					}
-				}
-				
-				// no available spaces
-				return pos;
-			}
-			
-			// successfully move down/diagonals (no need to set state)
-			return newPos;
-		}
-	}
-
-	public class StonePixel : BasePixel {}
 }

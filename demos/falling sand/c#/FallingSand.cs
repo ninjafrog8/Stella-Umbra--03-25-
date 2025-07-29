@@ -41,7 +41,8 @@ namespace FallingSand
 		{
 			private FallingSand Parent;
 			private Vector2I? LastPos;  
-			public Pixel.MaterialType Material = Pixel.MaterialType.Sand;
+			static readonly Pixel.MaterialType[] Materials = new [] {Pixel.MaterialType.Sand, Pixel.MaterialType.Water, Pixel.MaterialType.Stone, Pixel.MaterialType.Empty};
+			public uint MaterialIndex = 0;
 			public int BrushRadius = 3;
 			
 			public DrawPixels(FallingSand parent)
@@ -52,8 +53,9 @@ namespace FallingSand
 			{
 				if (Input.IsActionJustPressed("right_click"))
 				{
-					Material = Material == Pixel.MaterialType.Sand ? Pixel.MaterialType.Water : Pixel.MaterialType.Sand;
+					MaterialIndex = (MaterialIndex + 1) % (uint)Materials.Length;
 				}
+				MaterialType material = Materials[MaterialIndex];
 				
 				Vector2I? pos = GetMousePos();
 
@@ -61,17 +63,7 @@ namespace FallingSand
 				{
 					foreach (Vector2I point in Geometry2D.BresenhamLine(pos.Value, LastPos.Value))
 					{
-						Pixel.State newState;
-						if (Material == Pixel.MaterialType.Sand)
-						{
-							newState = new Pixel.State(Pixel.MaterialType.Sand, new CompactColor(244, 164, 96, 255), Vector2.Zero);
-						}
-						else
-						{
-							newState = new Pixel.State(Pixel.MaterialType.Water, new CompactColor(0, 0, 255), Vector2.Zero);
-						}
-						
-						
+						Pixel.State newState = Properties.NewState(material);
 						
 						// set values in brush radius to material
 						Rect2I circleRect = new Rect2I(point - (Vector2I.One * BrushRadius), Vector2I.One * ((BrushRadius * 2) + 1));
@@ -156,11 +148,11 @@ namespace FallingSand
 			{
 				case Pixel.MaterialType.Sand:
 				{
-					return Pixel.SandPixel.Update(Matrix, pos, state, processTurn); // todo Pass ProcessTurn record in, so randomisation is not needed for every single pixel
-				}// todo solid pixels
+					return Pixel.Types.SandPixel.Update(Matrix, pos, state, processTurn); 
+				}
 				case Pixel.MaterialType.Water:
 				{
-					return Pixel.WaterPixel.Update(Matrix, pos, state, processTurn);
+					return Pixel.Types.WaterPixel.Update(Matrix, pos, state, processTurn);
 				}
 				case Pixel.MaterialType.Stone:
 				{

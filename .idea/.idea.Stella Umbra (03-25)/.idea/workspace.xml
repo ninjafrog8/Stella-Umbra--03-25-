@@ -5,6 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5f997d22-8256-49ed-9acd-1adae8ebd337" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/demos/falling sand/c#/BasePixel.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/demos/falling sand/c#/PixelTypes.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demos/falling sand/c#/FallingSand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/falling sand/c#/FallingSand.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demos/falling sand/c#/Pixel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/falling sand/c#/Pixel.cs" afterDir="false" />
@@ -90,6 +92,28 @@
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
@@ -267,7 +291,7 @@
       <workItem from="1753615788201" duration="1484000" />
       <workItem from="1753617832793" duration="7594000" />
       <workItem from="1753632658625" duration="733000" />
-      <workItem from="1753638100066" duration="54073000" />
+      <workItem from="1753638100066" duration="58555000" />
     </task>
     <task id="LOCAL-00001" summary="added water mechanics, velocity-based movement, and utility methods for matrix and pixel processing">
       <option name="closed" value="true" />
@@ -309,7 +333,15 @@
       <option name="project" value="LOCAL" />
       <updated>1753802937032</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="- reduced buggyness / lag, by alternating sand/water sideway checks rather than randomising for every pixel&#10;- velocity finally being applied correctly enough&#10;&#10;refactored update logic to incorporate process turn for consistent movements, improved gravity and velocity scaling, and adjusted sand and water behaviors for more natural particle flow">
+      <option name="closed" value="true" />
+      <created>1753815323917</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1753815323917</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -335,7 +367,8 @@
     <MESSAGE value="sand no longer moves along diagonal during fall, by checking for LastActive&#10;&#10;refactored `IsEmpty` to `IsAvailable`, split logic into smaller utility methods for improved readability and reuse" />
     <MESSAGE value="adjusted water flow logic to use random lateral offsets" />
     <MESSAGE value="improved gravity scaling and velocity limiting, added shuffled lateral movement for more natural flow&#10;(not working)" />
-    <option name="LAST_COMMIT_MESSAGE" value="improved gravity scaling and velocity limiting, added shuffled lateral movement for more natural flow&#10;(not working)" />
+    <MESSAGE value="- reduced buggyness / lag, by alternating sand/water sideway checks rather than randomising for every pixel&#10;- velocity finally being applied correctly enough&#10;&#10;refactored update logic to incorporate process turn for consistent movements, improved gravity and velocity scaling, and adjusted sand and water behaviors for more natural particle flow" />
+    <option name="LAST_COMMIT_MESSAGE" value="- reduced buggyness / lag, by alternating sand/water sideway checks rather than randomising for every pixel&#10;- velocity finally being applied correctly enough&#10;&#10;refactored update logic to incorporate process turn for consistent movements, improved gravity and velocity scaling, and adjusted sand and water behaviors for more natural particle flow" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
