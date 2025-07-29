@@ -31,7 +31,7 @@ namespace FallingSand.SimData {
 			set => Data[y, x] = value;
 		}
 		
-		public ImageTexture AsTexture(Image image)
+		public ImageTexture AsTexture(Image writeImage)
 		{
 			const int elementSize = 4; 
 			
@@ -50,9 +50,9 @@ namespace FallingSand.SimData {
 					//i += elementSize;
 				}
 			}
-			image.SetData(Size.X, Size.Y, false, Image.Format.Rgba8, byte_array);
+			writeImage.SetData(Size.X, Size.Y, false, Image.Format.Rgba8, byte_array);
 
-			return ImageTexture.CreateFromImage(image);
+			return ImageTexture.CreateFromImage(writeImage);
 		}
 
 		public void ForEach(Action<Vector2I, Pixel.State> function, bool revX = false, bool revY = false)
@@ -69,6 +69,7 @@ namespace FallingSand.SimData {
 			);
 		}
 
+		// use Parallel.foreach
 		public void Modify(Func<Vector2I, Pixel.State, Pixel.State> function, bool revX = false, bool revY = false)
 		{
 			ForEach(

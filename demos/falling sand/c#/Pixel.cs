@@ -8,7 +8,13 @@ namespace FallingSand.Pixel
 	public enum MaterialType : byte {Empty, Sand, Water, Stone}
 
 	// make a 'custom struct'? so it can be passed directly as bytes to a shader
-	public readonly record struct State(MaterialType Material, CompactColor Color, Vector2 Velocity, bool Processed = false);
+	public readonly record struct State(
+		MaterialType Material, 
+		CompactColor Color,
+		Vector2 Velocity, 
+		bool Processed = false,
+		bool LastActive = false
+	);
 
 	public readonly record struct CompactColor(byte R8, byte G8, byte B8, byte A8 = 255)
 	{
@@ -76,9 +82,16 @@ namespace FallingSand.Pixel
 
 		public static void UpdatePos(StateMatrix matrix, Vector2I newPos, Vector2I oldPos, State state)
 		{
-			// default empty state
-			matrix[oldPos] = new State(MaterialType.Empty, new CompactColor(0, 0, 0, 0), Vector2.Zero);
-			matrix[newPos] = state;
+
+			bool active = newPos != oldPos;
+			
+			if (active)
+			{
+				// default empty state?
+				matrix[oldPos] = new State(MaterialType.Empty, new CompactColor(0, 0, 0, 0), Vector2.Zero);
+			}
+
+			matrix[newPos] = state with {Processed = true, LastActive = active};
 		}
 	}
 
@@ -91,9 +104,16 @@ namespace FallingSand.Pixel
 			
 			Vector2I applyVelocity = pos + (Vector2I)(newVelocity.Round());
 			
+			
+			Vector2I down = pos + Vector2I.Down;
+			
 			// move down
-			Vector2I newPos = TestMoveAndCollide(matrix, pos, applyVelocity);
-			if (newPos != pos)
+			//Vector2I newPos = TestMoveAndCollide(matrix, pos, applyVelocity);
+			Vector2I newPos = down;
+			
+			//if (newPos != pos)
+			if (IsEmpty(matrix, down))
+				
 			{
 				UpdatePos(matrix, newPos, pos, state);
 				return newPos;
@@ -102,7 +122,6 @@ namespace FallingSand.Pixel
 			// move diagonals 
 			foreach (Vector2I offset in Sides)
 			{
-				Vector2I down = pos + Vector2I.Down;
 				Vector2I diagonal = down + offset;
 				if (IsEmpty(matrix, diagonal))
 				{

@@ -8,7 +8,7 @@ namespace FallingSand
 	public partial class FallingSand : Node2D
 	{
 		private Sim Sim;
-		private const float DisplaySize = 3;
+		private const float DisplaySize = 1;
 		
 		// sprite texture must be UN centered
 		private Sprite2D Sprite;
@@ -41,6 +41,7 @@ namespace FallingSand
 			private FallingSand Parent;
 			private Vector2I? LastPos;  
 			public Pixel.MaterialType Material = Pixel.MaterialType.Sand;
+			public int BrushRadius = 3;
 			
 			public DrawPixels(FallingSand parent)
 			{
@@ -59,14 +60,32 @@ namespace FallingSand
 				{
 					foreach (Vector2I point in Geometry2D.BresenhamLine(pos.Value, LastPos.Value))
 					{
+						Pixel.State newState;
 						if (Material == Pixel.MaterialType.Sand)
 						{
-							Parent.Sim.Matrix[point] = new Pixel.State(Pixel.MaterialType.Sand, new CompactColor(255, 0, 0), Vector2.Zero);
+							newState = new Pixel.State(Pixel.MaterialType.Sand, new CompactColor(255, 0, 0), Vector2.Zero);
 						}
 						else
 						{
-							Parent.Sim.Matrix[point] = new Pixel.State(Pixel.MaterialType.Water, new CompactColor(0, 0, 255), Vector2.Zero);
+							newState = new Pixel.State(Pixel.MaterialType.Water, new CompactColor(0, 0, 255), Vector2.Zero);
 						}
+						
+						
+						
+						// set values in brush radius to material
+						Rect2I circleRect = new Rect2I(point - (Vector2I.One * BrushRadius), Vector2I.One * ((BrushRadius * 2) + 1));
+						Util.IteratePos(
+							rect: circleRect,
+							function: (Vector2I circlePoint) =>
+							{
+								if (Geometry2D.IsPointInCircle(circlePoint, point, BrushRadius))
+								{
+									
+									Parent.Sim.Matrix[circlePoint] = newState;
+								}
+							}
+						);
+						
 					}
 				}
 				LastPos = pos;
@@ -93,7 +112,7 @@ namespace FallingSand
 	public class Sim
 	{
 		public StateMatrix Matrix { get; }
-		public bool ProcessTurn = false;
+		public bool EvenProcessTurn = false;
 
 		public Sim(StateMatrix matrix)
 		{
@@ -108,20 +127,26 @@ namespace FallingSand
 		
 		public void Update()
 		{
+			
+			// reset process 
+			Matrix.Modify((Vector2I pos, Pixel.State state) => state with { Processed = false, });
+			
+			EvenProcessTurn = !EvenProcessTurn;
+			
 			Matrix.ForEach(
-				function: (Vector2I pos, Pixel.State state) => {
+				function: (Vector2I pos, Pixel.State state) =>
+				{
+					
 					if (state.Processed == false)
 					{
-						Vector2I newPos = UpdatePixel(pos, state);
-						Matrix[newPos] = state with { Processed = true };
+						UpdatePixel(pos, state);
+
 					}
 				},
-				revX: false,
+				revX: false, // alternate between left/right
 				revY: true
 			);
 				
-			// reset
-			Matrix.Modify((Vector2I pos, Pixel.State state) => state with { Processed = false });
 		}
 
 		private Vector2I UpdatePixel(Vector2I pos, Pixel.State state)

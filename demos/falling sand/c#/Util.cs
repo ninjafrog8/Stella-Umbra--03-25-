@@ -7,6 +7,7 @@ namespace FallingSand
 {
 	public class Util
 	{
+		// parallel variant
 		public static void IteratePos(Rect2I rect, Action<Vector2I> function, bool revX = false, bool revY = false)
 		{
 			for (int x = 0; x < rect.Size.X; x++)
@@ -18,7 +19,7 @@ namespace FallingSand
 					int py = revY ? rect.Size.Y - (y + 1) : y;
 					
 					Vector2I pos = new Vector2I(px, py);
-					function(pos);
+					function(rect.Position + pos);
 				}
 			}
 		}

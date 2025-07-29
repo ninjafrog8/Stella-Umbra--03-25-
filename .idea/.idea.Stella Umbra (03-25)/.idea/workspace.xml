@@ -5,11 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5f997d22-8256-49ed-9acd-1adae8ebd337" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/demos/falling sand/c#/Util.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demos/falling sand/c#/FallingSand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/falling sand/c#/FallingSand.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demos/falling sand/c#/Pixel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/falling sand/c#/Pixel.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demos/falling sand/c#/SimData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/falling sand/c#/SimData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/falling sand/c#/Util.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/falling sand/c#/Util.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -89,6 +89,11 @@
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
@@ -159,6 +164,7 @@
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/e22bcf169adb524555a64f74392d7b4eba35ddbdb0126ae71bf1508fd2ce/Math.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
+  <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
@@ -258,16 +264,28 @@
       <workItem from="1753615788201" duration="1484000" />
       <workItem from="1753617832793" duration="7594000" />
       <workItem from="1753632658625" duration="733000" />
-      <workItem from="1753638100066" duration="33739000" />
+      <workItem from="1753638100066" duration="40975000" />
     </task>
+    <task id="LOCAL-00001" summary="added water mechanics, velocity-based movement, and utility methods for matrix and pixel processing">
+      <option name="closed" value="true" />
+      <created>1753732746659</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1753732746659</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+    <MESSAGE value="added water mechanics, velocity-based movement, and utility methods for matrix and pixel processing" />
+    <option name="LAST_COMMIT_MESSAGE" value="added water mechanics, velocity-based movement, and utility methods for matrix and pixel processing" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
