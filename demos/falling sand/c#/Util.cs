@@ -24,8 +24,11 @@ namespace FallingSand
 			}
 		}
 
-		public static int RandIndex(int index, int rand) => rand == 0 ? index : 1 - index;
+		public static int RevIndex(int index, bool rev, int maxIndex = 1) => rev ? index : maxIndex - index;
 
+		
+		// cycles every four process turns so that the index will be reversed or not reversed for each (as of writing) direction sim will update through 
+		public static int RevIndexByTurn(int index, Sim.ProcessTurn processTurn, int maxIndex = 1) => RevIndex(index, processTurn.ModulusFour < 2, maxIndex);
 		public static Vector2I[] ShuffleTwoDir(Vector2I[] dirs)
 		{
 			int rand = (int)GD.Randi() % 2;
@@ -34,7 +37,7 @@ namespace FallingSand
 			
 			for (int i = 0; i < 2; i++)
 			{
-				newdirs[i] = dirs[RandIndex(i, rand)];
+				newdirs[i] = dirs[RevIndex(i, rand == 0)];
 			}
 			
 			return newdirs;

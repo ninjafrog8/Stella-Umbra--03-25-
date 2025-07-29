@@ -24,6 +24,7 @@ namespace FallingSand
 			Sprite.Scale = Vector2.One * DisplaySize;
 			
 			Draw = new DrawPixels(this);
+
 			
 		}
 
@@ -63,7 +64,7 @@ namespace FallingSand
 						Pixel.State newState;
 						if (Material == Pixel.MaterialType.Sand)
 						{
-							newState = new Pixel.State(Pixel.MaterialType.Sand, new CompactColor(255, 0, 0), Vector2.Zero);
+							newState = new Pixel.State(Pixel.MaterialType.Sand, new CompactColor(244, 164, 96, 255), Vector2.Zero);
 						}
 						else
 						{
@@ -111,8 +112,9 @@ namespace FallingSand
 
 	public class Sim
 	{
+		public record struct ProcessTurn(bool IsEven, int ModulusFour = 0);
 		public StateMatrix Matrix { get; }
-		public bool IsEvenProcessTurn = false;
+		private ProcessTurn processTurn = new ProcessTurn(false);
 
 		public Sim(StateMatrix matrix)
 		{
@@ -130,7 +132,7 @@ namespace FallingSand
 			
 			// reset process 
 			Matrix.Modify((Vector2I pos, Pixel.State state) => state with { Processed = false, });
-			IsEvenProcessTurn = !IsEvenProcessTurn;
+			processTurn.IsEven = !processTurn.IsEven;
 			
 			Matrix.ForEach(
 				function: (Vector2I pos, Pixel.State state) =>
@@ -142,7 +144,7 @@ namespace FallingSand
 
 					}
 				},
-				revX: IsEvenProcessTurn, // alternate between left/right
+				revX: processTurn.IsEven, // alternate between left/right
 				revY: true
 			);
 				
@@ -154,11 +156,11 @@ namespace FallingSand
 			{
 				case Pixel.MaterialType.Sand:
 				{
-					return Pixel.SandPixel.Update(Matrix, pos, state);
-				}
+					return Pixel.SandPixel.Update(Matrix, pos, state, processTurn); // todo Pass ProcessTurn record in, so randomisation is not needed for every single pixel
+				}// todo solid pixels
 				case Pixel.MaterialType.Water:
 				{
-					return Pixel.WaterPixel.Update(Matrix, pos, state);
+					return Pixel.WaterPixel.Update(Matrix, pos, state, processTurn);
 				}
 				case Pixel.MaterialType.Stone:
 				{
@@ -169,5 +171,3 @@ namespace FallingSand
 		}
 	}
 }
-
-

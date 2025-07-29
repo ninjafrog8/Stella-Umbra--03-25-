@@ -7,7 +7,7 @@ namespace FallingSand.Pixel
 {
 	public enum MaterialType : byte {Empty, Sand, Water, Stone}
 
-	// make a 'custom struct'? so it can be passed directly as bytes to a shader
+	// maybe readonly is taking up data by needing to be rewritten???
 	public readonly record struct State(
 		MaterialType Material, 
 		CompactColor Color,
@@ -35,10 +35,10 @@ namespace FallingSand.Pixel
 		}
 	}
 
-	// update pixel?
 	public interface IPixel
 	{
-		public static Vector2I Update(StateMatrix matrix, Vector2I pos, State state)
+		// todo dependancy injection on sim?? 
+		public static Vector2I Update(StateMatrix matrix, Vector2I pos, State state, Sim.ProcessTurn processTurn)
 		{
 			return pos;
 		}
@@ -47,7 +47,8 @@ namespace FallingSand.Pixel
 	public class BasePixel
 	{
 		public static readonly Vector2I[] Sides = new Vector2I[] { Vector2I.Left, Vector2I.Right}; 
-		public static readonly Vector2 Gravity = Vector2.Down / FallingSand.DisplaySize; 
+		public static readonly Vector2 DisplayUnit = Vector2.One / FallingSand.DisplaySize;
+		public static readonly Vector2 Gravity = Vector2.Down * DisplayUnit;
 
 		public static bool IsAvailable(StateMatrix matrix, Vector2I pos) => PosInMatrix(matrix, pos) && IsEmptyUnsafe(matrix, pos);
 
@@ -98,39 +99,41 @@ namespace FallingSand.Pixel
 
 	public class SandPixel : BasePixel, IPixel
 	{
-		public static Vector2I Update(StateMatrix matrix, Vector2I pos, State state)
+		public static Vector2I Update(StateMatrix matrix, Vector2I pos, State state, Sim.ProcessTurn processTurn)
 		{
-			Vector2 MaxVelocity = Gravity * 5;
+			Vector2 maxVelocity = Vector2.Down * DisplayUnit * 15;
 			
-			Vector2 newVelocity = (state.Velocity + Gravity).Max(MaxVelocity);
+			Vector2 newVelocity = (state.Velocity + Gravity).Min(maxVelocity);
 			state = state with { Velocity = newVelocity };
 			
-			Vector2I applyVelocity = pos + (Vector2I)(newVelocity.Round());
+			Vector2I appliedVelocity = pos + (Vector2I)(newVelocity.Round());
 			
 			Vector2I down = pos + Vector2I.Down;
 			
 			// move down
-			Vector2I newPos = TestMoveAndCollide(matrix, pos, applyVelocity);
-			//Vector2I newPos = down;
-			
+			Vector2I newPos = TestMoveAndCollide(matrix, pos, appliedVelocity);
 			if (newPos != pos)
-			//if (IsAvailable(matrix, newPos))
 			{
 				UpdatePos(matrix, newPos, pos, state);
 				return newPos;
 			} 
-			state = state with { Velocity = Vector2.Zero }; // collision so reset gravity
-			
-			//if (PosInMatrix(matrix, down) && matrix[down].LastActive == false) // avoid moving diagonals when piece below is also falling
 			
 			// move diagonals 
-			foreach (Vector2I offset in Util.ShuffleTwoDir(Sides))
+			if (IsAvailable(matrix, down) == false)
 			{
-				Vector2I diagonal = down + offset;
-				if (IsAvailable(matrix, diagonal))
+				state = state with { Velocity = Vector2.Zero }; // collision so reset gravity
+				for (int i = 0; i < 2; i++) // 0 and 1 inc
 				{
-					UpdatePos(matrix, diagonal, pos, state);
-					return diagonal;
+
+					// todo this needs to be random/alternate by pixel to further minimise weird diagonal lines behaviour
+					Vector2I offset = Sides[Util.RevIndexByTurn(i, processTurn)];
+
+					Vector2I diagonal = down + offset;
+					if (IsAvailable(matrix, diagonal))
+					{
+						UpdatePos(matrix, diagonal, pos, state);
+						return diagonal;
+					}
 				}
 			}
 			
@@ -142,23 +145,18 @@ namespace FallingSand.Pixel
 
 	public class WaterPixel : BasePixel, IPixel
 	{
-		public static Vector2I Update(StateMatrix matrix, Vector2I pos, State state)
+		public static Vector2I Update(StateMatrix matrix, Vector2I pos, State state, Sim.ProcessTurn processTurn)
 		{
-			// move down/diagonals
-			Vector2I newPos = SandPixel.Update(matrix, pos, state);
+			// try to move down or in diagonals
+			Vector2I newPos = SandPixel.Update(matrix, pos, state, processTurn);
 			
-			// could not move down/diagonals
-			if (newPos == pos)
+			// could not move down or in diagonals
+			if (newPos == pos && !IsAvailable(matrix, pos + Vector2I.Down)) 
 			{
-				// flow
-				
-				//uint rand = GD.Randi() % 2; // 0 or 1
-				//for (int i = 0; i < 2; i++) // 0 and 1 inc
-				//{
-				//	Vector2I offset = Sides[Util.RandIndex(i, (int)rand)];
-					
-				foreach (Vector2I offset in Util.ShuffleTwoDir(Sides))
+				for (int i = 0; i < 2; i++) // 0 and 1 inc
 				{
+					Vector2I offset = Sides[Util.RevIndexByTurn(i, processTurn)];
+					
 					Vector2I side = pos + offset;
 					if (IsAvailable(matrix, side))
 					{
