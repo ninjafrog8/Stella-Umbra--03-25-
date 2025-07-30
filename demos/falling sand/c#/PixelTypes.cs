@@ -5,6 +5,7 @@ using Godot.Collections;
 
 namespace FallingSand.Pixel.Types
 {
+	// todo particle class
 	public class SandPixel : BasePixel, IPixel
 	{
 		public static Vector2I Update(StateMatrix matrix, Vector2I pos, State state, Sim.ProcessTurn processTurn)
@@ -20,19 +21,20 @@ namespace FallingSand.Pixel.Types
 			Vector2I down = pos + Vector2I.Down;
 			
 			// move down
-			Vector2I newPos = TestMoveAndCollide(matrix, pos, appliedVelocity);
+			Vector2I newPos = TestMoveAndCollide(matrix, pos, appliedVelocity, state);
 			if (newPos != pos)
 			{
 				// todo 
-				// 1. densitiy property
-				// 2. updatepos / isempty should allow for displacing objects with lower density 
+				// 1. densitiy property ~~
+				// 2. updatepos / isempty should allow for displacing objects with lower density ~~
 				// 3. resistance affects terminal velocity & acceleration
-				UpdatePos(matrix, newPos, pos, state);
+				
+				MoveTo(matrix, newPos, pos, state);
 				return newPos;
 			} 
 			
 			// move diagonals 
-			if (IsAvailable(matrix, down) == false)
+			if (IsDisplacableTo(matrix, down, state) == false)
 			{
 				// todo maybe add random lateral velocity (based on material weight)
 				// this would also need friction to be implemented earlier
@@ -44,16 +46,16 @@ namespace FallingSand.Pixel.Types
 					Vector2I offset = Sides[Util.RevIndexByTurn(i, processTurn)];
 
 					Vector2I diagonal = down + offset;
-					if (IsAvailable(matrix, diagonal))
+					if (IsDisplacableTo(matrix, diagonal, state))
 					{
-						UpdatePos(matrix, diagonal, pos, state);
+						MoveTo(matrix, diagonal, pos, state);
 						return diagonal;
 					}
 				}
 			}
 			
 			// stay
-			UpdatePos(matrix, pos, pos, state);
+			MoveToEmpty(matrix, pos, pos, state);
 			return pos;
 		}
 	}
@@ -78,7 +80,7 @@ namespace FallingSand.Pixel.Types
 					Vector2I side = pos + offset;
 					if (IsAvailable(matrix, side))
 					{
-						UpdatePos(matrix, side, pos, state);
+						MoveToEmpty(matrix, side, pos, state);
 						return side;
 					}
 				}

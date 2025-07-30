@@ -26,9 +26,14 @@ namespace FallingSand.Pixel
 		public static bool IsEmptyUnsafe(StateMatrix matrix, Vector2I pos) =>
 			matrix[pos].Material == MaterialType.Empty;
 
+		public static bool IsDisplacableTo(StateMatrix matrix, Vector2I pos, Pixel.State self) =>
+			PosInMatrix(matrix, pos) && matrix[pos].GetProperties.Density < self.GetProperties.Density; 
+
 		public static bool PosInMatrix(StateMatrix matrix, Vector2I pos) => matrix.Rect.HasPoint(pos);
 
-		public static Vector2I TestMoveAndCollide(StateMatrix matrix, Vector2I pos, Vector2I newPos)
+		// moves the pixel between two positions, returns the last position it can move to
+		// todo custom record return type
+		public static Vector2I TestMoveAndCollide(StateMatrix matrix, Vector2I pos, Vector2I newPos, Pixel.State self)
 		{
 			if (pos == newPos)
 			{
@@ -42,7 +47,7 @@ namespace FallingSand.Pixel
 			{
 				if (point != path[0])
 				{
-					if (!IsAvailable(matrix, point))
+					if (!IsDisplacableTo(matrix, point, self))
 					{
 						return path[i];
 					}
@@ -53,19 +58,30 @@ namespace FallingSand.Pixel
 
 			return newPos;
 		}
-
-		public static void UpdatePos(StateMatrix matrix, Vector2I newPos, Vector2I oldPos, State state)
+		
+		public static void SwapPos(StateMatrix matrix, Vector2I fromPos, Vector2I toPos, State fromState, State toState)
 		{
-
-			bool active = newPos != oldPos;
+			bool active = fromPos != toPos;
 
 			if (active)
 			{
-				// todo use default empty state?
-				matrix[oldPos] = new State(MaterialType.Empty, new CompactColor(0, 0, 0, 0), Vector2.Zero);
+				matrix[fromPos] = toState;
 			}
 
-			matrix[newPos] = state with { Processed = true, LastActive = active };
+			matrix[toPos] = fromState with { Processed = true, LastActive = active };
+		}
+		
+		// todo displace func, calls displace on pixel which moves it into nearest square
+		// uses collider to start velocity? 
+		// affects velocity based on density difference
+
+		public static void MoveTo(StateMatrix matrix, Vector2I newPos, Vector2I oldPos, State state) => 
+			SwapPos(matrix, oldPos, newPos, state, matrix[newPos]
+		);
+		public static void MoveToEmpty(StateMatrix matrix, Vector2I newPos, Vector2I oldPos, State state)
+		{
+
+			SwapPos(matrix, oldPos, newPos, state, State.EmptyState() );;;
 		}
 	}
 }

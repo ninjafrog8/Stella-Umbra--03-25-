@@ -6,23 +6,6 @@ using Godot;
 
 namespace FallingSand.Pixel
 {
-	public enum MaterialType : byte
-	{
-		Empty,
-		Sand,
-		Water,
-		Stone
-	}
-
-	// todo maybe readonly is taking up data by needing to be rewritten???
-	public readonly record struct State(
-		MaterialType Material,
-		CompactColor Color,
-		Vector2 Velocity,
-		bool Processed = false,
-		bool LastActive = false
-	);
-
 	public readonly record struct CompactColor(byte R8, byte G8, byte B8, byte A8 = 255)
 	{
 		public Color ToColor => Color.Color8(R8, G8, B8, A8);
@@ -55,34 +38,61 @@ namespace FallingSand.Pixel
 			);
 		}
 	}
-	class Properties
+	// todo maybe refactor this and move inside either material or state classes, for more organisation
+	public static class Properties
 	{
-		public static Dictionary<MaterialType, MaterialProperty> MaterialProperties = new Dictionary<MaterialType, MaterialProperty>
+		public static readonly Dictionary<MaterialType, MaterialProperty> MaterialProperties = new Dictionary<MaterialType, MaterialProperty>
 		{
 			{ MaterialType.Empty , new MaterialProperty(
-					new CompactColor(0, 0, 0, 0)
-				)},
+						Color: new CompactColor(0, 0, 0, 0),
+						Density : 0.0f
+					)},
 			{ MaterialType.Sand , new MaterialProperty(
-				new CompactColor(244, 164, 96, 255)
+						Color: new CompactColor(244, 164, 96, 255), 
+						Density : 0.5f
 				)},
 			{ MaterialType.Water , new MaterialProperty(
-				new CompactColor(0, 0, 255)
+						Color: new CompactColor(0, 0, 255),
+						Density : 0.1f
 			)},
 			{ MaterialType.Stone , new MaterialProperty(
-				new CompactColor(128, 128, 128)
+						Color: new CompactColor(128, 128, 128),
+						Density : 5.0f
 			)}
 		};
 
-		public readonly record struct MaterialProperty(CompactColor Color);
+		public readonly record struct MaterialProperty(CompactColor Color, float Density);
+	}
+	
+	public enum MaterialType : byte
+	{
+		Empty,
+		Sand,
+		Water,
+		Stone
+	}
 
+	// todo maybe readonly is taking up data by needing to be rewritten???
+	public readonly record struct State(
+		MaterialType Material,
+		CompactColor Color,
+		Vector2 Velocity,
+		bool Processed = false,
+		bool LastActive = false
+	)
+	{
 		public static State NewState(MaterialType material)
 		{
-			return new Pixel.State(
+			return new State(
 				material, 
-				MaterialProperties[material].Color.Vary(0.1f),
+				Properties.MaterialProperties[material].Color.Vary(0.1f),
 				Vector2.Zero
 			);
 		}
+		
+		public static State EmptyState() => NewState(MaterialType.Empty);
+		
+		public Properties.MaterialProperty GetProperties => Properties.MaterialProperties[Material];
 	}
 
 }

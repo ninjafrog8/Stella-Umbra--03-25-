@@ -63,7 +63,7 @@ namespace FallingSand
 				{
 					foreach (Vector2I point in Geometry2D.BresenhamLine(pos.Value, LastPos.Value))
 					{
-						Pixel.State newState = Properties.NewState(material);
+						Pixel.State newState = Pixel.State.NewState(material);
 						
 						// set values in brush radius to material
 						Rect2I circleRect = new Rect2I(point - (Vector2I.One * BrushRadius), Vector2I.One * ((BrushRadius * 2) + 1));
