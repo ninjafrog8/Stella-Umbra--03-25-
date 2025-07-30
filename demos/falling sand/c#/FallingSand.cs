@@ -106,11 +106,14 @@ namespace FallingSand
 	{
 		public record struct ProcessTurn(bool IsEven, int ModulusFour = 0);
 		public StateMatrix Matrix { get; }
-		private ProcessTurn processTurn = new ProcessTurn(false);
+		public ProcessTurn processTurn = new ProcessTurn(false);
 
+		private static Pixel.UpdateContext pixelUpdateContext;
 		public Sim(StateMatrix matrix)
 		{
 			Matrix = matrix;
+			
+			pixelUpdateContext = new Pixel.UpdateContext(this);
 		}
 		
 		public static Sim FromSize(Vector2I size)
@@ -124,7 +127,9 @@ namespace FallingSand
 			
 			// reset process 
 			Matrix.Modify((Vector2I pos, Pixel.State state) => state with { Processed = false, });
+			
 			processTurn.IsEven = !processTurn.IsEven;
+			processTurn.ModulusFour = (processTurn.ModulusFour + 1) % 4;
 			
 			Matrix.ForEach(
 				function: (Vector2I pos, Pixel.State state) =>
@@ -132,34 +137,12 @@ namespace FallingSand
 					
 					if (state.Processed == false)
 					{
-						UpdatePixel(pos, state);
-
+						pixelUpdateContext.Process(pos, state);
 					}
 				},
 				revX: processTurn.IsEven, // alternate between left/right
 				revY: true
 			);
-				
-		}
-
-		private Vector2I UpdatePixel(Vector2I pos, Pixel.State state)
-		{
-			switch (state.Material)
-			{
-				case Pixel.MaterialType.Sand:
-				{
-					return Pixel.Types.SandPixel.Update(Matrix, pos, state, processTurn); 
-				}
-				case Pixel.MaterialType.Water:
-				{
-					return Pixel.Types.WaterPixel.Update(Matrix, pos, state, processTurn);
-				}
-				case Pixel.MaterialType.Stone:
-				{
-					break;
-				}
-			}
-			return pos;
 		}
 	}
 }
