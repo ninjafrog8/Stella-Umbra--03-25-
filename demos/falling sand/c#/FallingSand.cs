@@ -10,7 +10,7 @@ namespace FallingSand
 		private Sim Sim;
 		public const float DisplaySize = 2;
 		
-		// sprite texture must be UN centered
+		// note: the sprite texture must be UN centered
 		private Sprite2D Sprite;
 
 		private DrawPixels Draw;

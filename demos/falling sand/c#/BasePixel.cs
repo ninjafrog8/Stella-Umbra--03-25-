@@ -61,7 +61,7 @@ namespace FallingSand.Pixel
 
 			if (active)
 			{
-				// default empty state?
+				// todo use default empty state?
 				matrix[oldPos] = new State(MaterialType.Empty, new CompactColor(0, 0, 0, 0), Vector2.Zero);
 			}
 

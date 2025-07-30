@@ -45,9 +45,6 @@ namespace FallingSand.SimData {
 				foreach (byte channel in state.Color.ToBytes())
 				{
 					byte_array[i++] = channel;
-					
-					//byte_array.SetValue(i, channel);
-					//i += elementSize;
 				}
 			}
 			writeImage.SetData(Size.X, Size.Y, false, Image.Format.Rgba8, byte_array);
@@ -69,7 +66,7 @@ namespace FallingSand.SimData {
 			);
 		}
 
-		// use Parallel.foreach
+		// todo use Parallel.foreach
 		public void Modify(Func<Vector2I, Pixel.State, Pixel.State> function, bool revX = false, bool revY = false)
 		{
 			ForEach(

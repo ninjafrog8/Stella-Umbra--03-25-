@@ -14,7 +14,7 @@ namespace FallingSand.Pixel
 		Stone
 	}
 
-	// maybe readonly is taking up data by needing to be rewritten???
+	// todo maybe readonly is taking up data by needing to be rewritten???
 	public readonly record struct State(
 		MaterialType Material,
 		CompactColor Color,
