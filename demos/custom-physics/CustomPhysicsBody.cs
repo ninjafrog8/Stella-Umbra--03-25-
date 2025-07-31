@@ -42,8 +42,8 @@ public partial class CustomPhysicsBody : CharacterBody2D
 		return f;
 	}
 
-	public virtual void Process(float DeltaTime) =>
-		ConcisePhysicsStep(DeltaTime, CalculateAcceleration());
+	public virtual void Process(float deltaTime) =>
+		ConcisePhysicsStep(deltaTime, CalculateAcceleration());
 	
 	public void PhysicsStep(float DeltaTime, Vector2 Acceleration)
 	{

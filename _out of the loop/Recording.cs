@@ -3,24 +3,22 @@ using System;
 using System.Linq;
 
 
-public partial class Recording : RefCounted
+public partial class Recording : Node
 {
 	public enum States {
-		Record, Play
+		Idle, Record, Play, Reverse
 	}
 
-	public States State = States.Record;
+	public States State = States.Idle;
 
 	public Node2D Target;
 	public Node2D Duplicate;
 
 	public int SnapshotCursor = 0;
 	public Transform2D[] Snapshots = [];
-
-	public Recording() {}
-		
-	public void Init(Node2D target) => Target = target;
-	public void Update()
+	
+	public override void _Ready() => Target = GetParent() as Node2D;
+	public virtual void Update()
 	{
 		if (State == States.Record)
 		{
@@ -37,12 +35,21 @@ public partial class Recording : RefCounted
 				SnapshotCursor = (SnapshotCursor + 1) % Snapshots.Length;
 			}
 		}
-			
 	}
-	public void Playback()
+	
+	public virtual void Record() => State = States.Record;
+	
+	public virtual void EndRecording() => State = States.Idle;
+	public virtual void Pause() => State = States.Idle;
+
+	public virtual void Reset() => Snapshots = [];
+	
+	public virtual void Reverse() => State = States.Reverse;
+	public virtual void Playback()
 	{
 		State = States.Play;
 			
+		// player
 		if (Duplicate == null)
 		{
 			Duplicate = Target.Duplicate() as Node2D;
@@ -50,5 +57,4 @@ public partial class Recording : RefCounted
 		Target.GetParent().AddChild(Duplicate);
 	}
 }
-
 

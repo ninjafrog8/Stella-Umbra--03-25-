@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://5sa8l7f7apxs"]
+[gd_scene load_steps=7 format=3 uid="uid://5sa8l7f7apxs"]
 
 [ext_resource type="PackedScene" uid="uid://b4aethifayxrp" path="res://demos/controls/player/player.tscn" id="1_b0pfc"]
 [ext_resource type="Script" uid="uid://rlgmk3vl2v0j" path="res://_out of the loop/ReversableBody.cs" id="2_4k6te"]
+[ext_resource type="Script" uid="uid://bkvelh6c2g0xg" path="res://_out of the loop/Recording.cs" id="2_f32fu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b0pfc"]
 size = Vector2(20000, 50)
@@ -14,6 +15,9 @@ size = Vector2(80, 200)
 [node name="Test" type="Node2D"]
 
 [node name="Player" parent="." instance=ExtResource("1_b0pfc")]
+
+[node name="Recording" type="Node" parent="Player"]
+script = ExtResource("2_f32fu")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="."]
 position = Vector2(116, -1016)

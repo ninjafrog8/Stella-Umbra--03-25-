@@ -7,12 +7,11 @@ class_name Player
 @onready var handle_interaction = HandleInteraction.new(self)
 @onready var inventory = Inventory.new(self)
 
-@onready var recording = preload("res://_out of the loop/Recording.cs").new()
+@onready var recording = get_node("Recording")
 
 var real = true
 
 func _ready():
-	recording.Init(self)
 
 	if real:
 		TimePlayback.RecordAdd.emit(recording)
