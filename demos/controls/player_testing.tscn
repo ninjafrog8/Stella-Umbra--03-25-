@@ -23,14 +23,6 @@ size = Vector2(100, 300)
 [node name="Player" parent="." instance=ExtResource("1_t53f8")]
 position = Vector2(471, -18)
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
-position = Vector2(0, -449)
-zoom = Vector2(0.3, 0.3)
-position_smoothing_enabled = true
-drag_vertical_enabled = true
-drag_top_margin = 0.9
-drag_bottom_margin = 0.0
-
 [node name="Katana" parent="." instance=ExtResource("2_snfvn")]
 position = Vector2(293, -324)
 inventory_item_scene = ExtResource("3_xv3ed")

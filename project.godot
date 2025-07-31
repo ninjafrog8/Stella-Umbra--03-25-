@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Stella Umbra (03-25)"
 config/version="0.0"
-run/main_scene="uid://dvy68ps1xvkdu"
+run/main_scene="uid://5sa8l7f7apxs"
 config/features=PackedStringArray("4.4", "C#", "Forward Plus")
 
 [autoload]
@@ -20,6 +20,7 @@ config/features=PackedStringArray("4.4", "C#", "Forward Plus")
 Signals="*res://global/autoload scripts/signals.gd"
 PlayerState="*res://global/autoload scripts/player_state.gd"
 PhysicsManager="*res://demos/custom-physics/globals/physics_manager_autoload.gd"
+TimePlayback="*res://_out of the loop/time_playback.gd"
 
 [debug]
 

@@ -1,15 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://b4aethifayxrp"]
+[gd_scene load_steps=5 format=3 uid="uid://b4aethifayxrp"]
 
 [ext_resource type="Script" uid="uid://biod6qsv1ofeg" path="res://demos/controls/player/player-script.gd" id="1_1r1i2"]
 [ext_resource type="Script" uid="uid://odrbyk4m65eg" path="res://demos/controls/climbing/vault wall/vault_raycast.gd" id="2_u7ppn"]
-[ext_resource type="Script" uid="uid://c85t03qjbt5jc" path="res://demos/controls/entity/entity_resource.gd" id="2_vxh8r"]
 [ext_resource type="Texture2D" uid="uid://ced72jjlbdxbo" path="res://assets/art/icon.svg" id="3_klw2t"]
-
-[sub_resource type="Resource" id="Resource_dy0e1"]
-script = ExtResource("2_vxh8r")
-max_health = 200.0
-name = "Player"
-metadata/_custom_type_script = "uid://c85t03qjbt5jc"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f6l6u"]
 radius = 30.0
@@ -18,7 +11,6 @@ height = 120.0
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
 collision_mask = 7
 script = ExtResource("1_1r1i2")
-entity_resource = SubResource("Resource_dy0e1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -60)
@@ -44,3 +36,11 @@ position = Vector2(28, -55)
 [node name="InteractIcon" type="Sprite2D" parent="."]
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("3_klw2t")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+offset = Vector2(0, -500)
+zoom = Vector2(0.25, 0.25)
+position_smoothing_enabled = true
+drag_vertical_enabled = true
+drag_top_margin = 0.9
+drag_bottom_margin = 0.0
