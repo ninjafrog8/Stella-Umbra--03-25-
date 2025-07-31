@@ -38,9 +38,9 @@ func _physics_process(_delta: float) -> void:
 
 class HandleMovement:
 	
-	@export var speed: float = 2000.0
-	@export var jump_speed: float = 1500.0
-	@export var gravity: float = 50
+	@export var speed: float = 2000.0 * 0.25
+	@export var jump_speed: float = 1500.0 * 0.25
+	@export var gravity: float = 50 * 0.25
 
 	var player : Player
 	
@@ -146,8 +146,8 @@ class LedgeVault:
 	var ray_out : LedgeRaycast
 	var ray_group : Node2D
 	
-	var player_height := 120.0
-	var player_width := 60.0
+	var player_height := 120.0 * 0.25
+	var player_width := 60.0 * 0.25
 	
 	var player : Player
 	
@@ -227,7 +227,7 @@ class HandleInteraction:
 	var player : Player
 	var interactables = []
 	var sprite : Sprite2D 
-	const INTERACT_CUTOFF = 100
+	const INTERACT_CUTOFF = 100 * 0.25
 	
 	func on_interactable(position, interactable):
 		interactables.append([position, interactable])
