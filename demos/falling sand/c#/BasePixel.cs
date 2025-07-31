@@ -56,7 +56,7 @@ namespace FallingSand.Pixel
 	{
 		public static readonly Vector2I[] Sides = new Vector2I[] { Vector2I.Left, Vector2I.Right };
 		public static readonly Vector2 DisplayUnit = Vector2.One / FallingSand.DisplaySize;
-		public static readonly Vector2 Gravity = Vector2.Down * DisplayUnit;
+		public static readonly Vector2 Gravity = Vector2.Down * DisplayUnit * 1.0f;
 
 		public static readonly Behaviour Instance = new Behaviour();
 

@@ -42,7 +42,10 @@ namespace FallingSand.Pixel
 				{
 					// todo maybe add random lateral velocity (based on material weight)
 					// this would also need friction to be implemented earlier
+					
+					// todo collision with another moving object should not count
 					c.State = c.State with { Velocity = Vector2.Zero }; // collision so reset gravity
+					
 					for (int i = 0; i < 2; i++) // 0 and 1 inc
 					{
 
