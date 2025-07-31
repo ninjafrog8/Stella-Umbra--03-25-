@@ -21,6 +21,7 @@ Signals="*res://global/autoload scripts/signals.gd"
 PlayerState="*res://global/autoload scripts/player_state.gd"
 PhysicsManager="*res://demos/custom-physics/globals/physics_manager_autoload.gd"
 TimePlayback="*res://_out of the loop/time_playback.gd"
+PhysicsManagerAutoload="*res://demos/custom-physics/globals/PhysicsManagerAutoload.cs"
 
 [debug]
 

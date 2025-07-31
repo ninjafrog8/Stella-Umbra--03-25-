@@ -1,5 +1,5 @@
 extends PhysicsBody2D
-class_name CustomPhysicsBody
+class_name CustomPhysicsBodyDEPRICATED
 
 const GRAVITY : Vector2 = Vector2.DOWN * 980	
 const CONSTANT_FORCES = [GRAVITY]

@@ -204,6 +204,8 @@ class PushRigidbody:
 			_push_rigidbody(collision, player)
 
 	static func _push_rigidbody(collision : KinematicCollision2D, _player : Player):
+		#const CustomPhysicsBody = preload("res://demos/custom-physics/globals/CustomPhysicsBody")
+
 		var body = collision.get_collider()
 		if body is RigidBody2D:
 			body.apply_central_force(collision.get_normal() * -500)
