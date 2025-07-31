@@ -26,7 +26,7 @@ public partial class TimePlayback : Node
 	{
 		foreach (Recording recording in TimeRecords)
 		{
-			recording.Update();
+			recording.Update(delta);
 		}
 	}
 }

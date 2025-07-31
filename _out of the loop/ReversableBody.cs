@@ -36,6 +36,15 @@ public partial class ReversableBody : CustomPhysicsBody
 		AddChild(Recording);
 		TimePlayback.EmitSignal(nameof(TimePlayback.RecordAdd), Recording);
 	}
+
+	public void SetInverse(bool inverse)
+	{
+		if (inverse != Rev)
+		{
+			(GlobalPosition, PosBuffer) = (PosBuffer, GlobalPosition);
+			Rev = !Rev;
+		}
+	}
 }
 
 // todo 1. use left/right mouse click and arrow key input /more to stop, start and reverse 
@@ -43,42 +52,66 @@ public partial class ReversableBody : CustomPhysicsBody
 // todo 3. body should have a reverse func that automatically does tuple deconstruct 
 public partial class PhysicsBodyRecording : Recording
 {
+	private ReversableBody target;
+	
+	public override void _Ready()
+	{
+		base._Ready();
+		
+		if (!(Target is ReversableBody))
+		{
+			GD.PrintErr("Target is not a ReversableBody");
+		}
+		
+		target = Target as ReversableBody;
+		
+		Record();
+	}
 	public override void _Process(double delta)
 	{
 		base._Process(delta);
-		
-		ReversableBody t = Target as ReversableBody;
-		if (Input.IsActionJustPressed("interact"))
-		{
-			(t.GlobalPosition, t.PosBuffer) = (t.PosBuffer, t.GlobalPosition);
-			t.Rev = !t.Rev;
-		}
 
 		if (Input.IsActionJustPressed("left_click"))
 		{
-			t.ApplyImpulse(t.GlobalPosition.DirectionTo(t.GetGlobalMousePosition()) * 10);
+			target.MouseImpulse();
 		}
 	}
 
-	public override void Update()
+	public override void Update(double delta)
 	{
+		
 		switch (State)
 		{
 			case States.Record:
 			{
-				(Target as ReversableBody).Rev = false;
+				SnapshotTime += delta;
+				if (Input.IsActionJustPressed("right_arrow"))
+				{
+					Playback();
+				}
+				else if (Input.IsActionJustPressed("left_arrow"))
+				{
+					Reverse();
+				}
+				
 				break;
 			}
 			case States.Play:
 			{
-				(Target as ReversableBody).Rev = false;
 				break;
 			}
 			case States.Reverse:
 			{
-				(Target as ReversableBody).Rev = true;
 				break;
 			}
+			
+			case States.Idle:
+				if (Input.IsActionJustPressed("right_click"))
+					{
+						Record();
+					}
+
+				break;
 		}
 	}
 	
@@ -90,20 +123,36 @@ public partial class PhysicsBodyRecording : Recording
 
 	public override void EndRecording()
 	{
-		base.EndRecording();
 		Snapshots = Snapshots.Append( Target.GlobalTransform ).ToArray();
 	}
 	
 	public override void Playback()
 	{
+		EndRecording();
 		State = States.Play;
-		Target.GlobalTransform = Snapshots[0];
+		target.SetInverse(false);
+
+		Action loopStart = () => {
+			Target.GlobalTransform = Snapshots[0];
+		};
+		loopStart();
+			
+		Loop(loopStart);
 	}
 	public override void Reverse()
 	{
+		EndRecording();
 		State = States.Reverse;
-		Snapshots = Snapshots.Reverse().ToArray();
+		target.SetInverse(true);
+		
+		Action loopStart = () => {
+			Target.GlobalTransform = Snapshots[1];
+		};
+		loopStart();
+		
+		Loop(loopStart);
 	}
+	
 }
 
 

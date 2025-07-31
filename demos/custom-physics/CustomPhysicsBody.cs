@@ -42,6 +42,8 @@ public partial class CustomPhysicsBody : CharacterBody2D
 		return f;
 	}
 
+	public void MouseImpulse(float magnitude = 5f) => ApplyImpulse(GlobalPosition.DirectionTo(GetGlobalMousePosition()) * magnitude);
+
 	public virtual void Process(float deltaTime) =>
 		ConcisePhysicsStep(deltaTime, CalculateAcceleration());
 	
