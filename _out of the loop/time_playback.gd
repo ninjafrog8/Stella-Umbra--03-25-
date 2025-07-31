@@ -1,5 +1,7 @@
 extends Node
 
+@onready var timer : Timer = $Timer
+
 signal record_add (recording : Recording)
 signal record_remove (recording : Recording)
 signal playback (recording : Recording)

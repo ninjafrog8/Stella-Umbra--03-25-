@@ -7,13 +7,15 @@ class_name Player
 @onready var handle_interaction = HandleInteraction.new(self)
 @onready var inventory = Inventory.new(self)
 
-@onready var recording = TimePlayback.Recording.new(self)
+@onready var recording = preload("res://_out of the loop/Recording.cs").new()
 
 var real = true
 
 func _ready():
+	recording.Init(self)
+
 	if real:
-		TimePlayback.record_add.emit(recording)
+		TimePlayback.RecordAdd.emit(recording)
 
 		self.add_to_group("player")
 
@@ -24,7 +26,7 @@ func _process(_delta: float) -> void:
 		inventory.process()
 
 		if Input.is_action_just_pressed("dodge"):
-			recording.playback()
+			recording.Playback()
 
 
 func _physics_process(_delta: float) -> void:
