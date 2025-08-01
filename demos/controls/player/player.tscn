@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://biod6qsv1ofeg" path="res://demos/controls/player/player-script.gd" id="1_1r1i2"]
 [ext_resource type="Script" uid="uid://odrbyk4m65eg" path="res://demos/controls/climbing/vault wall/vault_raycast.gd" id="2_u7ppn"]
-[ext_resource type="Texture2D" uid="uid://ced72jjlbdxbo" path="res://assets/art/icon.svg" id="3_klw2t"]
+[ext_resource type="Texture2D" uid="uid://bv244ucwswd8d" path="res://assets/art/mini circle.png" id="3_vxh8r"]
 [ext_resource type="Texture2D" uid="uid://dtu4gpx5y4usx" path="res://assets/art/playersprite.png" id="4_vxh8r"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f6l6u"]
@@ -35,22 +35,22 @@ script = ExtResource("2_u7ppn")
 position = Vector2(28, -55)
 
 [node name="InteractIcon" type="Sprite2D" parent="."]
-scale = Vector2(0.075, 0.075)
-texture = ExtResource("3_klw2t")
+modulate = Color(0.547397, 0.737082, 0.999998, 1)
+top_level = true
+z_index = 10
+texture = ExtResource("3_vxh8r")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-offset = Vector2(0, -125)
-zoom = Vector2(4, 4)
-limit_left = -300
-limit_top = -300
-limit_right = 300
-limit_bottom = 300
+zoom = Vector2(3.5, 3.5)
+limit_left = -275
+limit_top = -275
+limit_right = 275
+limit_bottom = 25
 position_smoothing_enabled = true
 drag_vertical_enabled = true
 drag_top_margin = 0.9
 drag_bottom_margin = 0.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(0, 0.439216, 0.898039, 1)
 texture = ExtResource("4_vxh8r")
 offset = Vector2(0, -25)
