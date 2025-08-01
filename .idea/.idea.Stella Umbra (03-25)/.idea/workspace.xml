@@ -5,8 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5f997d22-8256-49ed-9acd-1adae8ebd337" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/_out of the loop/color/ColorManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/color/ColorManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/looptest.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/looptest.tscn" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/controls/cs/LedgeRaycast.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/cs/LedgeRaycast.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/controls/cs/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/cs/Player.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/controls/player/player.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/player/player.tscn" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/global/autoload scripts/signals.gd" beforeDir="false" afterPath="$PROJECT_DIR$/global/autoload scripts/signals.gd" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

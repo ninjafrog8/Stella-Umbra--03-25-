@@ -1,9 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://b4aethifayxrp"]
+[gd_scene load_steps=8 format=3 uid="uid://b4aethifayxrp"]
 
 [ext_resource type="Script" uid="uid://bd24cyjgamwv1" path="res://demos/controls/cs/Player.cs" id="1_vxh8r"]
 [ext_resource type="Script" uid="uid://cii080v66ev3w" path="res://demos/controls/cs/LedgeRaycast.cs" id="2_vxh8r"]
 [ext_resource type="Texture2D" uid="uid://bv244ucwswd8d" path="res://assets/art/mini circle.png" id="3_vxh8r"]
+[ext_resource type="Texture2D" uid="uid://bvbtgo4m0qnh1" path="res://_out of the loop/scenes/signs/empty.png" id="4_qp4r2"]
 [ext_resource type="Texture2D" uid="uid://dtu4gpx5y4usx" path="res://assets/art/playersprite.png" id="4_vxh8r"]
+[ext_resource type="Texture2D" uid="uid://4bwi86q4rgnd" path="res://_out of the loop/scenes/signs/interact.png" id="5_qp4r2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f6l6u"]
 radius = 7.5
@@ -40,16 +42,14 @@ top_level = true
 z_index = 10
 texture = ExtResource("3_vxh8r")
 
-[node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(3.5, 3.5)
-limit_left = -275
-limit_top = -400
-limit_right = 275
-limit_bottom = 25
-position_smoothing_enabled = true
-drag_vertical_enabled = true
-drag_top_margin = 0.9
-drag_bottom_margin = 0.0
+[node name="Bubble" type="Sprite2D" parent="InteractIcon"]
+z_index = -3
+position = Vector2(19, -12)
+rotation = 1.5708
+texture = ExtResource("4_qp4r2")
+
+[node name="Space" type="Sprite2D" parent="InteractIcon/Bubble"]
+texture = ExtResource("5_qp4r2")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("4_vxh8r")

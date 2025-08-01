@@ -147,6 +147,11 @@ public class HandleMovement
         }
 
         bool snappedToWall = _player.IsOnWall() && _calculatedVelocity.Y >= 0;
+
+        if (_player.IsOnCeiling())
+        {
+            _calculatedVelocity.Y = Math.Max(0, _calculatedVelocity.Y);
+        }
         
         if (_player.IsOnFloor())
         {
@@ -244,6 +249,7 @@ public partial class LedgeVault : RefCounted
         // The lambda is converted to an Action.
         if (IsAvailable())
         {
+            GD.Print("available");
             var g = GoPoint();
             _player.PlayerAutoload.EmitSignal(
                 nameof(_player.PlayerAutoload.Interaction), 
@@ -364,7 +370,7 @@ public class HandleInteraction
     private readonly Player _player;
     private readonly List<InteractableInfo> _interactables = new();
     private readonly Sprite2D _sprite;
-    private const float InteractCutoff = 100 * 0.25f;
+    private const float InteractCutoff = 300;
 
     private struct InteractableInfo
     {

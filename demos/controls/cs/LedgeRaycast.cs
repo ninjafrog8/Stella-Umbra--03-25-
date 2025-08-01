@@ -22,7 +22,7 @@ public partial class LedgeRaycast : RayCast2D
 	public bool ValidDistance(float playerHeight)
 	{
 		float d = VaultDistance();
-		return d > playerHeight * 0.1f && d < playerHeight * 2f;
+		return d > playerHeight && d < playerHeight * 2f;
 	}
 
 	/// <summary>
@@ -30,6 +30,7 @@ public partial class LedgeRaycast : RayCast2D
 	/// </summary>
 	public Vector2 TargetPoint()
 	{
+		ForceRaycastUpdate();
 		return GetCollisionPoint();
 	}
 }
