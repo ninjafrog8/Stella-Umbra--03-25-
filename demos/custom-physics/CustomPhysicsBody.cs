@@ -73,11 +73,10 @@ public partial class CustomPhysicsBody : CharacterBody2D
 		
 		Vector2 colNormal = col.GetNormal();
 		
-		if (col.GetCollider() is CustomPhysicsBody) //todo reorganise functions
+		if (col.GetCollider() is CustomPhysicsBody) 
 		{
 			CustomPhysicsBody body = col.GetCollider() as CustomPhysicsBody;
-			GD.Print(body.Name);
-
+			
 			Vector2 relative = (GetDisplacement() - body.GetDisplacement());
 			float combinedBounce = 0.5f * (body.Bouncyness + Bouncyness); // (b1 * m1 + b2 * m2) / (m1 + m2) with mass?
 

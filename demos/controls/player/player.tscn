@@ -43,7 +43,7 @@ texture = ExtResource("3_vxh8r")
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(3.5, 3.5)
 limit_left = -275
-limit_top = -275
+limit_top = -400
 limit_right = 275
 limit_bottom = 25
 position_smoothing_enabled = true
