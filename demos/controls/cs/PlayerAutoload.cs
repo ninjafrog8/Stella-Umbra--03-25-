@@ -14,8 +14,7 @@ public partial class PlayerAutoload : Node
     /// </summary>
     /// <param name="position">The global position of the interaction.</param>
     /// <param name="emitter">The object that initiated the interaction.</param>
-    [Signal]
-    public delegate void InteractionEventHandler(Vector2 position, Callable onInteract);
+    [Signal] public delegate void InteractionEventHandler(Vector2 position, Callable onInteract);
 
     /// <summary>
     /// Emitted to report an entity's location.
@@ -24,8 +23,7 @@ public partial class PlayerAutoload : Node
     /// </summary>
     /// <param name="position">The global position of the entity.</param>
     /// <param name="entity">The entity node itself.</param>
-    [Signal]
-    public delegate void EntityLocationEventHandler(Vector2 position, Node entity);
+    [Signal] public delegate void EntityLocationEventHandler(Vector2 position, Node entity);
 
 
     // --- Player Input State ---

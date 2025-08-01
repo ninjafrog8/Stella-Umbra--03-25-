@@ -6,13 +6,16 @@
   <component name="ChangeListManager">
     <list default="true" id="5f997d22-8256-49ed-9acd-1adae8ebd337" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/looptest.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/looptest.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/Box.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/Box.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/box.png" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/box.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/tileset.tres" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/tileset.tres" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stella Umbra (03-25).csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Stella Umbra (03-25).csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stella Umbra (03-25).sln.DotSettings.user" beforeDir="false" afterPath="$PROJECT_DIR$/Stella Umbra (03-25).sln.DotSettings.user" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/Recording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/Recording.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/TimePlayback.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/TimePlayback.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/controls/cs/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/cs/Player.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/controls/cs/PlayerAutoload.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/cs/PlayerAutoload.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/controls/cs/TimeoutProperty.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/cs/TimeoutProperty.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/controls/cs/VaultRaycast.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/cs/LedgeRaycast.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/controls/cs/VaultRaycast.cs.uid" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/cs/LedgeRaycast.cs.uid" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demos/controls/player/player.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/player/player.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/custom-physics/CustomPhysicsBody.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/custom-physics/CustomPhysicsBody.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/project.godot" beforeDir="false" afterPath="$PROJECT_DIR$/project.godot" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,6 +47,8 @@
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
@@ -52,8 +57,12 @@
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/4cff0a608e114644b749bd11413a95c6583e00/f7/f743e483/VariantUtils.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/9ef7fcc0a17ae82dc3bdd08c20e6b2f5c283ab99/Godot.NativeInterop.NativeFuncs.generated.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/e22bcf169adb524555a64f74392d7b4eba35ddbdb0126ae71bf1508fd2ce/Math.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/edc9f4e22ff1aba1c721eff3d96e4d7b64e739c/TimePlayback_ScriptSignals.generated.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/demos/custom-physics/CustomPhysicsBody.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
@@ -68,25 +77,25 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;.NET Executable.Play.executor&quot;: &quot;Run&quot;,
-    &quot;.NET Executable.Player.executor&quot;: &quot;Debug&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;XThreadsFramesViewSplitterKey&quot;: &quot;0.40791738&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;Out-of-the-Loop-GMTK-2025&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.editor&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    ".NET Executable.Play.executor": "Debug",
+    ".NET Executable.Player.executor": "Debug",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "XThreadsFramesViewSplitterKey": "0.40791738",
+    "git-widget-placeholder": "Out-of-the-Loop-GMTK-2025",
+    "ignore.virus.scanning.warn.message": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.editor",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected=".NET Executable.Play">
     <configuration name="Player GDScript" type="GDSCRIPT_DEBUG_RUN_CONFIGURATION" factoryName="GdScriptRunFactory" show_console_on_std_err="false" show_console_on_std_out="false" port="6006">
       <option name="address" value="127.0.0.1" />

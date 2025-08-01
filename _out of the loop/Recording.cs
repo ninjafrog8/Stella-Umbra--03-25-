@@ -5,24 +5,34 @@ using System.Linq;
 public enum States {
 	Idle, Record, Play, Reverse
 }
+
 public interface IRecording<T> where T : Node2D
 {
 	public T Target { get; set; }
-	void Update(double delta);
-	void Record();
-	void EndRecording();
-	void Pause();
-	void Reset();
-	void Reverse();
-	void Playback();
-	void OnLoop(Action action);
 }
 
-public partial class Recording<T> : Node, IRecording<T> where T : Node2D
+public abstract partial class BaseRecording : Node
+{
+	public abstract Node2D TargetNode { get; }
+	
+	public abstract void Update(double delta);
+	public abstract void Record();
+	public abstract void EndRecording();
+	public abstract void Pause();
+	public abstract void Reset();
+	public abstract void Reverse();
+	public abstract void Playback();
+	public abstract void OnLoop(Action action);
+}
+
+
+public partial class Recording<T> : BaseRecording, IRecording<T> where T : Node2D
 {
 	public States State = States.Idle;
 
 	public T Target { get; set; }
+	public override Node2D TargetNode => Target;
+	
 	public double SnapshotTime = 0;
 
 	public Timer Timer = new(); 
@@ -34,7 +44,7 @@ public partial class Recording<T> : Node, IRecording<T> where T : Node2D
 		
 		Record();
 	}
-	public virtual void Update(double delta)
+	public override void Update(double delta)
 	{
 		switch (State)
 		{
@@ -59,24 +69,24 @@ public partial class Recording<T> : Node, IRecording<T> where T : Node2D
 
 	public virtual void OnPlayProcess(double delta) {}
 	
-	public virtual void Record() => State = States.Record;
+	public override void Record() => State = States.Record;
 	
-	public virtual void EndRecording() {}
-	public virtual void Pause() => State = States.Idle; //todo pause state
+	public override void EndRecording() {}
+	public override void Pause() => State = States.Idle; //todo pause state
 
-	public virtual void Reset() {
+	public override void Reset() {
 		SnapshotTime = 0;
 	}
-	public virtual void Reverse()
+	public override void Reverse()
 	{
 		State = States.Reverse;
 	}
-	public virtual void Playback()
+	public override void Playback()
 	{
 		State = States.Play;
 	}
 	
-	public void OnLoop(Action action)
+	public override void OnLoop(Action action)
 	{
 		Timer.WaitTime = SnapshotTime;
 		Timer.Start();

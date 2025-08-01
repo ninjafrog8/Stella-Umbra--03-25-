@@ -2,17 +2,17 @@ using Godot;
 using System;
 using System.Threading.Tasks;
 
-public partial class TimeoutProperty : RefCounted
+public abstract partial class TimeoutProperty <T>: RefCounted where T : struct
 {
-    private readonly float _timeoutTime;
-    private readonly Node _anyNode;
+    public float _timeoutTime;
+    public Node _anyNode;
 
-    public bool IsActive { get; private set; }
-    public Variant Data { get; private set; }
+    public bool IsActive { get; set; }
+    public T Data { get; set; }
 
-    private Callable _onTimeout;
-    private float _elapsed = -1.0f;
-    private long _highestId = 0;
+    public Callable? _onTimeout;
+    public float _elapsed = -1.0f;
+    public long _highestId = 0;
 
     public TimeoutProperty(float timeout, Node anyNode)
     {
@@ -21,7 +21,7 @@ public partial class TimeoutProperty : RefCounted
         Deactivate();
     }
 
-    public void Activate(Variant data = default, Callable onTimeout = default)
+    public virtual void Activate(T data = default, Callable? onTimeout = null)
     {
         _elapsed = 0.0f;
         IsActive = true;
@@ -62,11 +62,10 @@ public partial class TimeoutProperty : RefCounted
         // Ensure this is the most recent activation and it wasn't manually deactivated before completing.
         if (IsActive && id == _highestId)
         {
-            _onTimeout.Call();
-            /*if (_onTimeout.IsValid)
+            if (_onTimeout.HasValue)
             {
-                _onTimeout.Call();
-            }*/
+                _onTimeout.Value.Call();
+            }
             Deactivate();
         }
     }
@@ -76,42 +75,46 @@ public partial class TimeoutProperty : RefCounted
         IsActive = false;
         _elapsed = -1.0f;
         Data = default;
-        _onTimeout = default;
+        _onTimeout = null;
     }
+}
+
+
+public partial class BasicTimeoutProperty : TimeoutProperty<Variant>
+{
+    public BasicTimeoutProperty(float timeout, Node anyNode) : base(timeout, anyNode) {}
+}
     
-    /// <summary>
-    /// A nested class for Coyote Time, mirroring the structure from the original GDScript.
-    /// </summary>
-    public partial class CoyoteTimeTimeout : TimeoutProperty
-    {
-        public enum Surface { None, Floor, Wall }
+/// <summary>
+/// A nested class for Coyote Time, mirroring the structure from the original GDScript.
+/// </summary>
+public partial class CoyoteTimeTimeout : TimeoutProperty<CoyoteTimeTimeout.Surface>
+{
+    public enum Surface { None, Floor, Wall }
 
-        public CoyoteTimeTimeout(float timeout, Node anyNode) : base(timeout, anyNode)
-        {
-        }
+    public CoyoteTimeTimeout(float timeout, Node anyNode) : base(timeout, anyNode) {}
         
-        /// <summary>
-        /// A type-safe overload for activating the coyote time timer.
-        /// </summary>
-        public void Activate(Surface surface, Callable onTimeout = default)
-        {
-             base.Activate((int)surface, onTimeout);
-        }
+    /// <summary>
+    /// A type-safe overload for activating the coyote time timer.
+    /// </summary>
+    public override void Activate(Surface surface, Callable? onTimeout = null)
+    {
+        base.Activate(surface, onTimeout);
+    }
 
-        public override void Deactivate()
-        {
-            base.Deactivate();
-            Data = (int)Surface.None;
-        }
+    public override void Deactivate()
+    {
+        base.Deactivate();
+        Data = Surface.None;
+    }
 
-        public bool WasWall()
-        {
-            return IsActive && Data.VariantType == Variant.Type.Int && (Surface)Data.AsInt32() == Surface.Wall;
-        }
+    public bool WasWall()
+    {
+        return IsActive && Data == Surface.Wall;
+    }
 
-        public bool WasFloor()
-        {
-            return IsActive && Data.VariantType == Variant.Type.Int && (Surface)Data.AsInt32() == Surface.Floor;
-        }
+    public bool WasFloor()
+    {
+        return IsActive && Data == Surface.Floor;
     }
 }

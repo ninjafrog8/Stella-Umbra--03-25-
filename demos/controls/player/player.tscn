@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://b4aethifayxrp"]
 
-[ext_resource type="Script" uid="uid://biod6qsv1ofeg" path="res://demos/controls/player/player-script.gd" id="1_1r1i2"]
-[ext_resource type="Script" uid="uid://odrbyk4m65eg" path="res://demos/controls/climbing/vault wall/vault_raycast.gd" id="2_u7ppn"]
+[ext_resource type="Script" uid="uid://bd24cyjgamwv1" path="res://demos/controls/cs/Player.cs" id="1_vxh8r"]
+[ext_resource type="Script" uid="uid://cii080v66ev3w" path="res://demos/controls/cs/LedgeRaycast.cs" id="2_vxh8r"]
 [ext_resource type="Texture2D" uid="uid://bv244ucwswd8d" path="res://assets/art/mini circle.png" id="3_vxh8r"]
 [ext_resource type="Texture2D" uid="uid://dtu4gpx5y4usx" path="res://assets/art/playersprite.png" id="4_vxh8r"]
 
@@ -10,7 +10,7 @@ radius = 7.5
 
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
 collision_mask = 7
-script = ExtResource("1_1r1i2")
+script = ExtResource("1_vxh8r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
@@ -23,13 +23,13 @@ shape = SubResource("CapsuleShape2D_f6l6u")
 position = Vector2(23, -60)
 target_position = Vector2(0, 60)
 collision_mask = 2
-script = ExtResource("2_u7ppn")
+script = ExtResource("2_vxh8r")
 
 [node name="ledge-in" type="RayCast2D" parent="Node"]
 position = Vector2(8, -60)
 target_position = Vector2(0, 60)
 collision_mask = 2
-script = ExtResource("2_u7ppn")
+script = ExtResource("2_vxh8r")
 
 [node name="Hand" type="Node2D" parent="Node"]
 position = Vector2(28, -55)

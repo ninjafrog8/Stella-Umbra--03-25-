@@ -4,4 +4,7 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <RootNamespace>StellaUmbra0325</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="_out of the loop\color\" />
+  </ItemGroup>
 </Project>

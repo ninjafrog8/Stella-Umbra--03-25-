@@ -19,12 +19,14 @@ public partial class Player : CharacterBody2D
 
     public override void _Ready()
     {
+        PlayerAutoload = GetNode<PlayerAutoload>("/root/PlayerAutoload");
+        
         _handleMovement = new HandleMovement(this);
         _ledgeVault = new LedgeVault(this);
         _recordAcceleration = new RecordAcceleration(this);
         _handleInteraction = new HandleInteraction(this);
+        
         _recording = GetNode<SnapshotRecording>("Recording");
-        PlayerAutoload = GetNode<PlayerAutoload>("/root/PlayerAutoload");
 
         if (_real)
         {
@@ -71,17 +73,18 @@ public class HandleMovement
     public float Gravity { get; set; } = 50.0f * 0.25f;
 
     private readonly Player _player;
-    private readonly TimeoutProperty _jumpBuffer;
-    private readonly TimeoutProperty.CoyoteTimeTimeout _coyoteTime;
+    private readonly BasicTimeoutProperty _jumpBuffer;
+    private readonly CoyoteTimeTimeout _coyoteTime;
 
     private Vector2 _calculatedVelocity = Vector2.Zero;
 
     public HandleMovement(Player parent)
     {
         _player = parent;
+        
         // Assuming TimeoutProperty and CoyoteTimeTimeout exist and are implemented.
-        _jumpBuffer = new TimeoutProperty(0.07f, _player);
-        _coyoteTime = new TimeoutProperty.CoyoteTimeTimeout(0.1f, _player);
+        _jumpBuffer = new BasicTimeoutProperty(0.07f, _player);
+        _coyoteTime = new CoyoteTimeTimeout(0.1f, _player); // todo fix
     }
 
     private void ApplyGravity(float delta)
@@ -106,11 +109,11 @@ public class HandleMovement
 
         if (_player.IsOnFloor())
         {
-            _coyoteTime.Activate(TimeoutProperty.CoyoteTimeTimeout.Surface.Floor);
+            _coyoteTime.Activate(CoyoteTimeTimeout.Surface.Floor);
         }
         else if (_player.IsOnWall())
         {
-            _coyoteTime.Activate(TimeoutProperty.CoyoteTimeTimeout.Surface.Wall);
+            _coyoteTime.Activate(CoyoteTimeTimeout.Surface.Wall);
         }
 
         // X input
@@ -143,11 +146,13 @@ public class HandleMovement
             }
         }
 
+        bool snappedToWall = _player.IsOnWall() && _calculatedVelocity.Y >= 0;
+        
         if (_player.IsOnFloor())
         {
             _calculatedVelocity.Y = 0;
         }
-        else if (_player.GetSlideCollisionCount() == 0)
+        else if (!snappedToWall)
         {
             ApplyGravity(delta);
         }
@@ -167,13 +172,13 @@ public class HandleMovement
             }
         }
 
-        if (_player.IsOnWall())
+        if (snappedToWall)
         {
             bool climbable = false;
             for (int i = 0; i < _player.GetSlideCollisionCount(); i++)
             {
                 var collision = _player.GetSlideCollision(i);
-                if (collision.GetCollider() is ClimbableWall)
+                if (collision.GetCollider() is ClimbableWall || collision.GetCollider() is CustomPhysicsBody)
                 {
                     climbable = true;
                     break;
@@ -225,24 +230,25 @@ public partial class LedgeVault : RefCounted
         _rayOut = parent.GetNode<LedgeRaycast>("Node/ledge-out");
         _rayGroup = parent.GetNode<Node2D>("Node");
     }
-
+    
+    async void OnInteract(Player _)
+    {
+        await Animate(GoPoint());
+    }
 
     public void Process()
     {
-        async void _OnInteract(Player _)
-        {
-            await Animate(GoPoint());
-        }
+ 
         
         // Assuming a global 'Signals' singleton for handling interaction.
         // The lambda is converted to an Action.
         if (IsAvailable())
         {
             var g = GoPoint();
-            _player.EmitSignal(
+            _player.PlayerAutoload.EmitSignal(
                 nameof(_player.PlayerAutoload.Interaction), 
                 g, 
-                new Callable(this, nameof(_OnInteract))
+                new Callable(this, nameof(OnInteract))
             );
         }
 
@@ -314,15 +320,25 @@ public static class PushRigidbody
         for (int i = 0; i < player.GetSlideCollisionCount(); i++)
         {
             var collision = player.GetSlideCollision(i);
-            Push(collision);
+            Push(collision, player);
         }
     }
-    private static void Push(KinematicCollision2D collision)
+    private static void Push(KinematicCollision2D collision, Player p)
     {
-        if (collision.GetCollider() is RigidBody2D rigidBody)
+        GodotObject col = collision.GetCollider();
+        Vector2 normal = collision.GetNormal();
+        if (col is RigidBody2D rigidBody)
         {
-            rigidBody.ApplyCentralForce(collision.GetNormal() * -500);
+            rigidBody.ApplyCentralForce(normal * -500);
         }
+
+        p.MaxSlides = 3;
+        if (col is CustomPhysicsBody customPhysicsBody && p.IsOnFloor() && (normal.X > 0 == p.PlayerAutoload.InputDirection.X < 0))
+        {
+            GD.Print(p.GetSlideCollisionCount());
+            customPhysicsBody.ApplyForce(normal * -1000);
+        }
+        
     }
 }
 
