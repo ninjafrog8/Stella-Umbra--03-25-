@@ -6,7 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="5f997d22-8256-49ed-9acd-1adae8ebd337" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/Recording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/Recording.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/ReversableBody.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/ReversableBody.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/TimePlayback.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/TimePlayback.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/looptest.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/looptest.tscn" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demos/custom-physics/CustomPhysicsBody.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/custom-physics/CustomPhysicsBody.cs" afterDir="false" />
     </list>
@@ -34,6 +36,9 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
@@ -306,7 +311,15 @@
       <option name="project" value="LOCAL" />
       <updated>1754039481701</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="beginnings of collision response, however it is not working great">
+      <option name="closed" value="true" />
+      <created>1754048280603</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1754048280603</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -346,7 +359,8 @@
     <MESSAGE value="body playback b" />
     <MESSAGE value="body playback" />
     <MESSAGE value="body playback takes snapshots of physics data for more perfect replay" />
-    <option name="LAST_COMMIT_MESSAGE" value="body playback takes snapshots of physics data for more perfect replay" />
+    <MESSAGE value="beginnings of collision response, however it is not working great" />
+    <option name="LAST_COMMIT_MESSAGE" value="beginnings of collision response, however it is not working great" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -6,25 +6,25 @@ public partial class TimePlayback : Node
 {
 	private Timer Timer;
 	
-	[Signal] public delegate void RecordAddEventHandler(Recording recording);
+	[Signal] public delegate void RecordAddEventHandler(Recording<Node2D> recording);
 		
-	[Signal] public delegate void RecordRemoveEventHandler(Recording recording);
+	[Signal] public delegate void RecordRemoveEventHandler(Recording<Node2D> recording);
 
-	[Signal] public delegate void PlaybackEventHandler(Recording recording);
+	[Signal] public delegate void PlaybackEventHandler(Recording<Node2D> recording);
 
 
-	public Recording[] TimeRecords = [];
+	public Recording<Node2D>[] TimeRecords = [];
 	public override void _Ready()
 	{
-		RecordAdd += (Recording recording) => 
+		RecordAdd += (Recording<Node2D> recording) => 
 			TimeRecords = TimeRecords.Append(recording).ToArray();
-		RecordRemove += (Recording recording) => 
+		RecordRemove += (Recording<Node2D> recording) => 
 			TimeRecords = TimeRecords.Where(r => r != recording).ToArray();
 		
 	}
 	public override void _Process(double delta)
 	{
-		foreach (Recording recording in TimeRecords)
+		foreach (Recording<Node2D> recording in TimeRecords)
 		{
 			recording.Update(delta);
 		}

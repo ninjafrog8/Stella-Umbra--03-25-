@@ -24,8 +24,6 @@ public partial class CustomPhysicsBody : CharacterBody2D
 	
 	public override void _Ready()
 	{
-		GetTree().DebugCollisionsHint = true;
-		
 		PhysicsManager = GetNode<PhysicsManagerAutoload>("/root/PhysicsManagerAutoload");
 
 		PhysicsManager.PhysicsObjectProcess += Process;

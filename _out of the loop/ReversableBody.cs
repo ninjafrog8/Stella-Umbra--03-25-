@@ -5,7 +5,7 @@ using System.Linq;
 public partial class ReversableBody : CustomPhysicsBody
 {
 	public bool Rev = false;
-	public Recording Recording;
+	public PhysicsBodyRecording Recording;
 	public TimePlayback TimePlayback;
 
 	public record BodySnapshot(Transform2D Transform, Vector2 PosBuffer, Vector2?[] ConstraintAdjustments)
@@ -57,9 +57,8 @@ public partial class ReversableBody : CustomPhysicsBody
 // todo 1. use left/right mouse click and arrow key input /more to stop, start and reverse 
 // todo 2. interface for recording
 // todo 3. body should have a reverse func that automatically does tuple deconstruct 
-public partial class PhysicsBodyRecording : Recording
+public partial class PhysicsBodyRecording : Recording<ReversableBody>
 {
-	private ReversableBody target;
 
 	public ReversableBody.BodySnapshot StartSnapshot;
 	public ReversableBody.BodySnapshot EndSnapshot;
@@ -67,13 +66,6 @@ public partial class PhysicsBodyRecording : Recording
 	public override void _Ready()
 	{
 		base._Ready();
-		
-		if (!(Target is ReversableBody))
-		{
-			GD.PrintErr("Target is not a ReversableBody");
-		}
-		
-		target = Target as ReversableBody;
 		
 		Record();
 	}
@@ -83,7 +75,7 @@ public partial class PhysicsBodyRecording : Recording
 
 		if (Input.IsActionJustPressed("left_click"))
 		{
-			target.MouseImpulse();
+			Target.MouseImpulse();
 		}
 	}
 
@@ -104,67 +96,45 @@ public partial class PhysicsBodyRecording : Recording
 			Record();
 		}
 		
-		
-		switch (State)
-		{
-			case States.Record:
-			{
-				SnapshotTime += delta;
-
-				
-				break;
-			}
-			case States.Play:
-			{
-				break;
-			}
-			case States.Reverse:
-			{
-				break;
-			}
-			
-			case States.Idle:
-
-				break;
-		}
+		base.Update(delta);
 	}
 	
 	public override void Record() 
 	{
 		base.Record();
-		StartSnapshot = ReversableBody.BodySnapshot.From(target);
+		StartSnapshot = ReversableBody.BodySnapshot.From(Target);
 	}
 
 	public override void EndRecording()
 	{
-		EndSnapshot = ReversableBody.BodySnapshot.From(target);
+		EndSnapshot = ReversableBody.BodySnapshot.From(Target);
 	}
 	
 	public override void Playback()
 	{
 		EndRecording();
 		State = States.Play;
-		target.SetInverse(false);
+		Target.SetInverse(false);
 
 		Action loopStart = () => {
-			StartSnapshot.Apply(target);
+			StartSnapshot.Apply(Target);
 		};
 		loopStart();
 			
-		Loop(loopStart);
+		OnLoop(loopStart);
 	}
 	public override void Reverse()
 	{
 		EndRecording();
 		State = States.Reverse;
-		target.SetInverse(true);
+		Target.SetInverse(true);
 		
 		Action loopStart = () => {
-			EndSnapshot.Apply(target);;
+			EndSnapshot.Apply(Target);;
 		};
 		loopStart();
 		
-		Loop(loopStart);
+		OnLoop(loopStart);
 	}
 	
 }

@@ -2,60 +2,71 @@ using Godot;
 using System;
 using System.Linq;
 
-
-public partial class Recording : Node
+public enum States {
+	Idle, Record, Play, Reverse
+}
+public interface IRecording<T> where T : Node2D
 {
-	public enum States {
-		Idle, Record, Play, Reverse
-	}
+	public T Target { get; set; }
+	void Update(double delta);
+	void Record();
+	void EndRecording();
+	void Pause();
+	void Reset();
+	void Reverse();
+	void Playback();
+	void OnLoop(Action action);
+}
 
+public partial class Recording<T> : Node, IRecording<T> where T : Node2D
+{
 	public States State = States.Idle;
 
-	public Node2D Target;
-	public Node2D Duplicate;
-
-	public int SnapshotCursor = 0;
-	public Transform2D[] Snapshots = [];
+	public T Target { get; set; }
 	public double SnapshotTime = 0;
 
 	public Timer Timer = new(); 
 	
 	public override void _Ready()
 	{
-		Target = GetParent() as Node2D;
-		
+		Target = GetParent() as T;
 		AddChild(Timer);
+		
+		Record();
 	}
 	public virtual void Update(double delta)
 	{
-		if (State == States.Record)
+		switch (State)
 		{
-			var transform = Target.GlobalTransform;
-			Snapshots = Snapshots.Append(transform).ToArray();
-			SnapshotTime += delta;
-		}
-
-		else if (State == States.Play)
-		{
-			if (Snapshots.Length > 0)
+			case (States.Record):
 			{
-				Transform2D transform = Snapshots[SnapshotCursor];
-				Duplicate.GlobalTransform = transform;
-				SnapshotCursor = (SnapshotCursor + 1) % Snapshots.Length;
+				OnRecordProcess(delta);
+				break;
+			}
+
+			case (States.Play):
+			{
+				OnPlayProcess(delta);
+				break;
 			}
 		}
 	}
+
+	public virtual void OnRecordProcess(double delta)
+	{
+		SnapshotTime += delta;
+	}
+
+	public virtual void OnPlayProcess(double delta) {}
 	
 	public virtual void Record() => State = States.Record;
 	
-	public virtual void EndRecording() => State = States.Idle;
-	public virtual void Pause() => State = States.Idle;
+	public virtual void EndRecording() {}
+	public virtual void Pause() => State = States.Idle; //todo pause state
 
 	public virtual void Reset() {
-		Snapshots = [];
 		SnapshotTime = 0;
 	}
-	
 	public virtual void Reverse()
 	{
 		State = States.Reverse;
@@ -63,18 +74,9 @@ public partial class Recording : Node
 	public virtual void Playback()
 	{
 		State = States.Play;
-			
-		// player
-		if (Duplicate == null)
-		{
-			Duplicate = Target.Duplicate() as Node2D;
-		}
-		Target.GetParent().AddChild(Duplicate);
-		
-		
 	}
 	
-	public void Loop(Action action)
+	public void OnLoop(Action action)
 	{
 		Timer.WaitTime = SnapshotTime;
 		Timer.Start();
@@ -82,4 +84,3 @@ public partial class Recording : Node
 		Timer.Timeout += action;
 	}
 }
-
