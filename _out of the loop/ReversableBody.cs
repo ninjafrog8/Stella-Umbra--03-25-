@@ -4,10 +4,23 @@ using System.Linq;
 
 public partial class ReversableBody : CustomPhysicsBody
 {
-	
 	public bool Rev = false;
 	public Recording Recording;
 	public TimePlayback TimePlayback;
+
+	public record BodySnapshot(Transform2D Transform, Vector2 PosBuffer, Vector2?[] ConstraintAdjustments)
+	{
+		public static BodySnapshot Default => new(Transform2D.Identity, Vector2.Zero, new Vector2?[20]);
+		public static BodySnapshot From(CustomPhysicsBody body) => 
+			new(body.GlobalTransform, body.PosBuffer, body.ConstraintAdjustments.ToArray());
+		
+		public void Apply(CustomPhysicsBody body)
+		{
+			body.GlobalTransform = Transform;
+			body.PosBuffer = PosBuffer;
+			body.ConstraintAdjustments = ConstraintAdjustments;
+		}
+	}
 	
 	public override void _Ready()
 	{
@@ -53,6 +66,9 @@ public partial class ReversableBody : CustomPhysicsBody
 public partial class PhysicsBodyRecording : Recording
 {
 	private ReversableBody target;
+
+	public ReversableBody.BodySnapshot StartSnapshot;
+	public ReversableBody.BodySnapshot EndSnapshot;
 	
 	public override void _Ready()
 	{
@@ -118,12 +134,12 @@ public partial class PhysicsBodyRecording : Recording
 	public override void Record() 
 	{
 		base.Record();
-		Snapshots = new Transform2D[1] { Target.GlobalTransform };
+		StartSnapshot = ReversableBody.BodySnapshot.From(target);
 	}
 
 	public override void EndRecording()
 	{
-		Snapshots = Snapshots.Append( Target.GlobalTransform ).ToArray();
+		EndSnapshot = ReversableBody.BodySnapshot.From(target);
 	}
 	
 	public override void Playback()
@@ -133,7 +149,7 @@ public partial class PhysicsBodyRecording : Recording
 		target.SetInverse(false);
 
 		Action loopStart = () => {
-			Target.GlobalTransform = Snapshots[0];
+			StartSnapshot.Apply(target);
 		};
 		loopStart();
 			
@@ -146,7 +162,7 @@ public partial class PhysicsBodyRecording : Recording
 		target.SetInverse(true);
 		
 		Action loopStart = () => {
-			Target.GlobalTransform = Snapshots[1];
+			EndSnapshot.Apply(target);;
 		};
 		loopStart();
 		
