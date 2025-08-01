@@ -12,12 +12,12 @@ public partial class ReversableBody : CustomPhysicsBody
 	{
 		public static BodySnapshot Default => new(Transform2D.Identity, Vector2.Zero, new Vector2?[20]);
 		public static BodySnapshot From(CustomPhysicsBody body) => 
-			new(body.GlobalTransform, body.PosBuffer, body.ConstraintAdjustments.ToArray());
+			new(body.GlobalTransform, body.LastPos, body.ConstraintAdjustments.ToArray());
 		
 		public void Apply(CustomPhysicsBody body)
 		{
 			body.GlobalTransform = Transform;
-			body.PosBuffer = PosBuffer;
+			body.LastPos = PosBuffer;
 			body.ConstraintAdjustments = ConstraintAdjustments;
 		}
 	}
@@ -36,13 +36,7 @@ public partial class ReversableBody : CustomPhysicsBody
 		Vector2 acceleration = CalculateAcceleration();
 		ConcisePhysicsStep(Rev ? -deltaTime: deltaTime, acceleration);
 	}
-	public override void CollisionResponse(KinematicCollision2D col, Vector2 endPos, Vector2 relativePos)
-	{
-		if (col != null)
-		{
-			PosBuffer = endPos - (relativePos.Bounce(col.GetNormal()) * (Rev ? (1.0f / Bouncyness) : Bouncyness)); 
-		}
-	}
+	public override float GetBouncyness() => (Rev ? (1.0f / Bouncyness) : Bouncyness);
 	public void Record()
 	{
 		Recording = new PhysicsBodyRecording();
@@ -54,7 +48,7 @@ public partial class ReversableBody : CustomPhysicsBody
 	{
 		if (inverse != Rev)
 		{
-			(GlobalPosition, PosBuffer) = (PosBuffer, GlobalPosition);
+			(GlobalPosition, LastPos) = (LastPos, GlobalPosition);
 			Rev = !Rev;
 		}
 	}
@@ -95,20 +89,28 @@ public partial class PhysicsBodyRecording : Recording
 
 	public override void Update(double delta)
 	{
+		if (Input.IsActionJustPressed("right_arrow"))
+		{
+			Playback();
+		}
+		else if (Input.IsActionJustPressed("left_arrow"))
+		{
+			Reverse();
+		}
+		
+		if (Input.IsActionJustPressed("right_click"))
+		{
+			Reset();
+			Record();
+		}
+		
 		
 		switch (State)
 		{
 			case States.Record:
 			{
 				SnapshotTime += delta;
-				if (Input.IsActionJustPressed("right_arrow"))
-				{
-					Playback();
-				}
-				else if (Input.IsActionJustPressed("left_arrow"))
-				{
-					Reverse();
-				}
+
 				
 				break;
 			}
@@ -122,10 +124,6 @@ public partial class PhysicsBodyRecording : Recording
 			}
 			
 			case States.Idle:
-				if (Input.IsActionJustPressed("right_click"))
-					{
-						Record();
-					}
 
 				break;
 		}

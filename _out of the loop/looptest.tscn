@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://5sa8l7f7apxs"]
+[gd_scene load_steps=8 format=3 uid="uid://5sa8l7f7apxs"]
 
 [ext_resource type="PackedScene" uid="uid://b4aethifayxrp" path="res://demos/controls/player/player.tscn" id="1_b0pfc"]
 [ext_resource type="Script" uid="uid://rlgmk3vl2v0j" path="res://_out of the loop/ReversableBody.cs" id="2_4k6te"]
@@ -11,11 +11,8 @@ size = Vector2(1250, 12.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4k6te"]
 size = Vector2(20, 50)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_oj2o3"]
-radius = 5.0
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_4k6te"]
-radius = 5.0
+radius = 16.0
 
 [node name="Test" type="Node2D"]
 
@@ -49,15 +46,6 @@ collision_mask = 0
 position = Vector2(82.75, -10.5)
 shape = SubResource("RectangleShape2D_4k6te")
 
-[node name="Ball3" type="CharacterBody2D" parent="."]
-position = Vector2(-127, -129)
-collision_layer = 2
-collision_mask = 2
-script = ExtResource("2_4k6te")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball3"]
-shape = SubResource("CircleShape2D_oj2o3")
-
 [node name="Node2D" type="Node2D" parent="." node_paths=PackedStringArray("Body1", "Body2")]
 script = ExtResource("4_oj2o3")
 ConstraintLength = 50.0
@@ -70,13 +58,15 @@ position = Vector2(-16, -96)
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("2_4k6te")
+Bouncyness = 0.8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Ball"]
 rotation = 0.785398
 shape = SubResource("CircleShape2D_4k6te")
+debug_color = Color(0.567969, 0.390842, 1, 0.42)
 
 [node name="Ball2" type="CharacterBody2D" parent="Node2D"]
-position = Vector2(-91, -163)
+position = Vector2(-24, -168)
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("2_4k6te")
@@ -89,3 +79,22 @@ shape = SubResource("CircleShape2D_4k6te")
 width = 2.0
 begin_cap_mode = 2
 end_cap_mode = 2
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="."]
+position = Vector2(-222, -267)
+rotation = 1.55094
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
+position = Vector2(-1.75, 17.5)
+shape = SubResource("RectangleShape2D_b0pfc")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="StaticBody2D4"]
+position = Vector2(41.4259, -474.271)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4/StaticBody2D3"]
+position = Vector2(-1.75, 17.5)
+shape = SubResource("RectangleShape2D_b0pfc")

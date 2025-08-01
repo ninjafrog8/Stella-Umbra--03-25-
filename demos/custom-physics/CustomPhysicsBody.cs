@@ -13,11 +13,12 @@ public partial class CustomPhysicsBody : CharacterBody2D
 	public Vector2?[] Forces = new Vector2?[20];
 
 	[Export] public float Bouncyness = 0.6f;
+	[Export] public float Mass = 1.0f;
 
 	// rename this to impulse forces?
 	public Vector2?[] ConstraintAdjustments = new Vector2?[20];
 	
-	public Vector2 PosBuffer;
+	public Vector2 LastPos;
 	public PhysicsManagerAutoload PhysicsManager;
 
 	
@@ -30,7 +31,7 @@ public partial class CustomPhysicsBody : CharacterBody2D
 		PhysicsManager.PhysicsObjectProcess += Process;
 		PhysicsManager.EnforceConstraintProcess += PhysicsConstraintStep;
 
-		PosBuffer = GlobalPosition;
+		LastPos = GlobalPosition;
 	}
 
 	public Vector2 CalculateAcceleration()
@@ -47,35 +48,53 @@ public partial class CustomPhysicsBody : CharacterBody2D
 	public virtual void Process(float deltaTime) =>
 		ConcisePhysicsStep(deltaTime, CalculateAcceleration());
 	
-	public void PhysicsStep(float DeltaTime, Vector2 Acceleration)
+	public void PhysicsStep(float deltaTime, Vector2 acceleration)
 	{
 		Vector2 startPos = this.GlobalPosition;
 
 		// todo use last delta time for more accuracy??
 
-		Vector2 implicitVelocity = SolverMath.FromToV(PosBuffer, startPos) / DeltaTime;
+		Vector2 implicitVelocity = SolverMath.FromToV(LastPos, startPos) / deltaTime;
 
-		Vector2 deltaVelocity = Acceleration * DeltaTime;
-		Vector2 relativePos = (deltaVelocity + implicitVelocity) * DeltaTime;
+		Vector2 deltaVelocity = acceleration * deltaTime;
+		Vector2 displacement = (deltaVelocity + implicitVelocity) * deltaTime;
 
 		//ConstraintAdjustments = [];
 
-		KinematicCollision2D col = Move(relativePos);
+		KinematicCollision2D col = Move(displacement);
 
 		Vector2 endPos = GlobalPosition;
 
-		PosBuffer = startPos;
+		LastPos = startPos;
 
-		CollisionResponse(col, endPos, relativePos);
+		CollisionResponse(col, displacement);;
 	}
-
-	public virtual void CollisionResponse(KinematicCollision2D col, Vector2 endPos, Vector2 relativePos)
+	public virtual void CollisionResponse(KinematicCollision2D col, Vector2 relativePos)
 	{
-		if (col != null)
+		if (col == null) return;
+		
+		Vector2 colNormal = col.GetNormal();
+		
+		if (col.GetCollider() is CustomPhysicsBody) //todo reorganise functions
 		{
-			PosBuffer = endPos - (relativePos.Bounce(col.GetNormal()) * Bouncyness); 
+			CustomPhysicsBody body = col.GetCollider() as CustomPhysicsBody;
+			GD.Print(body.Name);
+
+			Vector2 relative = (GetDisplacement() - body.GetDisplacement());
+			float combinedBounce = 0.5f * (body.Bouncyness + Bouncyness); // (b1 * m1 + b2 * m2) / (m1 + m2) with mass?
+
+			body.ApplyImpulse(relative.Bounce(colNormal) * -combinedBounce * 0.5f);
+		}
+		else
+		{
+			// set velocity
+			//ApplyImpulse(GetDisplacement().Bounce(colNormal) * GetBouncyness()); very unstable
+			OverrideDisplacement(relativePos.Bounce(colNormal) * GetBouncyness());
+			
 		}
 	}
+	
+	public virtual float GetBouncyness() => Bouncyness; //todo get/setter
 
 	public KinematicCollision2D Move(Vector2 movement)
 	{
@@ -87,18 +106,18 @@ public partial class CustomPhysicsBody : CharacterBody2D
 		return Move(newPos - GlobalPosition);	
 	}
 
-	public void ConcisePhysicsStep(float deltaTime, Vector2 acceleration)
+	public virtual void ConcisePhysicsStep(float deltaTime, Vector2 acceleration)
 	{
 		// x_t+1 = 2x_t - x_t-1 + a_t
 		// new_pos = 2x current_pos - 1x last_pos + acceleration
+
+		Vector2 velocity = (GlobalPosition - LastPos) / deltaTime;
 		
-		Vector2 movement = GlobalPosition - PosBuffer + acceleration * deltaTime * deltaTime; 
-		
-		PosBuffer = GlobalPosition;
+		Vector2 movement = GlobalPosition - LastPos + acceleration * deltaTime * deltaTime; 
+		LastPos = GlobalPosition;
 		
 		KinematicCollision2D col = Move(movement);
-		
-		CollisionResponse(col, GlobalPosition, movement);;
+		CollisionResponse(col, movement);
 	}
 	
 	public void PhysicsConstraintStep(float _DeltaTime)
@@ -120,6 +139,15 @@ public partial class CustomPhysicsBody : CharacterBody2D
 	{
 		SolverMath.Insert(ConstraintAdjustments, force);
 	}
+	
+	public void OverrideVelocity(Vector2 velocity, float deltaTime) =>
+		OverrideDisplacement(velocity * deltaTime);
+	
+	public void OverrideDisplacement(Vector2 displacement) => 
+		LastPos = GlobalPosition - displacement;
+	
+	public Vector2 GetVelocity(Vector2 deltaTime) => GetDisplacement() / deltaTime;
+	public Vector2 GetDisplacement() => GlobalPosition - LastPos;
 
 	static class SolverMath
 	{
