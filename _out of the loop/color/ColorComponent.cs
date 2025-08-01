@@ -3,7 +3,9 @@ using System;
 
 public partial class ColorComponent : Node
 {
-	public Color currentColor = Color.FromString("#0070e5", Colors.White);
+	[Export] public Color currentColor = Color.FromString("#0070e5", Colors.White);
+	public Color EnvironmentColor;
+	
 	public static event EventHandler<Color> ColorChanged;
 	public CanvasItem Parent;
 
@@ -12,12 +14,27 @@ public partial class ColorComponent : Node
 		Parent = GetParent<CanvasItem>();
 		
 		ColorComponent.ColorChanged += OnColorChanged;
-		OnColorChanged(null, currentColor);
+		Set(currentColor);
 	}
 
 	public void OnColorChanged(object? _, Color newColor)
 	{
-		Parent.TopLevel = true;
-		Parent.Modulate = newColor;
+		Color lastEnvironmentColor = EnvironmentColor;
+		if (currentColor == lastEnvironmentColor)
+		{
+			Set(newColor);;
+		}
+		else
+		{
+			Set(lastEnvironmentColor);
+		}
+		EnvironmentColor = newColor;
+	}
+	
+	public void Set(Color color) => Parent.Modulate = color;
+
+	public static void ChangeColor(Color newColor)
+	{
+		ColorChanged?.Invoke(null, newColor);
 	}
 }

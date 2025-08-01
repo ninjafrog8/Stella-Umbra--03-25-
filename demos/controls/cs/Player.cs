@@ -335,7 +335,6 @@ public static class PushRigidbody
         p.MaxSlides = 3;
         if (col is CustomPhysicsBody customPhysicsBody && p.IsOnFloor() && (normal.X > 0 == p.PlayerAutoload.InputDirection.X < 0))
         {
-            GD.Print(p.GetSlideCollisionCount());
             customPhysicsBody.ApplyForce(normal * -1000);
         }
         
