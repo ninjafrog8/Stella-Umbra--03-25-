@@ -5,6 +5,7 @@ public partial class ColorComponent : Node
 {
 	public Color currentColor;
 	[Export] public bool syncGlobal = true;
+	[Export] public bool disconnect = false;
 	
 	public record ColorChangeArgs(Color Color, bool IsGlobal, float Duration = 0.5f);
 	public static event EventHandler<ColorChangeArgs> ColorChanged;
@@ -25,6 +26,7 @@ public partial class ColorComponent : Node
 		{
 			Set(args.Color, args.Duration);
 			if (OnTargetChange != null) OnTargetChange();
+			if (disconnect) syncGlobal = false;
 		};
 		/*
 		Color lastEnvironmentColor = EnvironmentColor;
