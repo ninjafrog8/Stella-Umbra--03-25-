@@ -52,5 +52,7 @@ public partial class GlobalRecording : Recording<Node2D>
 	}
 
 	private BaseRecording[] SyncedRecordings() =>
-		RegisteredRecordings.Where((recording => recording.SyncGlobal)).ToArray();
-}
+		RegisteredRecordings.Where
+		((recording => recording.SyncGlobal)).OrderByDescending
+			((recording => recording.Priority)).ToArray();
+}	

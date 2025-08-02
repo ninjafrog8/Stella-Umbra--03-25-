@@ -95,6 +95,7 @@ position = Vector2(-103, -131)
 target_position = Vector2(2000, 0)
 collision_mask = 128
 script = ExtResource("10_62shc")
+ChangeTo = Color(0.405531, 0.529106, 1, 1)
 
 [node name="Timeslip" type="RayCast2D" parent="Level1"]
 position = Vector2(-96, -138)

@@ -9,67 +9,11 @@
       <change beforePath="$PROJECT_DIR$/_out of the loop/GlobalRecording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/GlobalRecording.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/Recording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/Recording.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/Recordings/ColorRecording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/Recordings/ColorRecording.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/ReversableBody.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/ReversableBody.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/TimePlayback.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/TimePlayback.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/looptest.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/looptest.tscn" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/SnapshotRecording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/SnapshotRecording.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/color/ColorComponent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/color/ColorComponent.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/detection/ChangeEnvironment.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/detection/ChangeEnvironment.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/detection/Level1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/detection/Level1.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demos/controls/cs/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/cs/Player.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/complex_entity.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/complex_entity.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/components/Sensing/SimpleSensing.tscn" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/components/Sensing/SimpleSensing.tscn368894902969.tmp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/components/Sensing/line_of_sight.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/components/Sensing/line_of_sight.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/components/Sensing/line_of_sight_resource.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/components/Sensing/line_of_sight_resource.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/components/Sensing/simple_sensing.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/components/Sensing/simple_sensing.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/dummy/dummy.tscn" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/dummy/dummy_properties.tres" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/entity.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/entity.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/entity_resource.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/entity_resource.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/entity_segment.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/entity_segment.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/slug/saved_slug_segment_resource.tres" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/slug/segments/slug_body.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/slug/segments/slug_body.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/slug/segments/slug_segments_resource.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/slug/segments/slug_segments_resource.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/slug/slug.tscn" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/slug/slug_complex_entity.tres" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/slug/slug_segment_entity.tres" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/wolf/resources/wolf_backleg1.tres" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/wolf/resources/wolf_backleg2.tres" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/wolf/resources/wolf_backleg3.tres" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/wolf/resources/wolf_body.tres" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/wolf/resources/wolf_frontleg1.tres" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/wolf/resources/wolf_frontleg2.tres" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/wolf/resources/wolf_head.tres" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/wolf/wolf.tscn" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/wolf/wolf_complex.tres" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/wolf/wolf_complex_entity.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/entity/wolf/wolf_complex_entity.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/items/katana-pickup.tscn" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/items/katana_item.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/items/katana_item.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/items/katana_item.tscn" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/items/katana_item.tscn9282285256.tmp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/items/pickable_item.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/items/pickable_item.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/items/weapon_item.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/items/weapon_item.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/player/player-script.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/player/player-script.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/global/autoload scripts/player_state.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/global/autoload scripts/player_state.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/global/autoload scripts/signals.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/global/autoload scripts/signals.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/global/global scripts/ArrayUtil.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/global/global scripts/ArrayUtil.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/global/global scripts/RandomUtil.gd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/global/global scripts/RandomUtil.gd.uid" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/project.godot" beforeDir="false" afterPath="$PROJECT_DIR$/project.godot" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -454,19 +398,24 @@
         </breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/_out of the loop/Recordings/ColorRecording.cs</url>
-          <line>48</line>
-          <properties documentPath="C:\Users\tomas\OneDrive\Desktop\Other stuff\Coding\Godot Projects\Stella Umbra\stella-umbra-(03-25)\_out of the loop\Recordings\ColorRecording.cs" containingFunctionPresentation="Method 'OnPlayProcess'">
+          <line>16</line>
+          <properties documentPath="C:\Users\tomas\OneDrive\Desktop\Other stuff\Coding\Godot Projects\Stella Umbra\stella-umbra-(03-25)\_out of the loop\Recordings\ColorRecording.cs" containingFunctionPresentation="Method '_Ready'">
             <startOffsets>
-              <option value="849" />
+              <option value="298" />
             </startOffsets>
             <endOffsets>
-              <option value="869" />
+              <option value="335" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="5" />
+          <option name="timeStamp" value="7" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
+    <pin-to-top-manager>
+      <pinned-members>
+        <PinnedItemInfo parentTag="Type#ColorRecording" memberName="Timeline" />
+      </pinned-members>
+    </pin-to-top-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

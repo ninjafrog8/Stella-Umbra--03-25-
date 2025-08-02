@@ -9,6 +9,8 @@ public partial class SnapshotRecording : Recording<Player>
 	public Transform2D[] Snapshots = [];
 	public Player Projected { get; set; }
 
+	public override int Priority { get => 5; }
+
 	public override void _Ready()
 	{
 		base._Ready();
@@ -56,7 +58,11 @@ public partial class SnapshotRecording : Recording<Player>
 		// player
 		if (Projected == null)
 		{
+			ColorComponent CComp = Target.GetNode<ColorComponent>("ColorComponent");
+			
 			Projected = Target.Duplicate() as Player;
+			
+			CComp.Target = Projected;
 			Projected.Real = false;
 		}
 		Target.GetTree().GetRoot().AddChild(Projected);

@@ -14,7 +14,9 @@ public partial class ColorRecording: Recording<ColorComponent>
 	public override void _Ready()
 	{
 		base._Ready();
-		Target.OnParentChange = ColorChanged;
+		Target.OnTargetChange = ColorChanged;
+		
+		
 	}
 
 	public void ColorChanged()

@@ -8,13 +8,13 @@ public partial class ColorComponent : Node
 	
 	public record ColorChangeArgs(Color Color, bool IsGlobal);
 	public static event EventHandler<ColorChangeArgs> ColorChanged;
-	public CanvasItem Parent;
+	public CanvasItem Target;
 
-	public Action OnParentChange = null;
+	public Action OnTargetChange = null;
 
 	public override void _Ready()
 	{
-		Parent = GetParent<CanvasItem>();
+		Target = GetParent<CanvasItem>();
 		
 		ColorComponent.ColorChanged += OnColorChanged;
 	}
@@ -24,7 +24,7 @@ public partial class ColorComponent : Node
 		if (syncGlobal && args.IsGlobal)
 		{
 			Set(args.Color);
-			if (OnParentChange != null) OnParentChange();
+			if (OnTargetChange != null) OnTargetChange();
 		};
 		/*
 		Color lastEnvironmentColor = EnvironmentColor;
@@ -42,7 +42,7 @@ public partial class ColorComponent : Node
 	public void Set(Color color) 
 	{
 		currentColor = color;
-		Parent.Modulate = color;
+		Target.Modulate = color;
 	}	
 
 	public static void ChangeColor(ColorChangeArgs args)

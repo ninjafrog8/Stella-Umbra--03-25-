@@ -20,6 +20,8 @@ public abstract partial class BaseRecording : Node
 	public abstract Node TargetNode { get; }
 	public abstract bool SyncGlobal { get; set;  }
 	
+	public abstract int Priority { get; }
+	
 	/// <summary>
 	///  called every frame
 	/// </summary>
@@ -72,6 +74,8 @@ public partial class Recording<T> : BaseRecording, IRecording<T> where T : Node
 		get => ExportSyncGlobal;
 		set => ExportSyncGlobal = value;
 	}
+	
+	public override int Priority { get => 0; }
 	
 	public States State = States.Idle;
 

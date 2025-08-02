@@ -5,7 +5,7 @@ public partial class ChangeEnvironment : PlayerDetector
 {
 	[Export] public Color ChangeTo = Colors.White;
 
-	public override void SelfOnDetectPlayer()
+	public override void SelfOnDetectPlayer(Player _)
 	{
 		ColorComponent.ChangeColor(new ColorComponent.ColorChangeArgs(ChangeTo, true));
 	}
@@ -16,17 +16,17 @@ public partial class PlayerDetector : RayCast2D
 	bool hasExecuted = false;
 
 	// to be connected to by another node
-	public Action OnDetect = null;
+	public Action<Player> OnDetect = null;
 
 	public override void _Process(double delta)
 	{
-		if (hasExecuted == false && GetCollider() is Player)
+		if (hasExecuted == false && GetCollider() is Player col)
 		{
-			SelfOnDetectPlayer();
-			if (OnDetect != null) OnDetect();
+			SelfOnDetectPlayer(col);
+			if (OnDetect != null) OnDetect(col);
 			hasExecuted = true; 
 		}
 	}
 
-	public virtual void SelfOnDetectPlayer() {}
+	public virtual void SelfOnDetectPlayer(Player col) {}
 }

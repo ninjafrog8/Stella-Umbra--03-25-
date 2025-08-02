@@ -10,8 +10,6 @@ public partial class Player : CharacterBody2D
     private LedgeVault _ledgeVault;
     private HandleInteraction _handleInteraction;
 
-    private SnapshotRecording _recording;
-
     public bool Real = true;
 
     public PlayerAutoload PlayerAutoload;

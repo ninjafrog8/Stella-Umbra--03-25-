@@ -10,13 +10,15 @@ public partial class Level1 : Node
 
 	public override void _Ready()
 	{
-		Checkpoint.OnDetect += () =>
+		Checkpoint.OnDetect += (Player p) =>
 		{
 			GlobalRecording.Record();
 			GD.Print("Checkpoint");
 		};
-		Slip.OnDetect += () =>
+		Slip.OnDetect += (Player p) =>
 		{
+			// disconnect on slip todo color=age so you should be delayed
+			p.GetNode<ColorComponent>("ColorComponent").syncGlobal = false;
 			GlobalRecording.Playback();
 			GD.Print("Slip");
 		};
