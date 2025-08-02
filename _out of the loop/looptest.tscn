@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://5sa8l7f7apxs"]
+[gd_scene load_steps=15 format=4 uid="uid://5sa8l7f7apxs"]
 
 [ext_resource type="PackedScene" uid="uid://b4aethifayxrp" path="res://demos/controls/player/player.tscn" id="1_b0pfc"]
 [ext_resource type="Script" uid="uid://drst88py4j8kt" path="res://_out of the loop/SnapshotRecording.cs" id="2_oj2o3"]
@@ -10,8 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://c4ixlt0mhx52q" path="res://_out of the loop/scenes/signs/space.png" id="8_fpj34"]
 [ext_resource type="Script" uid="uid://bxhne3jb76ddk" path="res://_out of the loop/detection/Checkpoint.cs" id="9_geibu"]
 [ext_resource type="Script" uid="uid://bjqvm63gxt7hq" path="res://_out of the loop/detection/ChangeEnvironment.cs" id="10_62shc"]
+[ext_resource type="Script" uid="uid://bm5vdbr0u52tx" path="res://_out of the loop/detection/Level1.cs" id="10_y2txf"]
 [ext_resource type="Script" uid="uid://cme56c0od5eb" path="res://_out of the loop/detection/TimeSlip.cs" id="11_y2txf"]
 [ext_resource type="PackedScene" uid="uid://432a2ef00lcv" path="res://_out of the loop/scenes/chain.tscn" id="12_62shc"]
+[ext_resource type="Script" uid="uid://btsw21oueg4p8" path="res://_out of the loop/GlobalRecording.cs" id="14_awh4t"]
 
 [node name="Test" type="Node2D"]
 
@@ -21,6 +23,7 @@ collision_layer = 129
 
 [node name="Recording" type="Node" parent="Player"]
 script = ExtResource("2_oj2o3")
+ExportSyncGlobal = true
 
 [node name="ColorComponent" parent="Player" instance=ExtResource("3_gv131")]
 currentColor = Color(0.530405, 0.439301, 0.365501, 1)
@@ -74,7 +77,17 @@ target = NodePath("Target")
 [node name="Target" type="Node2D" parent="EnvironmentColor/Chain"]
 position = Vector2(-73, 244)
 
-[node name="Level1" type="Node" parent="."]
+[node name="Level1" type="Node" parent="." node_paths=PackedStringArray("Checkpoint", "Slip", "GlobalRecording")]
+script = ExtResource("10_y2txf")
+Checkpoint = NodePath("Checkpoint")
+Slip = NodePath("Timeslip")
+GlobalRecording = NodePath("GlobalRecording")
+
+[node name="ChangeEnvironment" type="RayCast2D" parent="Level1"]
+position = Vector2(-103, -131)
+target_position = Vector2(2000, 0)
+collision_mask = 128
+script = ExtResource("10_62shc")
 
 [node name="Timeslip" type="RayCast2D" parent="Level1"]
 position = Vector2(-96, -138)
@@ -82,15 +95,11 @@ target_position = Vector2(0, 200)
 collision_mask = 128
 script = ExtResource("11_y2txf")
 
-[node name="ChangeEnvironment" type="RayCast2D" parent="Level1"]
-position = Vector2(-103, -131)
-target_position = Vector2(2000, 0)
-collision_mask = 128
-script = ExtResource("10_62shc")
-ChangeTo = Color(0.112582, 0, 0.826947, 1)
-
 [node name="Checkpoint" type="RayCast2D" parent="Level1"]
 position = Vector2(-191, -312)
-target_position = Vector2(0, 200)
+target_position = Vector2(0, 180)
 collision_mask = 128
 script = ExtResource("9_geibu")
+
+[node name="GlobalRecording" type="Node" parent="Level1"]
+script = ExtResource("14_awh4t")

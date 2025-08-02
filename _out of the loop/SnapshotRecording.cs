@@ -3,18 +3,26 @@ using System;
 using System.Linq;
 
 
-public partial class SnapshotRecording : Recording<CharacterBody2D>
+public partial class SnapshotRecording : Recording<Player>
 {
 	public int SnapshotCursor = 0;
 	public Transform2D[] Snapshots = [];
-	public CharacterBody2D Projected { get; set; }
+	public Player Projected { get; set; }
+
+	public override void _Ready()
+	{
+		base._Ready();
+		if (Target.Real == false)
+		{
+			QueueFree();
+		}
+	}
 
 	public override void OnRecordProcess(double delta)
 	{
 		base.OnRecordProcess(delta);
 		var transform = Target.GlobalTransform;
 		Snapshots = Snapshots.Append(transform).ToArray();
-		SnapshotTime += delta;
 	}
 
 	public override void OnPlayProcess(double delta)
@@ -25,10 +33,12 @@ public partial class SnapshotRecording : Recording<CharacterBody2D>
 			Transform2D transform = Snapshots[SnapshotCursor];
 			
 			Projected.GlobalTransform = transform;
+			
+			/*
 			Target.GlobalPosition = globalPos;
 			
 			Target.Velocity = transform.Origin - globalPos;
-			Target.MoveAndSlide();
+			Target.MoveAndSlide();*/
 			
 			SnapshotCursor = (SnapshotCursor + 1) % Snapshots.Length;
 		}
@@ -46,9 +56,10 @@ public partial class SnapshotRecording : Recording<CharacterBody2D>
 		// player
 		if (Projected == null)
 		{
-			Projected = Target.Duplicate() as CharacterBody2D;
+			Projected = Target.Duplicate() as Player;
+			Projected.Real = false;
 		}
-		Target.GetParent().AddChild(Projected);
+		Target.GetTree().GetRoot().AddChild(Projected);
 
 	}
 	public override void Reverse()

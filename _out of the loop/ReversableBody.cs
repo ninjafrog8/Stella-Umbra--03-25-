@@ -68,20 +68,22 @@ public partial class PhysicsBodyRecording : Recording<ReversableBody>
 	{
 		base._Ready();
 		
-		Record();
+		//Record();
 	}
 	public override void _Process(double delta)
 	{
 		base._Process(delta);
 
+		/*
 		if (Input.IsActionJustPressed("left_click"))
 		{
 			Target.MouseImpulse();
-		}
+		}*/
 	}
 
 	public override void Update(double delta)
 	{
+		/*
 		if (Input.IsActionJustPressed("right_arrow"))
 		{
 			Playback();
@@ -95,7 +97,7 @@ public partial class PhysicsBodyRecording : Recording<ReversableBody>
 		{
 			Reset();
 			Record();
-		}
+		}*/
 		
 		base.Update(delta);
 	}

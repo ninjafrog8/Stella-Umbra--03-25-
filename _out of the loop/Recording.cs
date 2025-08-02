@@ -13,21 +13,66 @@ public interface IRecording<T> where T : Node2D
 
 public abstract partial class BaseRecording : Node
 {
-	public abstract Node2D TargetNode { get; }
 	
+	public static event EventHandler<BaseRecording> RegisterRecording;
+
+	public static void Register(BaseRecording sender) => RegisterRecording?.Invoke(sender, sender);
+	public abstract Node2D TargetNode { get; }
+	public abstract bool SyncGlobal { get; set;  }
+	
+	/// <summary>
+	///  called every frame
+	/// </summary>
+	/// <param name="delta"></param>
 	public abstract void Update(double delta);
+	/// <summary>
+	/// called once to start a recording
+	/// </summary>
 	public abstract void Record();
+	
+	/// <summary>
+	/// called once to end a recording
+	/// </summary>
 	public abstract void EndRecording();
+	
+	/// <summary>
+	/// called once to stop recording, but could be unpaused to continue
+	/// </summary>
 	public abstract void Pause();
+	
+	/// <summary>
+	/// removes recording data
+	/// </summary>
 	public abstract void Reset();
+	
+	/// <summary>
+	/// called once to play recording backwards
+	/// </summary>
 	public abstract void Reverse();
+	
+	/// <summary>
+	/// called once to play the recording forwards
+	/// </summary>
 	public abstract void Playback();
+	
+	/// <summary>
+	/// calls this action once for every 'snapshot time' time passed, should be implemented at the start of playback/reverse
+	/// </summary>
+	/// <param name="action"></param>
 	public abstract void OnLoop(Action action);
 }
 
 
 public partial class Recording<T> : BaseRecording, IRecording<T> where T : Node2D
 {
+	[Export] public bool ExportSyncGlobal = false;
+	
+	public override bool SyncGlobal
+	{
+		get => ExportSyncGlobal;
+		set => ExportSyncGlobal = value;
+	}
+	
 	public States State = States.Idle;
 
 	public T Target { get; set; }
@@ -42,7 +87,12 @@ public partial class Recording<T> : BaseRecording, IRecording<T> where T : Node2
 		Target = GetParent() as T;
 		AddChild(Timer);
 		
-		Record();
+		CallDeferred(nameof(_Register));
+	}
+
+	public virtual void _Register()
+	{
+		BaseRecording.Register(this);;
 	}
 	public override void Update(double delta)
 	{

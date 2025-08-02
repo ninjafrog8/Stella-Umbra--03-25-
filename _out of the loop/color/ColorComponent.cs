@@ -19,6 +19,8 @@ public partial class ColorComponent : Node
 
 	public void OnColorChanged(object? _, Color newColor)
 	{
+		Set(newColor);
+		/*
 		Color lastEnvironmentColor = EnvironmentColor;
 		if (currentColor == lastEnvironmentColor)
 		{
@@ -28,7 +30,7 @@ public partial class ColorComponent : Node
 		{
 			Set(lastEnvironmentColor);
 		}
-		EnvironmentColor = newColor;
+		EnvironmentColor = newColor;*/
 	}
 	
 	public void Set(Color color) 

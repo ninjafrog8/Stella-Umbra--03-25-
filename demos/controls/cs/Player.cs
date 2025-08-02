@@ -8,12 +8,11 @@ public partial class Player : CharacterBody2D
 {
     private HandleMovement _handleMovement;
     private LedgeVault _ledgeVault;
-    private RecordAcceleration _recordAcceleration;
     private HandleInteraction _handleInteraction;
 
     private SnapshotRecording _recording;
 
-    private bool _real = true;
+    public bool Real = true;
 
     public PlayerAutoload PlayerAutoload;
 
@@ -21,34 +20,33 @@ public partial class Player : CharacterBody2D
 
     public override void _Ready()
     {
+        if (!Real) return;
+        
         RopeClimb = GetNode<Area2D>("RopeClimb");
         PlayerAutoload = GetNode<PlayerAutoload>("/root/PlayerAutoload");
         
         _handleMovement = new HandleMovement(this);
         _ledgeVault = new LedgeVault(this);
-        _recordAcceleration = new RecordAcceleration(this);
         _handleInteraction = new HandleInteraction(this);
         
         _recording = GetNode<SnapshotRecording>("Recording");
 
-        if (_real)
-        {
-            // Assuming TimePlayback is an autoload/singleton with a 'RecordAdd' signal.
-            // You might need to adjust how you get it and emit the signal.
-            GetTree().Root.GetNode("TimePlayback").EmitSignal("RecordAdd", _recording);
+        
+        // Assuming TimePlayback is an autoload/singleton with a 'RecordAdd' signal.
+        // You might need to adjust how you get it and emit the signal.
+        GetTree().Root.GetNode("TimePlayback").EmitSignal("RecordAdd", _recording);
 
-            this.AddToGroup("player");
-        }
+        this.AddToGroup("player");
     }
 
     public override void _Process(double delta)
     {
-        if (!_real) return;
+        if (!Real) return;
         
-        if (Input.IsActionJustPressed("dodge"))
+        /*if (Input.IsActionJustPressed("dodge"))
         {
             _recording.Playback();
-        }
+        }*/
         
         _ledgeVault.Process();
         _handleInteraction.Process(this);
@@ -57,7 +55,7 @@ public partial class Player : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (!_real) return;
+        if (!Real) return;
         
         _handleMovement.Process((float)delta);
         PushRigidbody.Process(this);
@@ -78,11 +76,11 @@ public class HandleMovement
     [Export]
     public float Gravity { get; set; } = 50.0f * 0.25f;
 
-    private readonly Player _player;
-    private readonly BasicTimeoutProperty _jumpBuffer;
-    private readonly CoyoteTimeTimeout _coyoteTime;
+    public Player _player;
+    public BasicTimeoutProperty _jumpBuffer;
+    public CoyoteTimeTimeout _coyoteTime;
 
-    private Vector2 _calculatedVelocity = Vector2.Zero;
+    public Vector2 _calculatedVelocity = Vector2.Zero;
 
     public bool Disconnected = false;
 
@@ -232,14 +230,14 @@ public class HandleMovement
 
 public partial class LedgeVault : RefCounted
 {
-    private readonly LedgeRaycast _rayIn;
-    private readonly LedgeRaycast _rayOut;
-    private readonly Node2D _rayGroup;
+    public LedgeRaycast _rayIn;
+    public LedgeRaycast _rayOut;
+    public Node2D _rayGroup;
 
-    private readonly float _playerHeight = 120.0f * 0.25f;
-    private readonly float _playerWidth = 60.0f * 0.25f;
+    public float _playerHeight = 120.0f * 0.25f;
+    public float _playerWidth = 60.0f * 0.25f;
 
-    private readonly Player _player;
+    public Player _player;
 
     public LedgeVault(Player parent)
     {
@@ -360,32 +358,15 @@ public static class PushRigidbody
     }
 }
 
-public class RecordAcceleration
-{
-    private Vector2 _lastVelocity = Vector2.Zero;
-    public Vector2 Acceleration { get; private set; } = Vector2.Zero;
-    private readonly CharacterBody2D _body;
-
-    public RecordAcceleration(CharacterBody2D bodyOwner)
-    {
-        _body = bodyOwner;
-    }
-
-    public void Process(float delta)
-    {
-        Acceleration = (_body.Velocity - _lastVelocity) / delta;
-        _lastVelocity = _body.Velocity;
-    }
-}
 
 public class HandleInteraction
 {
-    private readonly Player _player;
-    private readonly List<InteractableInfo> _interactables = new();
-    private readonly Sprite2D _sprite;
+    public Player _player;
+    public List<InteractableInfo> _interactables = new();
+    public Sprite2D _sprite;
     private const float InteractCutoff = 300;
 
-    private struct InteractableInfo
+    public struct InteractableInfo
     {
         public Vector2 Position;
         public Callable OnInteract;

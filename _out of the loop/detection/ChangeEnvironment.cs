@@ -18,11 +18,6 @@ public partial class PlayerDetector : RayCast2D
 	// to be connected to by another node
 	public Action OnDetect = null;
 
-	public override void _Ready()
-	{
-		
-	}
-
 	public override void _Process(double delta)
 	{
 		if (hasExecuted == false && GetCollider() is Player)
