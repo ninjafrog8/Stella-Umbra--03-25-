@@ -4,7 +4,27 @@ using System.Linq;
 
 public partial class Chain : Node2D
 {
-	private bool hasPlayer = false;
+	private bool _hasPlayer;
+
+	public bool HasPlayer
+	{
+		get => _hasPlayer;
+		set {
+			foreach (var po in _points)
+			{
+				/*
+				po.SetCollisionLayerValue(2, false);
+				po.SetCollisionLayerValue(7, value);
+				po.SetCollisionMaskValue(8, !value);
+				
+				
+				po.SetCollisionLayerValue(2, true);
+				po.SetCollisionLayerValue(7, true);
+				po.SetCollisionMaskValue(8, true);*/
+			}
+			_hasPlayer = value;
+		}
+	}
 	
 	[Export] private Line2D line;
 	[Export] private ReversableBody startBall;
@@ -56,6 +76,8 @@ public partial class Chain : Node2D
 			
 			
 		}
+		
+		HasPlayer = false;
 	}
 
 	public override void _Process(double delta)
@@ -65,7 +87,7 @@ public partial class Chain : Node2D
 		Vector2 playerPos = p.GlobalPosition + Vector2.Up * 20;
 		Vector2 pos = ClosestInLine(playerPos);
 		
-		if (hasPlayer)
+		if (HasPlayer)
 		{
 			float newX = float.Lerp(p.GlobalPosition.X, pos.X, 0.5f);
 			Vector2 newPos = new Vector2(newX, p.GlobalPosition.Y);
@@ -73,7 +95,7 @@ public partial class Chain : Node2D
 			
 			if (Input.IsActionJustPressed("jump"))
 			{
-				hasPlayer = false;
+				HasPlayer = false;
 			}
 			return;
 		}
@@ -83,7 +105,8 @@ public partial class Chain : Node2D
 
 		PlayerAutoload.EmitInteraction(pos, player =>
 		{
-			hasPlayer = true;
+			
+			HasPlayer = true;
 		});
 	}
 
