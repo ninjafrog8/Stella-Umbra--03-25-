@@ -5,13 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5f997d22-8256-49ed-9acd-1adae8ebd337" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/_out of the loop/detection/NextLevel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/color/ColorComponent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/color/ColorComponent.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/detection/TimeSlip.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/detection/TimeSlip.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/levels/looptest.tscn" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/looptest.tscn" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/player/player.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/player/player.tscn" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/detection/Level1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/detection/Level1.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Level1.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Level1.tscn" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/particles.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/particles.tscn" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/project.godot" beforeDir="false" afterPath="$PROJECT_DIR$/project.godot" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

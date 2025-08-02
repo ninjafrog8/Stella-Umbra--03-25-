@@ -14,12 +14,13 @@ public partial class Level1 : Node
 	{
 		Checkpoint.OnDetect += (Player p) =>
 		{
-			GlobalRecording.Record();
 			
 		};
 		Chainfall.OnDetect += (Player p) =>
 		{
 			ChainThing.Unfix();
+			
+			GlobalRecording.Record();
 		};
 		
 		Slip.OnDetect += (Player p) =>

@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://cqh12wnj1c3v7"]
+[gd_scene load_steps=17 format=4 uid="uid://43g6g6o5maxu"]
 
 [ext_resource type="PackedScene" uid="uid://calucpa1dg65r" path="res://_out of the loop/scenes/menu.tscn" id="1_6q8w7"]
 [ext_resource type="PackedScene" uid="uid://b4aethifayxrp" path="res://demos/controls/player/player.tscn" id="2_54h83"]
@@ -23,7 +23,7 @@ process_mode = 1
 [node name="Menu" parent="." instance=ExtResource("1_6q8w7")]
 
 [node name="Player" parent="." instance=ExtResource("2_54h83")]
-position = Vector2(-378, -176)
+position = Vector2(-293, -237)
 
 [node name="Recording" type="Node" parent="Player"]
 script = ExtResource("3_cj4ra")
@@ -77,8 +77,8 @@ EnvironmentColor = Color(0.836693, 0, 0.361985, 1)
 ChainThing = NodePath("../EnvironmentColor/Chain")
 
 [node name="ChangeEnvironment" type="RayCast2D" parent="Level1"]
-position = Vector2(-103, -131)
-target_position = Vector2(2000, 0)
+position = Vector2(-86, -329)
+target_position = Vector2(0, 200)
 collision_mask = 128
 script = ExtResource("12_31sd7")
 ChangeTo = Color(0, 0.439216, 0.898039, 1)
@@ -99,19 +99,19 @@ script = ExtResource("18_jdegx")
 disconnect = true
 
 [node name="Checkpoint" type="RayCast2D" parent="Level1"]
-position = Vector2(-193, -312)
+position = Vector2(-239, -314)
 target_position = Vector2(0, 180)
 collision_mask = 128
 script = ExtResource("14_keuxc")
 
 [node name="Chainfall" type="RayCast2D" parent="Level1"]
-position = Vector2(42, -318)
+position = Vector2(-99, -326)
 target_position = Vector2(0, 200)
 collision_mask = 128
 script = ExtResource("15_rwnag")
 
 [node name="NextLevel" type="RayCast2D" parent="Level1"]
-position = Vector2(125, -305)
+position = Vector2(124, -343)
 target_position = Vector2(100, 0)
 collision_mask = 128
 script = ExtResource("18_qx5ib")
