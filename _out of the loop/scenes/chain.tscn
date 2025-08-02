@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://432a2ef00lcv"]
+[gd_scene load_steps=8 format=3 uid="uid://432a2ef00lcv"]
 
 [ext_resource type="Script" uid="uid://d2td3rgmn3ub8" path="res://_out of the loop/scenes/Chain.cs" id="1_l8iva"]
 [ext_resource type="Script" uid="uid://mlnidw17x4ou" path="res://demos/custom-physics/DistanceConstraint.cs" id="2_ex555"]
@@ -9,30 +9,31 @@
 radius = 2.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l8iva"]
-size = Vector2(20, 5)
+size = Vector2(200, 20)
 
-[node name="Chain" type="Node2D" node_paths=PackedStringArray("line", "startBall", "constraint", "target")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lvcd4"]
+size = Vector2(50, 20)
+
+[node name="Chain" type="Node2D" node_paths=PackedStringArray("line", "startBall", "constraint")]
 script = ExtResource("1_l8iva")
 line = NodePath("Constraint/Line2D")
 startBall = NodePath("Ball1")
 constraint = NodePath("Constraint")
-target = NodePath("")
 number = 20
 
 [node name="Ball1" type="CharacterBody2D" parent="."]
-collision_layer = 66
-collision_mask = 194
+collision_layer = 64
+collision_mask = 8388674
 script = ExtResource("3_l8iva")
 Bouncyness = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball1"]
 shape = SubResource("CircleShape2D_pw5oa")
 
-[node name="Constraint" type="Node2D" parent="." node_paths=PackedStringArray("Body2")]
+[node name="Constraint" type="Node2D" parent="."]
 script = ExtResource("2_ex555")
 ConstraintLength = 20.0
 On = false
-Body2 = NodePath("")
 
 [node name="Line2D" type="Line2D" parent="Constraint"]
 texture_repeat = 2
@@ -41,9 +42,23 @@ texture = ExtResource("2_lvcd4")
 texture_mode = 1
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
-collision_layer = 64
-collision_mask = 64
+collision_layer = 8388608
+collision_mask = 8388608
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(0, 5)
+position = Vector2(0, 31)
 shape = SubResource("RectangleShape2D_l8iva")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(2, -33)
+shape = SubResource("RectangleShape2D_l8iva")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-12, 1)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_lvcd4")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(12, 1)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_lvcd4")

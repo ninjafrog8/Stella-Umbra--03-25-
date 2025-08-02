@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://b4aethifayxrp"]
+[gd_scene load_steps=9 format=3 uid="uid://b4aethifayxrp"]
 
 [ext_resource type="Script" uid="uid://bd24cyjgamwv1" path="res://demos/controls/cs/Player.cs" id="1_vxh8r"]
 [ext_resource type="Script" uid="uid://cii080v66ev3w" path="res://demos/controls/cs/LedgeRaycast.cs" id="2_vxh8r"]
@@ -10,7 +10,11 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f6l6u"]
 radius = 7.5
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qp4r2"]
+size = Vector2(15, 20)
+
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
+z_index = 1
 collision_mask = 7
 script = ExtResource("1_vxh8r")
 
@@ -54,3 +58,11 @@ texture = ExtResource("5_qp4r2")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("4_vxh8r")
 offset = Vector2(0, -25)
+
+[node name="RopeClimb" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeClimb"]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_qp4r2")

@@ -1,10 +1,22 @@
 using Godot;
 using System;
 
-public partial class ChangeEnvironment : RayCast2D
+public partial class ChangeEnvironment : PlayerDetector
+{
+	[Export] public Color ChangeTo = Colors.White;
+
+	public override void SelfOnDetectPlayer()
+	{
+		ColorComponent.ChangeColor(ChangeTo);
+	}
+}
+
+public partial class PlayerDetector : RayCast2D
 {
 	bool hasExecuted = false;
-	[Export] public Color ChangeTo = Colors.White;
+
+	// to be connected to by another node
+	public Action OnDetect = null;
 
 	public override void _Ready()
 	{
@@ -15,7 +27,11 @@ public partial class ChangeEnvironment : RayCast2D
 	{
 		if (hasExecuted == false && GetCollider() is Player)
 		{
-			ColorComponent.ChangeColor(ChangeTo);
+			SelfOnDetectPlayer();
+			if (OnDetect != null) OnDetect();
+			hasExecuted = true; 
 		}
 	}
+
+	public virtual void SelfOnDetectPlayer() {}
 }

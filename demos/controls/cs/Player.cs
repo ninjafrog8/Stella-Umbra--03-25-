@@ -17,8 +17,11 @@ public partial class Player : CharacterBody2D
 
     public PlayerAutoload PlayerAutoload;
 
+    public Area2D RopeClimb;
+
     public override void _Ready()
     {
+        RopeClimb = GetNode<Area2D>("RopeClimb");
         PlayerAutoload = GetNode<PlayerAutoload>("/root/PlayerAutoload");
         
         _handleMovement = new HandleMovement(this);
@@ -40,21 +43,24 @@ public partial class Player : CharacterBody2D
 
     public override void _Process(double delta)
     {
-        if (_real)
+        if (!_real) return;
+        
+        if (Input.IsActionJustPressed("dodge"))
         {
-            if (Input.IsActionJustPressed("dodge"))
-            {
-                _recording.Playback();
-            }
+            _recording.Playback();
         }
+        
+        _ledgeVault.Process();
+        _handleInteraction.Process(this);
+    
     }
 
     public override void _PhysicsProcess(double delta)
     {
+        if (!_real) return;
+        
         _handleMovement.Process((float)delta);
-        _ledgeVault.Process();
         PushRigidbody.Process(this);
-        _handleInteraction.Process(this);
     }
 
     public static Player GetPlayerFromNode(Node anyNode)
@@ -77,6 +83,8 @@ public class HandleMovement
     private readonly CoyoteTimeTimeout _coyoteTime;
 
     private Vector2 _calculatedVelocity = Vector2.Zero;
+
+    public bool Disconnected = false;
 
     public HandleMovement(Player parent)
     {
@@ -109,6 +117,7 @@ public class HandleMovement
 
         if (_player.IsOnFloor())
         {
+            Disconnected = false;
             _coyoteTime.Activate(CoyoteTimeTimeout.Surface.Floor);
         }
         else if (_player.IsOnWall())
@@ -146,7 +155,8 @@ public class HandleMovement
             }
         }
 
-        bool snappedToWall = _player.IsOnWall() && _calculatedVelocity.Y >= 0;
+        bool onRope = _player.RopeClimb.GetOverlappingBodies().Any(node => true);
+        bool snappedToWall = (_player.IsOnWall() || onRope) && _calculatedVelocity.Y >= -100;
 
         if (_player.IsOnCeiling())
         {
@@ -179,14 +189,18 @@ public class HandleMovement
 
         if (snappedToWall)
         {
-            bool climbable = false;
-            for (int i = 0; i < _player.GetSlideCollisionCount(); i++)
+            bool climbable = onRope;
+            
+            if (!climbable)
             {
-                var collision = _player.GetSlideCollision(i);
-                if (collision.GetCollider() is ClimbableWall || collision.GetCollider() is CustomPhysicsBody)
+                for (int i = 0; i < _player.GetSlideCollisionCount(); i++)
                 {
-                    climbable = true;
-                    break;
+                    var collision = _player.GetSlideCollision(i);
+                    if (collision.GetCollider() is ClimbableWall || collision.GetCollider() is CustomPhysicsBody)
+                    {
+                        climbable = true;
+                        break;
+                    }
                 }
             }
 
