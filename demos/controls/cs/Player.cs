@@ -258,11 +258,14 @@ public partial class LedgeVault : RefCounted
         if (IsAvailable())
         {
             var g = GoPoint();
+            
+            /*
             _player.PlayerAutoload.EmitSignal(
                 nameof(_player.PlayerAutoload.Interaction), 
                 g, 
                 new Callable(this, nameof(OnInteract))
-            );
+            );*/
+            PlayerAutoload.EmitInteraction(g, OnInteract);;
         }
 
         var scale = _rayGroup.Scale;
@@ -362,15 +365,13 @@ public class HandleInteraction
     public Sprite2D _sprite;
     private const float InteractCutoff = 300;
 
-    public struct InteractableInfo
-    {
-        public Vector2 Position;
-        public Callable OnInteract;
-    }
 
-    public void OnInteractable(Vector2 position, Callable onInteract)
+
+    //public void OnInteractable(Vector2 position, Action<Player> onInteract)
+    public void OnInteractable(object? sender, InteractableInfo info)
     {
-        _interactables.Add(new InteractableInfo { Position = position, OnInteract = onInteract });
+        //_interactables.Add(new InteractableInfo { Position = position, OnInteract = onInteract });
+        _interactables.Add(info);
     }
 
     public HandleInteraction(Player playerParent)
@@ -385,7 +386,8 @@ public class HandleInteraction
         // Assuming Signals is a singleton/autoload with an 'Interaction' signal
         //Signals.Interaction.Connect(new Callable(this, nameof(OnInteractable)));
 
-       _player.PlayerAutoload.Interaction += OnInteractable;
+       //_player.PlayerAutoload.Interaction += OnInteractable;
+       PlayerAutoload.Interaction += OnInteractable;
     }
 
     public void Process(Player player)
@@ -437,9 +439,9 @@ public class HandleInteraction
         }
     }
 
-    private void Interact(Callable onInteract)
+    private void Interact(Action<Player> onInteract)
     {
-        onInteract.Call(_player);
+        onInteract(_player);
     }
 }
 

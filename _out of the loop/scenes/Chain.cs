@@ -10,7 +10,11 @@ public partial class Chain : Node2D
 
 	[Export] private Node2D target;
 	[Export] private int number;
+
+	private ReversableBody endBall;
 	
+	private Vector2 _startPos {get => startBall.GlobalPosition;}
+	private Vector2 _endPos {get => endBall.GlobalPosition;}
 	public override void _Ready()
 	{
 		Vector2 startPos = startBall.GlobalPosition;
@@ -35,6 +39,7 @@ public partial class Chain : Node2D
 			currentBall = currentBall.Duplicate() as ReversableBody;
 			currentBall.GlobalPosition += singleMove;
 			AddChild(currentBall);
+			endBall = currentBall;
 			
 			currentConstraint.Body2 = currentBall;
 			currentConstraint.On = true;
@@ -46,6 +51,11 @@ public partial class Chain : Node2D
 			
 			
 		}
+	}
+
+	public override void _Process(double delta)
+	{
+		//Geometry2D.GetClosestPointToSegment()
 	}
 
 	public void Unfix()
