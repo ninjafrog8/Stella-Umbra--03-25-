@@ -28,6 +28,6 @@ public partial class Level1 : Node
 
 	public void Defer()
 	{
-		ColorComponent.ChangeColor(new ColorComponent.ColorChangeArgs(EnvironmentColor, true));
+		ColorComponent.ChangeColor(new ColorComponent.ColorChangeArgs(EnvironmentColor, true, 0.0f));
 	}
 }

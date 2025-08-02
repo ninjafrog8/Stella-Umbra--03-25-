@@ -19,7 +19,7 @@
 [node name="Test" type="Node2D"]
 
 [node name="Player" parent="." instance=ExtResource("1_b0pfc")]
-position = Vector2(-15, -38)
+position = Vector2(-587, -214)
 
 [node name="Recording" type="Node" parent="Player"]
 script = ExtResource("2_oj2o3")

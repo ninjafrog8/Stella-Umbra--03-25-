@@ -367,9 +367,7 @@ public class HandleInteraction
     public List<InteractableInfo> _interactables = new();
     public Sprite2D _sprite;
     private const float InteractCutoff = 100;
-
-
-
+    
     //public void OnInteractable(Vector2 position, Action<Player> onInteract)
     public void OnInteractable(object? sender, InteractableInfo info)
     {
@@ -433,9 +431,31 @@ public class HandleInteraction
         _interactables.Clear();
     }
 
+    private Tween scaleTween;
+    private bool targetDisplay = false;
+    private Vector2 visibleScale = new Vector2(1, 1);
+    private Vector2 invisibleScale = new Vector2(0, 0);
+
     private void ProcessSprite(bool display, Vector2? pos = null)
     {
-        _sprite.Visible = display;
+        //_sprite.Visible = display;
+
+        if (targetDisplay != display)
+        {
+            targetDisplay = display;
+            
+            if (scaleTween != null && scaleTween.IsRunning())
+                scaleTween.Kill();
+            
+            scaleTween = _player.GetTree().CreateTween();
+            scaleTween.TweenProperty(_sprite, "scale", display ? visibleScale : invisibleScale, 0.2)
+                .SetTrans(Tween.TransitionType.Quad)
+                .SetEase(Tween.EaseType.Out);
+        }
+        
+        _sprite.Visible = display || (scaleTween != null && scaleTween.IsRunning());
+        
+        
         if (display && pos.HasValue)
         {
             _sprite.GlobalPosition = pos.Value;

@@ -6,9 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="5f997d22-8256-49ed-9acd-1adae8ebd337" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/color/ColorComponent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/color/ColorComponent.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/detection/Level1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/detection/Level1.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/looptest.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/looptest.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/Chain.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/Chain.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/chain.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/chain.tscn" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/controls/cs/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/cs/Player.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demos/controls/player/player.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/player/player.tscn" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -399,19 +400,6 @@
           <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
           <option name="timeStamp" value="3" />
         </breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/_out of the loop/Recordings/ColorRecording.cs</url>
-          <line>16</line>
-          <properties documentPath="C:\Users\tomas\OneDrive\Desktop\Other stuff\Coding\Godot Projects\Stella Umbra\stella-umbra-(03-25)\_out of the loop\Recordings\ColorRecording.cs" containingFunctionPresentation="Method '_Ready'">
-            <startOffsets>
-              <option value="298" />
-            </startOffsets>
-            <endOffsets>
-              <option value="335" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="7" />
-        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
     <pin-to-top-manager>

@@ -6,7 +6,7 @@ public partial class ColorComponent : Node
 	public Color currentColor;
 	[Export] public bool syncGlobal = true;
 	
-	public record ColorChangeArgs(Color Color, bool IsGlobal);
+	public record ColorChangeArgs(Color Color, bool IsGlobal, float Duration = 0.5f);
 	public static event EventHandler<ColorChangeArgs> ColorChanged;
 	public CanvasItem Target;
 
@@ -23,7 +23,7 @@ public partial class ColorComponent : Node
 	{
 		if (syncGlobal && args.IsGlobal)
 		{
-			Set(args.Color);
+			Set(args.Color, args.Duration);
 			if (OnTargetChange != null) OnTargetChange();
 		};
 		/*
@@ -39,10 +39,16 @@ public partial class ColorComponent : Node
 		EnvironmentColor = newColor;*/
 	}
 	
-	public void Set(Color color) 
+	public void Set(Color color, float duration = 0.5f) 
 	{
 		currentColor = color;
-		Target.Modulate = color;
+		
+		var tween = GetTree().CreateTween();
+		tween.TweenProperty(Target, "modulate", color, duration)
+			.SetTrans(Tween.TransitionType.Sine)
+			.SetEase(Tween.EaseType.Out);
+
+		//Target.Modulate = color;
 	}	
 
 	public static void ChangeColor(ColorChangeArgs args)
