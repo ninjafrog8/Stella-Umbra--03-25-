@@ -47,4 +47,9 @@ public partial class Chain : Node2D
 			
 		}
 	}
+
+	public void Unfix()
+	{
+		GetNode<StaticBody2D>("Fix").QueueFree();
+	}
 }
