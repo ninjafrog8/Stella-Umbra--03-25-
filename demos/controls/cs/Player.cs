@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 
 public partial class Player : CharacterBody2D
 {
+    public static Player RealPlayer;
+    
     private HandleMovement _handleMovement;
     private LedgeVault _ledgeVault;
     private HandleInteraction _handleInteraction;
@@ -22,6 +24,7 @@ public partial class Player : CharacterBody2D
         
         if (!Real) return;
         
+        RealPlayer = this;
         AnimationPlayer a = GetNode<AnimationPlayer>("Pointer/AnimationPlayer");
         a.Play("pointer");
         
@@ -363,7 +366,7 @@ public class HandleInteraction
     public Player _player;
     public List<InteractableInfo> _interactables = new();
     public Sprite2D _sprite;
-    private const float InteractCutoff = 300;
+    private const float InteractCutoff = 100;
 
 
 

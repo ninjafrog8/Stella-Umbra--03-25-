@@ -4,6 +4,8 @@ using System.Linq;
 
 public partial class Chain : Node2D
 {
+	private bool hasPlayer = false;
+	
 	[Export] private Line2D line;
 	[Export] private ReversableBody startBall;
 	[Export] private DistanceConstraint constraint;
@@ -12,6 +14,8 @@ public partial class Chain : Node2D
 	[Export] private int number;
 
 	private ReversableBody endBall;
+	
+	private ReversableBody[] _points;
 	
 	private Vector2 _startPos {get => startBall.GlobalPosition;}
 	private Vector2 _endPos {get => endBall.GlobalPosition;}
@@ -28,7 +32,7 @@ public partial class Chain : Node2D
 		
 		DistanceConstraint currentConstraint = constraint.Duplicate() as DistanceConstraint;
 		currentConstraint.Body1 = currentBall;
-		//line.Points = [];
+		_points = new[] {startBall};
 
 		for (int i = 0; i <= number; i++)
 		{
@@ -39,6 +43,7 @@ public partial class Chain : Node2D
 			currentBall = currentBall.Duplicate() as ReversableBody;
 			currentBall.GlobalPosition += singleMove;
 			AddChild(currentBall);
+			_points = _points.Append(currentBall).ToArray();
 			endBall = currentBall;
 			
 			currentConstraint.Body2 = currentBall;
@@ -55,7 +60,47 @@ public partial class Chain : Node2D
 
 	public override void _Process(double delta)
 	{
-		//Geometry2D.GetClosestPointToSegment()
+		Player p = Player.RealPlayer;
+		
+		Vector2 playerPos = p.GlobalPosition + Vector2.Up * 20;
+		Vector2 pos = ClosestInLine(playerPos);
+		
+		if (hasPlayer)
+		{
+			float newX = float.Lerp(p.GlobalPosition.X, pos.X, 0.5f);
+			Vector2 newPos = new Vector2(newX, p.GlobalPosition.Y);
+			p.GlobalPosition = newPos;
+			
+			if (Input.IsActionJustPressed("jump"))
+			{
+				hasPlayer = false;
+			}
+			return;
+		}
+
+		float yPos = pos.Y;
+		if ((yPos > _startPos.Y && yPos < _endPos.Y) || (yPos > _endPos.Y && yPos < _startPos.Y))
+
+		PlayerAutoload.EmitInteraction(pos, player =>
+		{
+			hasPlayer = true;
+		});
+	}
+
+	private Vector2 ClosestInLine(Vector2 to)
+	{
+		Vector2[] points = _points.Select(p => p.GlobalPosition).ToArray();
+		
+		//if (Player.RealPlayer.GlobalPosition.DistanceSquaredTo())
+		
+
+		points = points.OrderBy((v =>
+		{
+			return v.DistanceSquaredTo(to);
+		})).ToArray();
+		
+		Vector2 pos = Geometry2D.GetClosestPointToSegment(to, points[0], points[1]);
+		return pos;
 	}
 
 	public void Unfix()
