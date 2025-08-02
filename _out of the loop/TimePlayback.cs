@@ -2,7 +2,7 @@ using Godot;
 using System;
 using System.Linq;
 
-public partial class TimePlayback : Node
+public partial class TimePlaybackDEPRICATED : Node
 {
 	private Timer Timer;
 	
@@ -27,6 +27,7 @@ public partial class TimePlayback : Node
 		foreach (BaseRecording recording in TimeRecords)
 		{
 			recording.Update(delta);
+			GD.Print(recording.Name, "recording");
 		}
 	}
 }

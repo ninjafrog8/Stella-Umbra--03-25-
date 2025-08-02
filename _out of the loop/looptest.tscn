@@ -1,8 +1,9 @@
-[gd_scene load_steps=15 format=4 uid="uid://5sa8l7f7apxs"]
+[gd_scene load_steps=16 format=4 uid="uid://5sa8l7f7apxs"]
 
 [ext_resource type="PackedScene" uid="uid://b4aethifayxrp" path="res://demos/controls/player/player.tscn" id="1_b0pfc"]
 [ext_resource type="Script" uid="uid://drst88py4j8kt" path="res://_out of the loop/SnapshotRecording.cs" id="2_oj2o3"]
 [ext_resource type="PackedScene" uid="uid://6l386un0hc6v" path="res://_out of the loop/color/colorcomponent.tscn" id="3_gv131"]
+[ext_resource type="Script" uid="uid://c4lk27cdnanfd" path="res://_out of the loop/Recordings/ColorRecording.cs" id="4_pw5oa"]
 [ext_resource type="TileSet" uid="uid://3yn15f7bcvfn" path="res://_out of the loop/tileset.tres" id="5_3est2"]
 [ext_resource type="Texture2D" uid="uid://jb3dqm2aino0" path="res://_out of the loop/scenes/signs/awsd.png" id="5_gv131"]
 [ext_resource type="Texture2D" uid="uid://dddkvhto2ctpg" path="res://_out of the loop/scenes/signs/nobubble.png" id="5_l00y1"]
@@ -27,6 +28,10 @@ ExportSyncGlobal = true
 
 [node name="ColorComponent" parent="Player" instance=ExtResource("3_gv131")]
 
+[node name="ColorRecording" type="Node" parent="Player/ColorComponent"]
+script = ExtResource("4_pw5oa")
+ExportSyncGlobal = true
+
 [node name="Camera2D" type="Camera2D" parent="Player"]
 offset = Vector2(0, -100)
 zoom = Vector2(3.5, 3.5)
@@ -50,6 +55,10 @@ tile_map_data = PackedByteArray("AADs/+r/AAAAAAEAAADs/+v/AAAAAAEAAADs/+z/AAAAAAE
 tile_set = ExtResource("5_3est2")
 
 [node name="ColorComponent" parent="EnvironmentColor" instance=ExtResource("3_gv131")]
+
+[node name="ColorRecording" type="Node" parent="EnvironmentColor/ColorComponent"]
+script = ExtResource("4_pw5oa")
+ExportSyncGlobal = true
 
 [node name="Sign" type="Sprite2D" parent="EnvironmentColor"]
 z_index = -3

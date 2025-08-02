@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="SlugSegmentResource" load_steps=2 format=3 uid="uid://bu50iaqmapykn"]
-
-[ext_resource type="Script" uid="uid://dfqgqyglqsfyv" path="res://demos/controls/entity/slug/segments/slug_segments_resource.gd" id="1_u4qrw"]
-
-[resource]
-script = ExtResource("1_u4qrw")
-segment_sizes = Array[float]([8.0, 12.0, 14.0, 15.0, 16.0, 15.0, 13.0, 8.0, 4.0])
-overlap = 1.0
-metadata/_custom_type_script = "uid://dfqgqyglqsfyv"

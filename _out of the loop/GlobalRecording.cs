@@ -9,9 +9,9 @@ public partial class GlobalRecording : Recording<Node2D>
 {
 	public BaseRecording[] RegisteredRecordings = [];
 	
+	/*public Color startColor;
+	public Color currentColor;*/
 	
-	public Color startColor;
-	public Color currentColor;
 	public override void _Ready()
 	{
 		BaseRecording.RegisterRecording += (object? _, BaseRecording sender) =>
@@ -19,23 +19,22 @@ public partial class GlobalRecording : Recording<Node2D>
 			RegisteredRecordings = RegisteredRecordings.Append(sender).ToArray();
 		};
 
-		// use color component??
+		/* use color component??
 		ColorComponent.ColorChanged += (object? _, ColorComponent.ColorChangeArgs args) =>
 		{
 			if (args.IsGlobal) currentColor = args.Color;
-		};
+		};*/
 	}
 
 
 	public override void Record()
 	{
-		startColor = currentColor;
+		//startColor = currentColor;
 		foreach (BaseRecording recording in SyncedRecordings()) recording.Record();
 	}
 
 	public override void Reverse()
 	{
-		// get end color??
 		foreach (BaseRecording recording in SyncedRecordings())
 		{
 			recording.Reverse();
@@ -44,7 +43,7 @@ public partial class GlobalRecording : Recording<Node2D>
 
 	public override void Playback()
 	{
-		ColorComponent.ChangeColor(new ColorComponent.ColorChangeArgs(startColor, true));
+		//ColorComponent.ChangeColor(new ColorComponent.ColorChangeArgs(startColor, true));
 		
 		foreach (BaseRecording recording in SyncedRecordings())
 		{

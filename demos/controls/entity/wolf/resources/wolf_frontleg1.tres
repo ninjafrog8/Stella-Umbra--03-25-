@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="EntityResource" load_steps=2 format=3 uid="uid://cr6dq7h8fgwa"]
-
-[ext_resource type="Script" uid="uid://c85t03qjbt5jc" path="res://demos/controls/entity/entity_resource.gd" id="1_0m6qy"]
-
-[resource]
-script = ExtResource("1_0m6qy")
-max_health = 10.0
-name = "WolfFrontleg1"
-metadata/_custom_type_script = "uid://c85t03qjbt5jc"

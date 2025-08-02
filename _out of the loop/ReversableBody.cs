@@ -7,7 +7,7 @@ public partial class ReversableBody : CustomPhysicsBody
 	public bool Rev = false;
 	
 	public PhysicsBodyRecording Recording;
-	public TimePlayback TimePlayback;
+	//public TimePlayback TimePlayback;
 
 	public record BodySnapshot(Transform2D Transform, Vector2 PosBuffer, Vector2?[] ConstraintAdjustments)
 	{
@@ -27,9 +27,7 @@ public partial class ReversableBody : CustomPhysicsBody
 	{
 		base._Ready();
 		
-		TimePlayback = GetNode<TimePlayback>("/root/TimePlayback");
-		
-		Record();
+		//TimePlayback = GetNode<TimePlayback>("/root/TimePlayback");
 	}
 
 	public override void Process(float deltaTime)
@@ -42,7 +40,7 @@ public partial class ReversableBody : CustomPhysicsBody
 	{
 		Recording = new PhysicsBodyRecording();
 		AddChild(Recording);
-		TimePlayback.EmitSignal(nameof(TimePlayback.RecordAdd), Recording);
+		//TimePlayback.EmitSignal(nameof(TimePlayback.RecordAdd), Recording);
 	}
 
 	public void SetInverse(bool inverse)

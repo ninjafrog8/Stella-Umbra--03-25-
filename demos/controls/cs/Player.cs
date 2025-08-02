@@ -33,13 +33,6 @@ public partial class Player : CharacterBody2D
         _handleMovement = new HandleMovement(this);
         _ledgeVault = new LedgeVault(this);
         _handleInteraction = new HandleInteraction(this);
-        
-        _recording = GetNode<SnapshotRecording>("Recording");
-
-        
-        // Assuming TimePlayback is an autoload/singleton with a 'RecordAdd' signal.
-        // You might need to adjust how you get it and emit the signal.
-        GetTree().Root.GetNode("TimePlayback").EmitSignal("RecordAdd", _recording);
 
         this.AddToGroup("player");
     }

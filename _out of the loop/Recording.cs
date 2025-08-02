@@ -94,6 +94,8 @@ public partial class Recording<T> : BaseRecording, IRecording<T> where T : Node
 	{
 		BaseRecording.Register(this);;
 	}
+	
+	public override void _Process(double delta) => Update(delta);
 	public override void Update(double delta)
 	{
 		switch (State)
@@ -139,8 +141,8 @@ public partial class Recording<T> : BaseRecording, IRecording<T> where T : Node
 	public override void OnLoop(Action action)
 	{
 		Timer.WaitTime = SnapshotTime;
-		Timer.Start();
 		Timer.OneShot = false;
+		Timer.Start();
 		if (action != null) Timer.Timeout += action;
 	}
 }
