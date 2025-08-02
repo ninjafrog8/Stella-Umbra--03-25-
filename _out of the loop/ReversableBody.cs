@@ -27,6 +27,8 @@ public partial class ReversableBody : CustomPhysicsBody
 	{
 		base._Ready();
 		
+		Record();
+		
 		//TimePlayback = GetNode<TimePlayback>("/root/TimePlayback");
 	}
 

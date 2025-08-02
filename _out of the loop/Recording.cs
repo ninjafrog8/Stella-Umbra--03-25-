@@ -67,7 +67,7 @@ public abstract partial class BaseRecording : Node
 
 public partial class Recording<T> : BaseRecording, IRecording<T> where T : Node
 {
-	[Export] public bool ExportSyncGlobal = false;
+	[Export] public bool ExportSyncGlobal = true;
 	
 	public override bool SyncGlobal
 	{

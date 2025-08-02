@@ -33,6 +33,8 @@ public partial class Chain : Node2D
 	[Export] private Node2D target;
 	[Export] private int number;
 
+	private StaticBody2D pivot;
+
 	private ReversableBody endBall;
 	
 	private ReversableBody[] _points;
@@ -41,6 +43,8 @@ public partial class Chain : Node2D
 	private Vector2 _endPos {get => endBall.GlobalPosition;}
 	public override void _Ready()
 	{
+		pivot = GetNode<StaticBody2D>("Fix");
+		
 		Vector2 startPos = startBall.GlobalPosition;
 		
 		Vector2 entire = target.GlobalPosition - startPos;
@@ -128,6 +132,11 @@ public partial class Chain : Node2D
 
 	public void Unfix()
 	{
-		GetNode<StaticBody2D>("Fix").QueueFree();
+		pivot.SetCollisionLayerValue(24, false);
+
+		GetTree().CreateTimer(0.5).Timeout += () =>
+		{
+			pivot.SetCollisionLayerValue(24, true);
+		};
 	}
 }
