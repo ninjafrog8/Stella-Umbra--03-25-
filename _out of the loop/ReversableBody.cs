@@ -5,6 +5,7 @@ using System.Linq;
 public partial class ReversableBody : CustomPhysicsBody
 {
 	public bool Rev = false;
+	
 	public PhysicsBodyRecording Recording;
 	public TimePlayback TimePlayback;
 
@@ -34,7 +35,7 @@ public partial class ReversableBody : CustomPhysicsBody
 	public override void Process(float deltaTime)
 	{
 		Vector2 acceleration = CalculateAcceleration();
-		ConcisePhysicsStep(Rev ? -deltaTime: deltaTime, acceleration);
+		ConcisePhysicsStep(Rev ? -deltaTime : deltaTime, acceleration);
 	}
 	public override float GetBouncyness() => (Rev ? (1.0f / Bouncyness) : Bouncyness);
 	public void Record()

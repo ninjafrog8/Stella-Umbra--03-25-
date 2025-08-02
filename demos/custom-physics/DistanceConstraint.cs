@@ -83,7 +83,7 @@ public partial class DistanceConstraint : Node2D
         // Update the line's points every frame to connect the bodies
         if (_line != null && _childrenBodies != null && _childrenBodies.All(b => IsInstanceValid(b)))
         {
-            _line.Points = _childrenBodies.Select(b => b.GlobalPosition).ToArray();
+            _line.Points = _childrenBodies.Select(b => b.GlobalPosition - _line.GlobalPosition).ToArray();
         }
     }
 }

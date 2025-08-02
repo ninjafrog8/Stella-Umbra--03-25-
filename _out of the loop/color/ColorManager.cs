@@ -17,7 +17,13 @@ public partial class ColorManager : Node
 		}
 		
 		ColorComponent.ColorChanged += Set;
-		
+
+		new Callable(this, nameof(Defer)).CallDeferred();
+	}
+	
+	public void Defer() 
+	{
 		ColorComponent.ChangeColor(EnvironmentColor);
+		
 	}
 }	

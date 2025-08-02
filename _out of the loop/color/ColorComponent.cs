@@ -31,7 +31,11 @@ public partial class ColorComponent : Node
 		EnvironmentColor = newColor;
 	}
 	
-	public void Set(Color color) => Parent.Modulate = color;
+	public void Set(Color color) 
+	{
+		currentColor = color;
+		Parent.Modulate = color;
+	}	
 
 	public static void ChangeColor(Color newColor)
 	{

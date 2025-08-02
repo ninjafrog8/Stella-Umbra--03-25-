@@ -249,7 +249,6 @@ public partial class LedgeVault : RefCounted
         // The lambda is converted to an Action.
         if (IsAvailable())
         {
-            GD.Print("available");
             var g = GoPoint();
             _player.PlayerAutoload.EmitSignal(
                 nameof(_player.PlayerAutoload.Interaction), 
