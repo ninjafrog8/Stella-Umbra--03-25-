@@ -16,12 +16,15 @@ public partial class ColorRecording: Recording<ColorComponent>
 		base._Ready();
 		Target.OnTargetChange = ColorChanged;
 		
-		
 	}
 
 	public void ColorChanged()
 	{
-		if (State == States.Record) Timeline[SnapshotTime] = Target.currentColor;
+		
+		if (State == States.Record)
+		{
+			Timeline[SnapshotTime] = Target.currentColor;
+		};
 	}
 	
 	public override void Record()
@@ -45,14 +48,14 @@ public partial class ColorRecording: Recording<ColorComponent>
 		Color? newCol = null;
 		foreach (var (time, color) in Timeline)
 		{
-			if (ElapsedTime() >= time)
+			double current = ElapsedTime();
+			if (current >= time)
 			{
 				if (_lastChange < time)
 				{
 					_lastChange = time;
 					newCol = color;
 				}
-				else break;
 			}
 		}
 		if (newCol.HasValue) Target.Set(newCol.Value);

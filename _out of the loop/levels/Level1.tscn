@@ -30,7 +30,7 @@ script = ExtResource("3_cj4ra")
 
 [node name="ColorComponent" parent="Player" instance=ExtResource("4_qx5ib")]
 
-[node name="ColorRecording" type="Node" parent="Player/ColorComponent"]
+[node name="PlayerColorRecording" type="Node" parent="Player/ColorComponent"]
 script = ExtResource("5_jdegx")
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
@@ -57,7 +57,7 @@ tile_set = ExtResource("6_x5cy1")
 
 [node name="ColorComponent" parent="EnvironmentColor" instance=ExtResource("4_qx5ib")]
 
-[node name="ColorRecording" type="Node" parent="EnvironmentColor/ColorComponent"]
+[node name="EnvironmentColorRecording" type="Node" parent="EnvironmentColor/ColorComponent"]
 script = ExtResource("5_jdegx")
 
 [node name="Chain" parent="EnvironmentColor" node_paths=PackedStringArray("target") instance=ExtResource("10_nml5v")]
