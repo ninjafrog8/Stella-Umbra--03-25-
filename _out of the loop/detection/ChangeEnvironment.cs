@@ -7,7 +7,7 @@ public partial class ChangeEnvironment : PlayerDetector
 
 	public override void SelfOnDetectPlayer()
 	{
-		ColorComponent.ChangeColor(ChangeTo);
+		ColorComponent.ChangeColor(new ColorComponent.ColorChangeArgs(ChangeTo, true));
 	}
 }
 

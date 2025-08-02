@@ -3,23 +3,29 @@ using System;
 
 public partial class ColorComponent : Node
 {
-	[Export] public Color currentColor = Color.FromString("#0070e5", Colors.White);
-	public Color EnvironmentColor;
+	public Color currentColor;
+	[Export] public bool syncGlobal = true;
 	
-	public static event EventHandler<Color> ColorChanged;
+	public record ColorChangeArgs(Color Color, bool IsGlobal);
+	public static event EventHandler<ColorChangeArgs> ColorChanged;
 	public CanvasItem Parent;
+
+	public Action OnParentChange = null;
 
 	public override void _Ready()
 	{
 		Parent = GetParent<CanvasItem>();
 		
 		ColorComponent.ColorChanged += OnColorChanged;
-		Set(currentColor);
 	}
 
-	public void OnColorChanged(object? _, Color newColor)
+	public void OnColorChanged(object? _, ColorChangeArgs args)
 	{
-		Set(newColor);
+		if (syncGlobal && args.IsGlobal)
+		{
+			Set(args.Color);
+			if (OnParentChange != null) OnParentChange();
+		};
 		/*
 		Color lastEnvironmentColor = EnvironmentColor;
 		if (currentColor == lastEnvironmentColor)
@@ -39,8 +45,8 @@ public partial class ColorComponent : Node
 		Parent.Modulate = color;
 	}	
 
-	public static void ChangeColor(Color newColor)
+	public static void ChangeColor(ColorChangeArgs args)
 	{
-		ColorChanged?.Invoke(null, newColor);
+		ColorChanged?.Invoke(null, args);
 	}
 }

@@ -26,7 +26,6 @@ script = ExtResource("2_oj2o3")
 ExportSyncGlobal = true
 
 [node name="ColorComponent" parent="Player" instance=ExtResource("3_gv131")]
-currentColor = Color(0.530405, 0.439301, 0.365501, 1)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 offset = Vector2(0, -100)
@@ -51,7 +50,6 @@ tile_map_data = PackedByteArray("AADs/+r/AAAAAAEAAADs/+v/AAAAAAEAAADs/+z/AAAAAAE
 tile_set = ExtResource("5_3est2")
 
 [node name="ColorComponent" parent="EnvironmentColor" instance=ExtResource("3_gv131")]
-currentColor = Color(0.539915, 0.355968, 0.726009, 1)
 
 [node name="Sign" type="Sprite2D" parent="EnvironmentColor"]
 z_index = -3

@@ -20,7 +20,12 @@ public partial class Player : CharacterBody2D
 
     public override void _Ready()
     {
+        GetNode<Sprite2D>("Pointer").Visible = Real;
+        
         if (!Real) return;
+        
+        AnimationPlayer a = GetNode<AnimationPlayer>("Pointer/AnimationPlayer");
+        a.Play("pointer");
         
         RopeClimb = GetNode<Area2D>("RopeClimb");
         PlayerAutoload = GetNode<PlayerAutoload>("/root/PlayerAutoload");

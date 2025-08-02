@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://b4aethifayxrp"]
+[gd_scene load_steps=13 format=3 uid="uid://b4aethifayxrp"]
 
 [ext_resource type="Script" uid="uid://bd24cyjgamwv1" path="res://demos/controls/cs/Player.cs" id="1_vxh8r"]
 [ext_resource type="Script" uid="uid://cii080v66ev3w" path="res://demos/controls/cs/LedgeRaycast.cs" id="2_vxh8r"]
@@ -6,12 +6,52 @@
 [ext_resource type="Texture2D" uid="uid://bvbtgo4m0qnh1" path="res://_out of the loop/scenes/signs/empty.png" id="4_qp4r2"]
 [ext_resource type="Texture2D" uid="uid://dtu4gpx5y4usx" path="res://assets/art/playersprite.png" id="4_vxh8r"]
 [ext_resource type="Texture2D" uid="uid://4bwi86q4rgnd" path="res://_out of the loop/scenes/signs/interact.png" id="5_qp4r2"]
+[ext_resource type="Texture2D" uid="uid://bdjvf66g2338e" path="res://assets/art/playerpointer.png" id="7_gel7c"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f6l6u"]
 radius = 7.5
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qp4r2"]
 size = Vector2(15, 20)
+
+[sub_resource type="Animation" id="Animation_gel7c"]
+resource_name = "pointer"
+length = 0.5
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_u4poa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wqrgq"]
+_data = {
+&"RESET": SubResource("Animation_u4poa"),
+&"pointer": SubResource("Animation_gel7c")
+}
 
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
 z_index = 1
@@ -66,3 +106,14 @@ collision_mask = 64
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RopeClimb"]
 position = Vector2(0, -15)
 shape = SubResource("RectangleShape2D_qp4r2")
+
+[node name="Pointer" type="Sprite2D" parent="."]
+texture = ExtResource("7_gel7c")
+offset = Vector2(0, -25)
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Pointer"]
+libraries = {
+&"": SubResource("AnimationLibrary_wqrgq")
+}
+speed_scale = 0.4

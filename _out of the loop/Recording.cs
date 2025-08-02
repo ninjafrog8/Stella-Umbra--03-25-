@@ -6,7 +6,7 @@ public enum States {
 	Idle, Record, Play, Reverse
 }
 
-public interface IRecording<T> where T : Node2D
+public interface IRecording<T> where T : Node
 {
 	public T Target { get; set; }
 }
@@ -17,7 +17,7 @@ public abstract partial class BaseRecording : Node
 	public static event EventHandler<BaseRecording> RegisterRecording;
 
 	public static void Register(BaseRecording sender) => RegisterRecording?.Invoke(sender, sender);
-	public abstract Node2D TargetNode { get; }
+	public abstract Node TargetNode { get; }
 	public abstract bool SyncGlobal { get; set;  }
 	
 	/// <summary>
@@ -63,7 +63,7 @@ public abstract partial class BaseRecording : Node
 }
 
 
-public partial class Recording<T> : BaseRecording, IRecording<T> where T : Node2D
+public partial class Recording<T> : BaseRecording, IRecording<T> where T : Node
 {
 	[Export] public bool ExportSyncGlobal = false;
 	
@@ -76,7 +76,7 @@ public partial class Recording<T> : BaseRecording, IRecording<T> where T : Node2
 	public States State = States.Idle;
 
 	public T Target { get; set; }
-	public override Node2D TargetNode => Target;
+	public override Node TargetNode => Target;
 	
 	public double SnapshotTime = 0;
 
@@ -141,6 +141,6 @@ public partial class Recording<T> : BaseRecording, IRecording<T> where T : Node2
 		Timer.WaitTime = SnapshotTime;
 		Timer.Start();
 		Timer.OneShot = false;
-		Timer.Timeout += action;
+		if (action != null) Timer.Timeout += action;
 	}
 }
