@@ -1,10 +1,18 @@
-[gd_resource type="ParticleProcessMaterial" load_steps=3 format=3 uid="uid://c28kclyg3wunu"]
+[gd_resource type="ParticleProcessMaterial" load_steps=5 format=3 uid="uid://c28kclyg3wunu"]
 
 [sub_resource type="Gradient" id="Gradient_sg6kd"]
-colors = PackedColorArray(0.277528, 0.277528, 0.277528, 1, 1, 1, 1, 1)
+offsets = PackedFloat32Array(0, 0.784574, 1)
+colors = PackedColorArray(0.277528, 0.277528, 0.277528, 1, 0.604178, 0.604178, 0.604178, 1, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_4e38q"]
 gradient = SubResource("Gradient_sg6kd")
+
+[sub_resource type="Curve" id="Curve_uie4l"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.182432, 1), 0.0, 0.0, 0, 0, Vector2(0.306306, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_42awa"]
+curve = SubResource("Curve_uie4l")
 
 [resource]
 particle_flag_disable_z = true
@@ -25,13 +33,15 @@ angular_velocity_max = -1.60933e-05
 orbit_velocity_min = 9.49949e-08
 orbit_velocity_max = 9.49949e-08
 gravity = Vector3(0, 0, 0)
-linear_accel_min = -150.0
+linear_accel_min = -100.0
 linear_accel_max = -100.0
 radial_accel_min = -200.0
-radial_accel_max = -200.0
+radial_accel_max = -20.0
 tangential_accel_min = -2.23517e-06
 tangential_accel_max = -2.23517e-06
-scale_min = 0.5
+scale_min = 0.0
+scale_max = 0.6
+scale_curve = SubResource("CurveTexture_42awa")
 scale_over_velocity_max = 1.0
 color_ramp = SubResource("GradientTexture1D_4e38q")
 hue_variation_min = -2.23517e-08

@@ -117,7 +117,7 @@ public class HandleMovement
             Disconnected = false;
             _coyoteTime.Activate(CoyoteTimeTimeout.Surface.Floor);
         }
-        else if (_player.IsOnWall())
+        else if (_player.IsOnWall()) // todo allow rope jump
         {
             _coyoteTime.Activate(CoyoteTimeTimeout.Surface.Wall);
         }
@@ -168,6 +168,8 @@ public class HandleMovement
         {
             ApplyGravity(delta);
         }
+        
+        Menu.INS.SetKeyAvailability("SPACE", _player.IsOnFloor() || _player.IsOnWall() || onRope);
 
         if (_coyoteTime.WasFloor() && _jumpBuffer.IsActive)
         {
@@ -201,6 +203,7 @@ public class HandleMovement
                 }
             }
 
+            Menu.INS.SetKeyAvailability("SW", climbable);
             if (climbable)
             {
                 _calculatedVelocity.Y = Mathf.Lerp(_calculatedVelocity.Y, direction.Y * JumpSpeed * 0.2f, delta * 60);
@@ -415,6 +418,7 @@ public class HandleInteraction
 
         float closestDistance = Mathf.Sqrt(minDistanceSq);
 
+        
         if (closestInteractable.HasValue && closestDistance < InteractCutoff)
         {
             ProcessSprite(true, closestInteractable.Value.Position);
@@ -438,6 +442,8 @@ public class HandleInteraction
 
     private void ProcessSprite(bool display, Vector2? pos = null)
     {
+        
+        Menu.INS.SetKeyAvailability("E", display);
         //_sprite.Visible = display;
 
         if (targetDisplay != display)

@@ -86,6 +86,15 @@ public partial class Chain : Node2D
 
 	public override void _Process(double delta)
 	{
+		Menu.INS.SetKeyAvailability("AD", !HasPlayer);
+		
+		GD.Print("remeeber this");
+		if (_startPos.DistanceSquaredTo(GlobalPosition) > 10)
+		{
+			HasPlayer = false;
+			return;
+		}
+		
 		Player p = Player.RealPlayer;
 		
 		Vector2 playerPos = p.GlobalPosition + Vector2.Up * 20;

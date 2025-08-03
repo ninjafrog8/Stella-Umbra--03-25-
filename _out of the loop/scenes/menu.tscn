@@ -6,26 +6,32 @@
 
 [node name="Menu" type="CanvasLayer"]
 process_mode = 3
-scale = Vector2(1.2, 1.2)
-transform = Transform2D(1.2, 0, 0, 1.2, 0, 0)
+scale = Vector2(1.75, 1.75)
+transform = Transform2D(1.75, 0, 0, 1.75, 0, 0)
 script = ExtResource("1_7j5ni")
 
 [node name="Pause" type="Sprite2D" parent="."]
 visible = false
-position = Vector2(720, 450)
-scale = Vector2(10, 10)
+position = Vector2(493.714, 308.571)
+scale = Vector2(5, 5)
 texture = ExtResource("2_4rch7")
 
-[node name="Control" type="Control" parent="."]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 3
-anchors_preset = 0
-offset_left = 7.5
-offset_top = 6.66667
-offset_right = 127.5
-offset_bottom = 56.6667
+[node name="Container" type="HBoxContainer" parent="."]
+modulate = Color(1, 1, 1, 0.964706)
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = -740.571
+offset_bottom = 50.0
+grow_horizontal = 2
+alignment = 1
 
-[node name="NinePatchRect" type="NinePatchRect" parent="Control"]
+[node name="AD" type="Control" parent="Container"]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Container/AD"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,34 +39,32 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_76ade")
-patch_margin_left = 6
-patch_margin_top = 6
-patch_margin_right = 6
-patch_margin_bottom = 6
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Control"]
+[node name="RichTextLabel" type="RichTextLabel" parent="Container/AD"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Move ASWD"
+text = "Move 'A','D'"
+fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Control2" type="Control" parent="."]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 3
-anchors_preset = 0
-offset_left = 350.5
-offset_top = 6.66667
-offset_right = 450.5
-offset_bottom = 56.6667
+[node name="SW" type="Control" parent="Container"]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
 
-[node name="NinePatchRect" type="NinePatchRect" parent="Control2"]
+[node name="NinePatchRect" type="NinePatchRect" parent="Container/SW"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,34 +72,32 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_76ade")
-patch_margin_left = 6
-patch_margin_top = 6
-patch_margin_right = 6
-patch_margin_bottom = 6
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Control2"]
+[node name="RichTextLabel" type="RichTextLabel" parent="Container/SW"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Interact E"
+text = "Climb 'S','W'"
+fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Control3" type="Control" parent="."]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 3
-anchors_preset = 0
-offset_left = 179.5
-offset_top = 6.66667
-offset_right = 299.5
-offset_bottom = 56.6667
+[node name="SPACE" type="Control" parent="Container"]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
 
-[node name="NinePatchRect" type="NinePatchRect" parent="Control3"]
+[node name="NinePatchRect" type="NinePatchRect" parent="Container/SPACE"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -103,14 +105,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_76ade")
-patch_margin_left = 6
-patch_margin_top = 6
-patch_margin_right = 6
-patch_margin_bottom = 6
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Control3"]
+[node name="RichTextLabel" type="RichTextLabel" parent="Container/SPACE"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -118,5 +120,72 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Jump SPACE"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="E" type="Control" parent="Container"]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Container/E"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_76ade")
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Container/E"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Interact 'E'"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ESC" type="Control" parent="Container"]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Container/ESC"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_76ade")
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Container/ESC"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Pause ESC"
+fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1

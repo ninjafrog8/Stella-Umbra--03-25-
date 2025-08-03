@@ -10,7 +10,7 @@ public partial class TimeSlip : PlayerDetector
 	{
 		Particles.Emitting = false;
 
-		PointLight2D l = Particles.GetNode<PointLight2D>("PointLight2D");
+		Node2D l = Particles.GetNode<Node2D>("Group");
 
 		GetTree().CreateTween().TweenProperty(l, "scale", Vector2.Zero, Particles.Lifetime)
 			.SetTrans(Tween.TransitionType.Expo)
