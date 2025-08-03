@@ -13,11 +13,16 @@ public partial class SnapshotRecording : Recording<Player>
 
 	public override void _Ready()
 	{
-		base._Ready();
-		if (Target.Real == false)
+		
+		Target = GetParent() as Player;
+	
+		if (Target.Real)
 		{
-			QueueFree();
+			base._Ready();
+			return;
 		}
+		QueueFree();
+
 	}
 
 	public override void OnRecordProcess(double delta)
@@ -50,6 +55,10 @@ public partial class SnapshotRecording : Recording<Player>
 	{
 		base.Reset();
 		Snapshots = [];
+		
+		SnapshotCursor = 0;
+		Projected.QueueFree();
+		Projected = null;
 	}
 	
 	public override void Playback()

@@ -6,11 +6,19 @@
   <component name="ChangeListManager">
     <list default="true" id="5f997d22-8256-49ed-9acd-1adae8ebd337" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stella Umbra (03-25).sln.DotSettings.user" beforeDir="false" afterPath="$PROJECT_DIR$/Stella Umbra (03-25).sln.DotSettings.user" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/GlobalRecording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/GlobalRecording.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/Recording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/Recording.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/SnapshotRecording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/SnapshotRecording.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/detection/Level1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/detection/Level1.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/detection/PlayerDetector.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/detection/PlayerDetector.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Intro.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Intro.tscn" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Level1.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Level1.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/Box.tscn" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/objects/Button.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/objects/Button.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/objects/Door.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/objects/Door.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Menu.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Menu.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/Chain.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/Chain.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/menu.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/menu.tscn" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/objects/Sensor.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/objects/Sensor.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/project.godot" beforeDir="false" afterPath="$PROJECT_DIR$/project.godot" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -68,10 +76,12 @@
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/4cff0a608e114644b749bd11413a95c6583e00/f7/f743e483/VariantUtils.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/3c92637ae2e83da0a63791071c41eae291d594156062866d8621b7ed7245c/CastHelpers.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/552146b312ae717b13537288c3aa1802e19f865/Chain_ScriptProperties.generated.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/9ef7fcc0a17ae82dc3bdd08c20e6b2f5c283ab99/Godot.NativeInterop.NativeFuncs.generated.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/c7102cd0ffb8973777e61b1942c3fffac7e14016a511d055c3adf73ff91748/ThrowHelper.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/e22bcf169adb524555a64f74392d7b4eba35ddbdb0126ae71bf1508fd2ce/Math.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/edc9f4e22ff1aba1c721eff3d96e4d7b64e739c/TimePlayback_ScriptSignals.generated.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/demos/custom-physics/CustomPhysicsBody.cs" root0="FORCE_HIGHLIGHTING" />

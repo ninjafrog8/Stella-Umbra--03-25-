@@ -88,7 +88,6 @@ public partial class Chain : Node2D
 	{
 		Menu.INS.SetKeyAvailability("AD", !HasPlayer);
 		
-		GD.Print("remeeber this");
 		if (_startPos.DistanceSquaredTo(GlobalPosition) > 10)
 		{
 			HasPlayer = false;
@@ -115,12 +114,10 @@ public partial class Chain : Node2D
 
 		float yPos = pos.Y;
 		if ((yPos > _startPos.Y && yPos < _endPos.Y) || (yPos > _endPos.Y && yPos < _startPos.Y))
-
-		PlayerAutoload.EmitInteraction(pos, player =>
 		{
-			
-			HasPlayer = true;
-		});
+
+			PlayerAutoload.EmitInteraction(pos, player => { HasPlayer = true; });
+		}
 	}
 
 	private Vector2 ClosestInLine(Vector2 to)
@@ -143,7 +140,7 @@ public partial class Chain : Node2D
 	{
 		pivot.SetCollisionLayerValue(24, false);
 
-		GetTree().CreateTimer(0.5).Timeout += () =>
+		GetTree().CreateTimer(2.0).Timeout += () =>
 		{
 			pivot.SetCollisionLayerValue(24, true);
 		};

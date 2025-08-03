@@ -48,6 +48,34 @@ public partial class Menu : CanvasLayer
 		{
 			Pause();
 		}
+
+		if (GetTree().Paused == false)
+		{
+			if (Input.IsActionPressed("reload") && Input.IsActionJustPressed("enter"))
+			{
+				GetTree().ReloadCurrentScene();
+				
+				/*
+				var tree = GetTree();
+				var currentScene = tree.CurrentScene;
+				var scenePath = currentScene.SceneFilePath;
+
+				// Load fresh PackedScene
+				var packedScene = ResourceLoader.Load<PackedScene>(scenePath);
+				var newScene = packedScene.Instantiate();
+
+				// Remove old scene
+				currentScene.QueueFree();
+
+				// Add new scene after a frame to ensure cleanup
+				tree.ProcessFrame += () => {
+					tree.Root.AddChild(newScene);
+					tree.CurrentScene = newScene;
+				};*/
+
+
+			}
+		}
 	}
 
 	public void SetKeyAvailability(string name, bool available)

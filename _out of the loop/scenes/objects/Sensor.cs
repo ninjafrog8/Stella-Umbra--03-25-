@@ -56,14 +56,12 @@ public partial class BaseSensor<T> : RayCast2D where T : Node
 	public virtual void OnEnter(T obj) 
 	{
 		SetDisplay(true);
-		GD.Print("object");
 		if (OnEnterDetect != null) OnEnterDetect(obj);
 	}
 
 	public virtual void OnExit(T obj)
 	{
 		SetDisplay(false);
-		GD.Print("object left");
 		if (OnExitDetect != null) OnExitDetect(obj);
 	}
 

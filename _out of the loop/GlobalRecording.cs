@@ -51,6 +51,14 @@ public partial class GlobalRecording : Recording<Node2D>
 		}
 	}
 
+	public void PerRecording(Action<BaseRecording> action)
+	{
+		foreach (BaseRecording recording in SyncedRecordings())
+		{
+			action(recording);
+		}
+	}
+
 	private BaseRecording[] SyncedRecordings() =>
 		RegisteredRecordings.Where
 		((recording => recording.SyncGlobal)).OrderByDescending

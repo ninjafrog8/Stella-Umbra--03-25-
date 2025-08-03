@@ -3,7 +3,7 @@ using System;
 using System.Linq;
 
 public enum States {
-	Idle, Record, Play, Reverse
+	Idle, Record, Play, Reverse, Pause
 }
 
 public interface IRecording<T> where T : Node
@@ -32,6 +32,9 @@ public abstract partial class BaseRecording : Node
 	/// </summary>
 	public abstract void Record();
 	
+	
+	public abstract void PlayOnce();
+	
 	/// <summary>
 	/// called once to end a recording
 	/// </summary>
@@ -40,7 +43,7 @@ public abstract partial class BaseRecording : Node
 	/// <summary>
 	/// called once to stop recording, but could be unpaused to continue
 	/// </summary>
-	public abstract void Pause();
+	public abstract void TogglePause();
 	
 	/// <summary>
 	/// removes recording data
@@ -62,6 +65,9 @@ public abstract partial class BaseRecording : Node
 	/// </summary>
 	/// <param name="action"></param>
 	public abstract void OnLoop(Action action);
+
+	public abstract void OnRecordProcess(double delta);
+	public abstract void OnPlayProcess(double delta);
 }
 
 
@@ -84,7 +90,7 @@ public partial class Recording<T> : BaseRecording, IRecording<T> where T : Node
 	
 	public double SnapshotTime = 0;
 
-	public Timer Timer = new(); 
+	public Timer Timer = new();
 	
 	public override void _Ready()
 	{
@@ -118,20 +124,35 @@ public partial class Recording<T> : BaseRecording, IRecording<T> where T : Node
 		}
 	}
 
-	public virtual void OnRecordProcess(double delta)
+	public override void OnRecordProcess(double delta)
 	{
 		SnapshotTime += delta;
 	}
 
-	public virtual void OnPlayProcess(double delta) {}
+	public override void OnPlayProcess(double delta) {}
 	
 	public override void Record() => State = States.Record;
 	
 	public override void EndRecording() {}
-	public override void Pause() => State = States.Idle; //todo pause state
+	public override void TogglePause()
+	{
+		if (State == States.Pause)
+		{
+			State = States.Play;
+			Timer.Paused = false;
+			return;
+		}
+		
+		State = States.Pause;
+		Timer.Paused = true;
+		
+	} //todo pause state
 
 	public override void Reset() {
 		SnapshotTime = 0;
+		State = States.Idle;
+		Timer.Stop();
+		
 	}
 	public override void Reverse()
 	{
@@ -141,11 +162,18 @@ public partial class Recording<T> : BaseRecording, IRecording<T> where T : Node
 	{
 		State = States.Play;
 	}
+
+	public override void PlayOnce()
+	{
+		Playback();
+		OnLoop(() => Reset());
+	}
 	
 	public override void OnLoop(Action action)
 	{
 		Timer.WaitTime = SnapshotTime;
 		Timer.OneShot = false;
+		Timer.Paused = false;
 		Timer.Start();
 		if (action != null) Timer.Timeout += action;
 	}
