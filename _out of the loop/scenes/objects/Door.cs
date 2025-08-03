@@ -8,7 +8,7 @@ public interface IComponent
 
 public partial class Door : AnimatableBody2D, IComponent
 {
-	Tween tween;
+	Tween tween = null;
 	
 	bool isActivated = false;
 	[Export] public Node2D NewPos;
@@ -16,7 +16,7 @@ public partial class Door : AnimatableBody2D, IComponent
 
 	public override void _Ready()
 	{
-		tween = CreateTween();
+
 	}
 	public void Activate()
 	{
@@ -24,9 +24,11 @@ public partial class Door : AnimatableBody2D, IComponent
 		
 		Vector2 targetPos = isActivated ? NewPos.GlobalPosition : startPos;
 		
-		tween.Kill();
-		tween.TweenProperty(this, "globalPosition", targetPos, 0.5f)
-			.SetTrans(Tween.TransitionType.Elastic) 
+		if (tween != null) tween.Kill();
+		tween = CreateTween();
+		
+		tween.TweenProperty(this, "global_position", targetPos, 3.0f)
+			.SetTrans(Tween.TransitionType.Circ) 
 			.SetEase(Tween.EaseType.In);
 	}
 }

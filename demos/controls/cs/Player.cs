@@ -214,6 +214,11 @@ public class HandleMovement
                 _calculatedVelocity.Y = Mathf.Min(_calculatedVelocity.Y * 0.7f, 100);
             }
         }
+        else
+        {
+            Menu.INS.SetKeyAvailability("SW", false);
+        }
+        
 
         if (_coyoteTime.WasWall() && _jumpBuffer.IsActive)
         {
