@@ -14,6 +14,8 @@ public partial class Button : Node2D
 		PlayerAutoload.EmitInteraction(GlobalPosition, player =>
 		{
 			Comp.Activate();
+			
+			if (Anim != null) Anim.Play("Anim");
 		});
 	}
 }

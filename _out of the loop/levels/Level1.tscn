@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://43g6g6o5maxu"]
+[gd_scene load_steps=21 format=4 uid="uid://43g6g6o5maxu"]
 
 [ext_resource type="PackedScene" uid="uid://calucpa1dg65r" path="res://_out of the loop/scenes/menu.tscn" id="1_6q8w7"]
 [ext_resource type="PackedScene" uid="uid://b4aethifayxrp" path="res://demos/controls/player/player.tscn" id="2_54h83"]
@@ -6,58 +6,20 @@
 [ext_resource type="PackedScene" uid="uid://6l386un0hc6v" path="res://_out of the loop/color/colorcomponent.tscn" id="4_qx5ib"]
 [ext_resource type="Script" uid="uid://c4lk27cdnanfd" path="res://_out of the loop/Recordings/ColorRecording.cs" id="5_jdegx"]
 [ext_resource type="TileSet" uid="uid://3yn15f7bcvfn" path="res://_out of the loop/tileset.tres" id="6_x5cy1"]
+[ext_resource type="PackedScene" uid="uid://ya2euxc68hyv" path="res://_out of the loop/scenes/objects/button.tscn" id="8_cj4ra"]
+[ext_resource type="PackedScene" uid="uid://dhn5qdqidl4mi" path="res://_out of the loop/scenes/objects/door.tscn" id="9_qx5ib"]
 [ext_resource type="PackedScene" uid="uid://432a2ef00lcv" path="res://_out of the loop/scenes/chain.tscn" id="10_nml5v"]
+[ext_resource type="PackedScene" uid="uid://b6pj0lwai5lpc" path="res://_out of the loop/scenes/objects/Box.tscn" id="11_qx5ib"]
 [ext_resource type="Script" uid="uid://bm5vdbr0u52tx" path="res://_out of the loop/detection/Level1.cs" id="11_rg7gv"]
 [ext_resource type="Script" uid="uid://bjqvm63gxt7hq" path="res://_out of the loop/detection/ChangeEnvironment.cs" id="12_31sd7"]
+[ext_resource type="Texture2D" uid="uid://j8h8ar8reum5" path="res://assets/art/tileset.png" id="12_jdegx"]
+[ext_resource type="Script" uid="uid://t6vuvr73uu04" path="res://_out of the loop/scenes/objects/Sensor.cs" id="12_x5cy1"]
 [ext_resource type="Script" uid="uid://cme56c0od5eb" path="res://_out of the loop/detection/TimeSlip.cs" id="13_64djs"]
 [ext_resource type="Script" uid="uid://bxhne3jb76ddk" path="res://_out of the loop/detection/Checkpoint.cs" id="14_keuxc"]
 [ext_resource type="Script" uid="uid://b22uh8r5kvnc" path="res://_out of the loop/detection/PlayerDetector.cs" id="15_rwnag"]
 [ext_resource type="Script" uid="uid://btsw21oueg4p8" path="res://_out of the loop/GlobalRecording.cs" id="16_0qnbq"]
-[ext_resource type="Script" uid="uid://d2tn4aps7qgl6" path="res://_out of the loop/scenes/objects/Button.cs" id="16_54h83"]
 [ext_resource type="PackedScene" uid="uid://dy3ivj5sim03p" path="res://_out of the loop/scenes/particles.tscn" id="17_cj4ra"]
-[ext_resource type="Texture2D" uid="uid://dskcn1s8wk152" path="res://assets/art/lever.png" id="17_jdegx"]
-[ext_resource type="Script" uid="uid://dk1g24dwefinx" path="res://_out of the loop/scenes/objects/Door.cs" id="17_qx5ib"]
 [ext_resource type="Script" uid="uid://cnxqfnymnlb2p" path="res://_out of the loop/detection/NextLevel.cs" id="18_qx5ib"]
-
-[sub_resource type="Animation" id="Animation_x5cy1"]
-resource_name = "lever"
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.5, 0.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 1, 0]
-}
-
-[sub_resource type="Animation" id="Animation_m5p8c"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_telyb"]
-_data = {
-&"RESET": SubResource("Animation_m5p8c"),
-&"lever": SubResource("Animation_x5cy1")
-}
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jdegx"]
-size = Vector2(40, 160)
 
 [node name="Level1" type="Node2D"]
 process_mode = 1
@@ -102,12 +64,55 @@ tile_set = ExtResource("6_x5cy1")
 [node name="EnvironmentColorRecording" type="Node" parent="EnvironmentColor/ColorComponent"]
 script = ExtResource("5_jdegx")
 
-[node name="Chain" parent="EnvironmentColor" node_paths=PackedStringArray("target") instance=ExtResource("10_nml5v")]
+[node name="Objects" type="Node2D" parent="EnvironmentColor"]
+
+[node name="Chain" parent="EnvironmentColor/Objects" node_paths=PackedStringArray("target") instance=ExtResource("10_nml5v")]
 position = Vector2(174, -308)
 target = NodePath("Target")
 
-[node name="Target" type="Node2D" parent="EnvironmentColor/Chain"]
+[node name="Target" type="Node2D" parent="EnvironmentColor/Objects/Chain"]
 position = Vector2(-73, 244)
+
+[node name="Comp" type="Node2D" parent="EnvironmentColor/Objects"]
+
+[node name="Button" parent="EnvironmentColor/Objects/Comp" node_paths=PackedStringArray("Comp") instance=ExtResource("8_cj4ra")]
+position = Vector2(223, -61)
+Comp = NodePath("../Door")
+
+[node name="Door" parent="EnvironmentColor/Objects/Comp" node_paths=PackedStringArray("NewPos") instance=ExtResource("9_qx5ib")]
+position = Vector2(-58, -30)
+NewPos = NodePath("Target")
+
+[node name="Target" type="Node2D" parent="EnvironmentColor/Objects/Comp/Door"]
+position = Vector2(0, 132)
+
+[node name="Enter" type="Sprite2D" parent="EnvironmentColor/Objects/Comp"]
+visible = false
+z_index = -1
+position = Vector2(-58, 0)
+scale = Vector2(3, 1)
+texture = ExtResource("12_jdegx")
+hframes = 5
+vframes = 2
+frame = 5
+
+[node name="Box" parent="EnvironmentColor/Objects" instance=ExtResource("11_qx5ib")]
+position = Vector2(119, -21)
+
+[node name="BoxSensor" type="RayCast2D" parent="EnvironmentColor/Objects" node_paths=PackedStringArray("Line")]
+position = Vector2(79, -67)
+exclude_parent = false
+target_position = Vector2(0, 100)
+collision_mask = 7
+hit_from_inside = true
+script = ExtResource("12_x5cy1")
+Line = NodePath("Line2D")
+
+[node name="Line2D" type="Line2D" parent="EnvironmentColor/Objects/BoxSensor"]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 2.0
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Level1" type="Node" parent="." node_paths=PackedStringArray("Checkpoint", "Slip", "Chainfall", "GlobalRecording", "ChainThing")]
 script = ExtResource("11_rg7gv")
@@ -116,7 +121,7 @@ Slip = NodePath("Timeslip")
 Chainfall = NodePath("Chainfall")
 GlobalRecording = NodePath("GlobalRecording")
 EnvironmentColor = Color(0, 0.541176, 0.384314, 1)
-ChainThing = NodePath("../EnvironmentColor/Chain")
+ChainThing = NodePath("../EnvironmentColor/Objects/Chain")
 
 [node name="ChangeEnvironment" type="RayCast2D" parent="Level1"]
 position = Vector2(-189, -332)
@@ -156,31 +161,3 @@ script = ExtResource("18_qx5ib")
 
 [node name="GlobalRecording" type="Node" parent="Level1"]
 script = ExtResource("16_0qnbq")
-
-[node name="Comp" type="Node" parent="."]
-
-[node name="Button" type="Node2D" parent="Comp" node_paths=PackedStringArray("Comp")]
-position = Vector2(-31, -70)
-script = ExtResource("16_54h83")
-Comp = NodePath("../AnimatableBody2D")
-
-[node name="Sprite" type="Sprite2D" parent="Comp/Button"]
-position = Vector2(239, 14)
-texture = ExtResource("17_jdegx")
-hframes = 3
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Comp/Button"]
-libraries = {
-&"": SubResource("AnimationLibrary_telyb")
-}
-
-[node name="AnimatableBody2D" type="AnimatableBody2D" parent="Comp" node_paths=PackedStringArray("NewPos")]
-position = Vector2(-89, -44)
-script = ExtResource("17_qx5ib")
-NewPos = NodePath("Target")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Comp/AnimatableBody2D"]
-shape = SubResource("RectangleShape2D_jdegx")
-
-[node name="Target" type="Node2D" parent="Comp/AnimatableBody2D"]
-position = Vector2(0, 132)

@@ -7,10 +7,10 @@
     <list default="true" id="5f997d22-8256-49ed-9acd-1adae8ebd337" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Level1.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Level1.tscn" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/Box.tscn" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/objects/Button.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/objects/Button.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/objects/Door.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/objects/Door.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/objects/Sensor.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/objects/Sensor.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/cs/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/cs/Player.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

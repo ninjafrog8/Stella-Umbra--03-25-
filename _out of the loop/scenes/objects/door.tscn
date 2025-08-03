@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dhn5qdqidl4mi"]
+
+[ext_resource type="Script" uid="uid://dk1g24dwefinx" path="res://_out of the loop/scenes/objects/Door.cs" id="1_31ljd"]
+[ext_resource type="Texture2D" uid="uid://brkcrqrlvosm4" path="res://_out of the loop/scenes/door.png" id="2_31ljd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jdegx"]
+size = Vector2(40, 160)
+
+[node name="Door" type="AnimatableBody2D" node_paths=PackedStringArray("NewPos")]
+z_index = -1
+script = ExtResource("1_31ljd")
+NewPos = NodePath("")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jdegx")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_31ljd")

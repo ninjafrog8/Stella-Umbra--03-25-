@@ -16,7 +16,7 @@ public partial class Door : AnimatableBody2D, IComponent
 
 	public override void _Ready()
 	{
-
+		startPos = GlobalPosition;
 	}
 	public void Activate()
 	{
@@ -30,5 +30,20 @@ public partial class Door : AnimatableBody2D, IComponent
 		tween.TweenProperty(this, "global_position", targetPos, 3.0f)
 			.SetTrans(Tween.TransitionType.Circ) 
 			.SetEase(Tween.EaseType.In);
+	}
+}
+
+class TweenStuff
+{
+	public static Tween TweenOverride(Node owner, Tween tween, GodotObject obj, string property, Variant value, double d = 0.5f, Tween.TransitionType trans = Tween.TransitionType.Circ, Tween.EaseType ease = Tween.EaseType.In)
+	{
+		if (tween != null) tween.Kill();
+		tween = owner.CreateTween();
+		
+		tween.TweenProperty(obj, property, value, d)
+			.SetTrans(Tween.TransitionType.Circ) 
+			.SetEase(Tween.EaseType.In);
+
+		return tween;
 	}
 }
