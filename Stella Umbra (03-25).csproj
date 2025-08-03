@@ -6,6 +6,5 @@
   </PropertyGroup>
   <ItemGroup>
     <Folder Include="_out of the loop\color\" />
-    <Folder Include="_out of the loop\scenes\objects\" />
   </ItemGroup>
 </Project>
