@@ -2,7 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
-public record struct KeyTip(Control Node, bool available, PropertyTweener Tween = null);
+public record struct KeyTip(Control Node, bool available, Tween Tween = null);
 
 public partial class Menu : CanvasLayer
 {
@@ -60,17 +60,28 @@ public partial class Menu : CanvasLayer
 		{
 			Color targetColor = available ? Colors.White : new(1, 1, 1, 0.5f);
 			
-			/*if (c.Tween != null) c.Tween
-
-			else*/
+			if (c.Tween != null)
 			{
-				c.Tween = GetTree().CreateTween()
-					.TweenProperty(c.Node, "modulate", targetColor, 0.5f)
-					.SetTrans(Tween.TransitionType.Sine)
-					.SetEase(Tween.EaseType.Out);
-			}
+				c.Tween.Kill();
+			};
 			
-			c.available = available;
+			c.Tween = GetTree().CreateTween();
+
+			c.Tween
+				.SetParallel(true);
+
+			c.Tween
+				.TweenProperty(c.Node, "modulate", targetColor, 0.2f)
+				.SetTrans(Tween.TransitionType.Cubic)
+				.SetEase(Tween.EaseType.Out);
+			
+			/*
+			c.Tween
+				.TweenProperty(c.Node, "modulate", targetColor, 0.2f)
+				.SetTrans(Tween.TransitionType.Cubic)
+				.SetEase(Tween.EaseType.Out);*/
+			
+			Keys[name] = c with {available = available, Tween = c.Tween};
 		}
 		
 	}

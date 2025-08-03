@@ -6,18 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="5f997d22-8256-49ed-9acd-1adae8ebd337" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Stella Umbra (03-25).sln.DotSettings.user" beforeDir="false" afterPath="$PROJECT_DIR$/Stella Umbra (03-25).sln.DotSettings.user" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/detection/TimeSlip.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/detection/TimeSlip.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Level1.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Level1.tscn" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stella Umbra (03-25).csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Stella Umbra (03-25).csproj" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Menu.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Menu.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/Chain.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/Chain.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/menu.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/menu.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/particleprocess.tres" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/particleprocess.tres" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/particles.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/particles.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/art/ui/9 patch.aseprite" beforeDir="false" afterPath="$PROJECT_DIR$/assets/art/ui/9 patch.aseprite" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/art/ui/9 patch.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/art/ui/9 patch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/cs/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/cs/Player.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/controls/player/player.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/player/player.tscn" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/project.godot" beforeDir="false" afterPath="$PROJECT_DIR$/project.godot" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
