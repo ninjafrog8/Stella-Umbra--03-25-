@@ -5,18 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5f997d22-8256-49ed-9acd-1adae8ebd337" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/_out of the loop/levels/Level1Real.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Stella Umbra (03-25).sln.DotSettings.user" beforeDir="false" afterPath="$PROJECT_DIR$/Stella Umbra (03-25).sln.DotSettings.user" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/GlobalRecording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/GlobalRecording.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/Recordings/ColorRecording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/Recordings/ColorRecording.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/SnapshotRecording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/SnapshotRecording.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/ReversableBody.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/ReversableBody.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/color/ColorComponent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/color/ColorComponent.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Menu.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Menu.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/Chain.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/Chain.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Intro.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Intro.tscn" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Level1.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Level1.tscn" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/objects/Door.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/objects/Door.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/objects/door.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/objects/door.tscn" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demos/controls/cs/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/cs/Player.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/custom-physics/CustomPhysicsBody.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/custom-physics/CustomPhysicsBody.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demos/custom-physics/DistanceConstraint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/custom-physics/DistanceConstraint.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/export_presets.cfg" beforeDir="false" afterPath="$PROJECT_DIR$/export_presets.cfg" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -208,6 +207,7 @@
       <workItem from="1753870363184" duration="15753000" />
       <workItem from="1753968627920" duration="4858000" />
       <workItem from="1753975333091" duration="15812000" />
+      <workItem from="1754234943361" duration="3209000" />
     </task>
     <task id="LOCAL-00001" summary="added water mechanics, velocity-based movement, and utility methods for matrix and pixel processing">
       <option name="closed" value="true" />
@@ -426,29 +426,16 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/_out of the loop/color/ColorComponent.cs</url>
-          <line>37</line>
+          <line>45</line>
           <properties documentPath="C:\Users\tomas\OneDrive\Desktop\Other stuff\Coding\Godot Projects\Stella Umbra\stella-umbra-(03-25)\_out of the loop\color\ColorComponent.cs" containingFunctionPresentation="Method 'OnColorChanged'">
             <startOffsets>
-              <option value="852" />
+              <option value="1034" />
             </startOffsets>
             <endOffsets>
-              <option value="883" />
+              <option value="1035" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="18" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/_out of the loop/Recordings/ColorRecording.cs</url>
-          <line>62</line>
-          <properties documentPath="C:\Users\tomas\OneDrive\Desktop\Other stuff\Coding\Godot Projects\Stella Umbra\stella-umbra-(03-25)\_out of the loop\Recordings\ColorRecording.cs" containingFunctionPresentation="Method 'OnPlayProcess'">
-            <startOffsets>
-              <option value="1002" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1027" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="19" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

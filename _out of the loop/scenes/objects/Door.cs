@@ -27,9 +27,15 @@ public partial class Door : AnimatableBody2D, IComponent
 		if (tween != null) tween.Kill();
 		tween = CreateTween();
 		
-		tween.TweenProperty(this, "global_position", targetPos, 3.0f)
+		tween.TweenProperty(this, "global_position", targetPos, 1.0f)
 			.SetTrans(Tween.TransitionType.Circ) 
-			.SetEase(Tween.EaseType.In);
+			.SetEase(Tween.EaseType.Out);
+	}
+
+	public void Reset()
+	{
+		isActivated = false;
+		GlobalPosition = startPos;
 	}
 }
 

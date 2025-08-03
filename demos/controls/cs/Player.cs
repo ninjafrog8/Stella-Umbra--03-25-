@@ -366,7 +366,7 @@ public static class PushRigidbody
         p.MaxSlides = 3;
         if (col is CustomPhysicsBody customPhysicsBody && p.IsOnFloor() && (normal.X > 0 == p.PlayerAutoload.InputDirection.X < 0))
         {
-            customPhysicsBody.ApplyForce(normal * -1000);
+            customPhysicsBody.ApplyForce(normal * -4000);
         }
         
     }

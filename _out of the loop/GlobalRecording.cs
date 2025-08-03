@@ -75,6 +75,6 @@ public partial class GlobalRecording : Recording<Node2D>
 	public override void _ExitTree()
 	{
 		base._ExitTree();
-		ColorComponent.ClearColorChangedSubscribers();
+		//ColorComponent.ClearColorChangedSubscribers();
 	}
 }	

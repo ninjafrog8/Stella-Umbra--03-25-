@@ -112,20 +112,29 @@ public partial class PhysicsBodyRecording : Recording<ReversableBody>
 	{
 		EndSnapshot = ReversableBody.BodySnapshot.From(Target);
 	}
-	
+
+	public bool resetEnd = true;
 	public override void Playback()
 	{
 		EndRecording();
 		State = States.Play;
 		Target.SetInverse(false);
 
-		Action loopStart = () => {
-			StartSnapshot.Apply(Target);
-		};
-		loopStart();
-			
-		OnLoop(loopStart);
+		if (resetEnd)
+		{
+			Action loopStart = () => { StartSnapshot.Apply(Target); };
+			loopStart();
+
+			OnLoop(loopStart);
+		}
 	}
+
+	public override void PlayOnce()
+	{
+		resetEnd = false;
+		base.PlayOnce();
+	}
+
 	public override void Reverse()
 	{
 		EndRecording();

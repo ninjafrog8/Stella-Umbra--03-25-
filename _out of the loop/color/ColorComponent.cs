@@ -8,17 +8,20 @@ public partial class ColorComponent : Node
 	[Export] public bool disconnect = false;
 	
 	public record ColorChangeArgs(Color Color, bool IsGlobal, float Duration = 0.5f);
-	private static EventHandler<ColorChangeArgs> _colorChanged;
+	
+	/*private static EventHandler<ColorChangeArgs> _colorChanged;
 	public static event EventHandler<ColorChangeArgs> ColorChanged
 	{
 		add => _colorChanged += value;
 		remove => _colorChanged -= value;
-	}
+	}*/
 
-	public static void ClearColorChangedSubscribers()
+	public static event EventHandler<ColorChangeArgs> ColorChanged;
+
+	/*public static void ClearColorChangedSubscribers()
 	{
 		_colorChanged = null; 
-	}
+	} */
 
 	public CanvasItem Target;
 
@@ -31,9 +34,14 @@ public partial class ColorComponent : Node
 		ColorComponent.ColorChanged += OnColorChanged;
 	}
 
+	public override void _ExitTree()
+	{
+		base._ExitTree();
+		ColorComponent.ColorChanged -= OnColorChanged;
+	}
+
 	public void OnColorChanged(object? _, ColorChangeArgs args)
 	{
-		GD.Print("recieved signal");
 		if (syncGlobal && args.IsGlobal)
 		{
 			Set(args.Color, args.Duration);
@@ -78,6 +86,6 @@ public partial class ColorComponent : Node
 
 	public static void ChangeColor(ColorChangeArgs args)
 	{
-		ColorComponent._colorChanged?.Invoke(null, args);
+		ColorComponent.ColorChanged?.Invoke(null, args);
 	}
 }

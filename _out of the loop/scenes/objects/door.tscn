@@ -6,10 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jdegx"]
 size = Vector2(40, 160)
 
-[node name="Door" type="AnimatableBody2D" node_paths=PackedStringArray("NewPos")]
+[node name="Door" type="AnimatableBody2D"]
 z_index = -1
 script = ExtResource("1_31ljd")
-NewPos = NodePath("")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_jdegx")

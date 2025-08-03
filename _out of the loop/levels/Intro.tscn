@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=4 uid="uid://7dah23gkgnu3"]
+[gd_scene load_steps=20 format=4 uid="uid://7dah23gkgnu3"]
 
 [ext_resource type="PackedScene" uid="uid://calucpa1dg65r" path="res://_out of the loop/scenes/menu.tscn" id="1_sgwx0"]
 [ext_resource type="PackedScene" uid="uid://b4aethifayxrp" path="res://demos/controls/player/player.tscn" id="2_pswjm"]
@@ -15,7 +15,8 @@
 [ext_resource type="Script" uid="uid://b22uh8r5kvnc" path="res://_out of the loop/detection/PlayerDetector.cs" id="13_2iyia"]
 [ext_resource type="Script" uid="uid://cnxqfnymnlb2p" path="res://_out of the loop/detection/NextLevel.cs" id="14_bnk7i"]
 [ext_resource type="Script" uid="uid://btsw21oueg4p8" path="res://_out of the loop/GlobalRecording.cs" id="15_0n1a6"]
-[ext_resource type="PackedScene" uid="uid://43g6g6o5maxu" path="res://_out of the loop/levels/Level1.tscn" id="15_pswjm"]
+[ext_resource type="PackedScene" uid="uid://dspxy4e7nkjt7" path="res://_out of the loop/levels/Level1 Real.tscn" id="15_asjul"]
+[ext_resource type="Texture2D" uid="uid://b2817fi0euhc5" path="res://assets/art/ui/9 patch.png" id="17_asjul"]
 
 [sub_resource type="Gradient" id="Gradient_pswjm"]
 colors = PackedColorArray(0.109804, 0.109804, 0.109804, 1, 0.368627, 0.368627, 0.368627, 1)
@@ -130,7 +131,7 @@ position = Vector2(122, -348)
 target_position = Vector2(100, 0)
 collision_mask = 128
 script = ExtResource("14_bnk7i")
-NextLevelScene = ExtResource("15_pswjm")
+NextLevelScene = ExtResource("15_asjul")
 
 [node name="EndAnim" type="RayCast2D" parent="Intro/NextLevel"]
 position = Vector2(0, 50)
@@ -146,3 +147,44 @@ script = ExtResource("13_2iyia")
 
 [node name="GlobalRecording" type="Node" parent="Intro"]
 script = ExtResource("15_0n1a6")
+
+[node name="E" type="Control" parent="Intro"]
+custom_minimum_size = Vector2(240, 100)
+layout_mode = 3
+anchors_preset = 0
+offset_left = -300.0
+offset_top = -204.0
+offset_right = -60.0
+offset_bottom = -104.0
+scale = Vector2(0.286, 0.286)
+size_flags_horizontal = 6
+size_flags_vertical = 4
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Intro/E"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("17_asjul")
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Intro/E"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -9.5
+offset_bottom = 9.5
+grow_horizontal = 2
+grow_vertical = 2
+text = " 'E' on the circle to interact (climb)w"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
