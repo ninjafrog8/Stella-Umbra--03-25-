@@ -8,17 +8,15 @@
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Stella Umbra (03-25).sln.DotSettings.user" beforeDir="false" afterPath="$PROJECT_DIR$/Stella Umbra (03-25).sln.DotSettings.user" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/GlobalRecording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/GlobalRecording.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/Recording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/Recording.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/Recordings/ColorRecording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/Recordings/ColorRecording.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/SnapshotRecording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/SnapshotRecording.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/detection/Level1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/detection/Level1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/detection/PlayerDetector.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/detection/PlayerDetector.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Intro.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Intro.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Level1.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Level1.tscn" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/color/ColorComponent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/color/ColorComponent.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Menu.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Menu.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/Chain.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/Chain.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/menu.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/menu.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/objects/Sensor.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/objects/Sensor.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/project.godot" beforeDir="false" afterPath="$PROJECT_DIR$/project.godot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/objects/Door.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/objects/Door.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/controls/cs/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/controls/cs/Player.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/custom-physics/CustomPhysicsBody.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/custom-physics/CustomPhysicsBody.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demos/custom-physics/DistanceConstraint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/demos/custom-physics/DistanceConstraint.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -78,6 +76,7 @@
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet.." root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/4cff0a608e114644b749bd11413a95c6583e00/f7/f743e483/VariantUtils.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/2854ce6d56c18d0d837d3a3ef9c4f2c7c77691fa3528c8394986ac7ce7719/StackFrameIterator.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/3c92637ae2e83da0a63791071c41eae291d594156062866d8621b7ed7245c/CastHelpers.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/552146b312ae717b13537288c3aa1802e19f865/Chain_ScriptProperties.generated.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/9ef7fcc0a17ae82dc3bdd08c20e6b2f5c283ab99/Godot.NativeInterop.NativeFuncs.generated.cs" root0="FORCE_HIGHLIGHTING" />
@@ -412,6 +411,45 @@
           <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
           <option name="timeStamp" value="3" />
         </breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/_out of the loop/detection/ChangeEnvironment.cs</url>
+          <line>9</line>
+          <properties documentPath="C:\Users\tomas\OneDrive\Desktop\Other stuff\Coding\Godot Projects\Stella Umbra\stella-umbra-(03-25)\_out of the loop\detection\ChangeEnvironment.cs" containingFunctionPresentation="Method 'SelfOnDetectPlayer'">
+            <startOffsets>
+              <option value="191" />
+            </startOffsets>
+            <endOffsets>
+              <option value="270" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="17" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/_out of the loop/color/ColorComponent.cs</url>
+          <line>37</line>
+          <properties documentPath="C:\Users\tomas\OneDrive\Desktop\Other stuff\Coding\Godot Projects\Stella Umbra\stella-umbra-(03-25)\_out of the loop\color\ColorComponent.cs" containingFunctionPresentation="Method 'OnColorChanged'">
+            <startOffsets>
+              <option value="852" />
+            </startOffsets>
+            <endOffsets>
+              <option value="883" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="18" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/_out of the loop/Recordings/ColorRecording.cs</url>
+          <line>62</line>
+          <properties documentPath="C:\Users\tomas\OneDrive\Desktop\Other stuff\Coding\Godot Projects\Stella Umbra\stella-umbra-(03-25)\_out of the loop\Recordings\ColorRecording.cs" containingFunctionPresentation="Method 'OnPlayProcess'">
+            <startOffsets>
+              <option value="1002" />
+            </startOffsets>
+            <endOffsets>
+              <option value="1027" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="19" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
     <pin-to-top-manager>

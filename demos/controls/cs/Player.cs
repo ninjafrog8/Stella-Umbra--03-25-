@@ -21,8 +21,12 @@ public partial class Player : CharacterBody2D
     public override void _Ready()
     {
         GetNode<Sprite2D>("Pointer").Visible = Real;
-        
-        if (!Real) return;
+
+        if (!Real)
+        {
+            GetNode<Camera2D>("Camera2D").QueueFree();
+            return;
+        }
         
         RealPlayer = this;
         AnimationPlayer a = GetNode<AnimationPlayer>("Pointer/AnimationPlayer");

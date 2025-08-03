@@ -31,6 +31,12 @@ public partial class CustomPhysicsBody : CharacterBody2D
 
 		LastPos = GlobalPosition;
 	}
+	
+	public override void _ExitTree()
+	{
+		PhysicsManager.PhysicsObjectProcess -= Process;
+		PhysicsManager.EnforceConstraintProcess -= PhysicsConstraintStep;
+	}
 
 	public Vector2 CalculateAcceleration()
 	{

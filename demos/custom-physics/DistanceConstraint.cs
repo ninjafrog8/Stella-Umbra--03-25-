@@ -44,6 +44,11 @@ public partial class DistanceConstraint : Node2D
         }
     }
 
+    public override void _ExitTree()
+    {
+        _physicsManager.PhysicsConstraintProcess -= ProcessConstraint;
+    }
+
     public void ProcessConstraint(float delta)
     {
         if (!On || _childrenBodies == null)

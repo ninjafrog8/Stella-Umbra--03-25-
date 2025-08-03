@@ -63,4 +63,18 @@ public partial class GlobalRecording : Recording<Node2D>
 		RegisteredRecordings.Where
 		((recording => recording.SyncGlobal)).OrderByDescending
 			((recording => recording.Priority)).ToArray();
+	
+	private static EventHandler<ColorComponent.ColorChangeArgs> _colorChanged;
+
+	public static event EventHandler<ColorComponent.ColorChangeArgs> ColorChanged
+	{
+		add => _colorChanged += value;
+		remove => _colorChanged -= value;
+	}
+
+	public override void _ExitTree()
+	{
+		base._ExitTree();
+		ColorComponent.ClearColorChangedSubscribers();
+	}
 }	

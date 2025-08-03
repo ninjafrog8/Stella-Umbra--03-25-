@@ -74,7 +74,7 @@ public partial class SnapshotRecording : Recording<Player>
 			CComp.Target = Projected;
 			Projected.Real = false;
 		}
-		Target.GetTree().GetRoot().AddChild(Projected);
+		Target.GetParent().AddChild(Projected);
 
 	}
 	public override void Reverse()

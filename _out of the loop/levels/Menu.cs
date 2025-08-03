@@ -53,9 +53,14 @@ public partial class Menu : CanvasLayer
 		{
 			if (Input.IsActionPressed("reload") && Input.IsActionJustPressed("enter"))
 			{
-				GetTree().ReloadCurrentScene();
-				
 				/*
+				var currentScene = GetTree().CurrentScene;
+				var newScene = ResourceLoader.Load<PackedScene>(currentScene.SceneFilePath).Instantiate();
+
+				GetTree().Root.AddChild(newScene);
+				GetTree().CurrentScene = newScene;
+				currentScene.QueueFree();*/
+				
 				var tree = GetTree();
 				var currentScene = tree.CurrentScene;
 				var scenePath = currentScene.SceneFilePath;
@@ -68,14 +73,16 @@ public partial class Menu : CanvasLayer
 				currentScene.QueueFree();
 
 				// Add new scene after a frame to ensure cleanup
-				tree.ProcessFrame += () => {
-					tree.Root.AddChild(newScene);
-					tree.CurrentScene = newScene;
-				};*/
 
-
+				CallDeferred(nameof(DeferReload), tree, newScene);
 			}
 		}
+	}
+	
+	public void DeferReload(SceneTree tree, Node newScene)
+	{
+		tree.Root.AddChild(newScene);
+		tree.CurrentScene = newScene;
 	}
 
 	public void SetKeyAvailability(string name, bool available)

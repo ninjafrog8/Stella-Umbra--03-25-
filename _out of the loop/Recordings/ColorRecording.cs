@@ -58,7 +58,10 @@ public partial class ColorRecording: Recording<ColorComponent>
 				}
 			}
 		}
-		if (newCol.HasValue) Target.Set(newCol.Value);
+		if (newCol.HasValue)
+		{
+			Target.Set(newCol.Value);
+		};
 	}
 	
 	private double ElapsedTime() => SnapshotTime - Timer.TimeLeft;

@@ -140,7 +140,7 @@ public partial class Chain : Node2D
 	{
 		pivot.SetCollisionLayerValue(24, false);
 
-		GetTree().CreateTimer(2.0).Timeout += () =>
+		GetTree().CreateTimer(0.5).Timeout += () =>
 		{
 			pivot.SetCollisionLayerValue(24, true);
 		};

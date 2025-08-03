@@ -41,8 +41,8 @@ class TweenStuff
 		tween = owner.CreateTween();
 		
 		tween.TweenProperty(obj, property, value, d)
-			.SetTrans(Tween.TransitionType.Circ) 
-			.SetEase(Tween.EaseType.In);
+			.SetTrans(trans) 
+			.SetEase(ease);
 
 		return tween;
 	}
