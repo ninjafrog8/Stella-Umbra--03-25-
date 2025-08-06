@@ -120,11 +120,11 @@ public partial class PhysicsBodyRecording : Recording<ReversableBody>
 		State = States.Play;
 		Target.SetInverse(false);
 
+		Action loopStart = () => { StartSnapshot.Apply(Target); };
+		loopStart();
+
 		if (resetEnd)
 		{
-			Action loopStart = () => { StartSnapshot.Apply(Target); };
-			loopStart();
-
 			OnLoop(loopStart);
 		}
 	}

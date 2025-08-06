@@ -18,8 +18,8 @@
 [ext_resource type="Script" uid="uid://bxhne3jb76ddk" path="res://_out of the loop/detection/Checkpoint.cs" id="12_lqgsk"]
 [ext_resource type="Script" uid="uid://b22uh8r5kvnc" path="res://_out of the loop/detection/PlayerDetector.cs" id="13_aq2n1"]
 [ext_resource type="Script" uid="uid://cnxqfnymnlb2p" path="res://_out of the loop/detection/NextLevel.cs" id="14_0toxw"]
-[ext_resource type="PackedScene" uid="uid://43g6g6o5maxu" path="res://_out of the loop/levels/Level1.tscn" id="15_oepu1"]
 [ext_resource type="Script" uid="uid://btsw21oueg4p8" path="res://_out of the loop/GlobalRecording.cs" id="16_k6n46"]
+[ext_resource type="PackedScene" uid="uid://63n8r46jre2t" path="res://_out of the loop/levels/Level2.tscn" id="19_il7s6"]
 
 [sub_resource type="Gradient" id="Gradient_pswjm"]
 colors = PackedColorArray(0.109804, 0.109804, 0.109804, 1, 0.368627, 0.368627, 0.368627, 1)
@@ -108,6 +108,7 @@ position = Vector2(0, 132)
 position = Vector2(-193, -272)
 
 [node name="BoxSensor" type="RayCast2D" parent="EnvironmentColor/Objects" node_paths=PackedStringArray("Line")]
+visible = false
 position = Vector2(-395, -228)
 exclude_parent = false
 target_position = Vector2(0, 100)
@@ -168,7 +169,7 @@ position = Vector2(122, -348)
 target_position = Vector2(100, 0)
 collision_mask = 128
 script = ExtResource("14_0toxw")
-NextLevelScene = ExtResource("15_oepu1")
+NextLevelScene = ExtResource("19_il7s6")
 
 [node name="EndAnim" type="RayCast2D" parent="Level 1/NextLevel"]
 position = Vector2(0, 50)

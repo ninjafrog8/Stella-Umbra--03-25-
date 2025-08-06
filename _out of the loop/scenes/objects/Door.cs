@@ -34,6 +34,8 @@ public partial class Door : AnimatableBody2D, IComponent
 
 	public void Reset()
 	{
+		tween.Kill();
+		tween = null;
 		isActivated = false;
 		GlobalPosition = startPos;
 	}
