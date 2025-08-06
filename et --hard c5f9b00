@@ -1,0 +1,193 @@
+[33ma0e314c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mOut-of-the-Loop-GMTK-2025[m[33m)[m HEAD@{0}: checkout: moving from 12b533ca8697dddb7ad00f4cac43f75d41a9b9e4 to Out-of-the-Loop-GMTK-2025
+[33m12b533c[m HEAD@{1}: checkout: moving from Out-of-the-Loop-GMTK-2025 to 12b533ca8697dddb7ad00f4cac43f75d41a9b9e4
+[33ma0e314c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mOut-of-the-Loop-GMTK-2025[m[33m)[m HEAD@{2}: commit: resave
+[33m12b533c[m HEAD@{3}: reset: moving to 12b533ca8697dddb7ad00f4cac43f75d41a9b9e4
+[33mc5f9b00[m HEAD@{4}: commit: another save idk
+[33m63b5941[m HEAD@{5}: commit: save again
+[33mb258450[m HEAD@{6}: commit: save again
+[33ma823369[m HEAD@{7}: commit: save
+[33m058dd12[m HEAD@{8}: commit: working on components and lasers
+[33m4d96296[m HEAD@{9}: commit: button / door stuff
+[33m963cf59[m HEAD@{10}: commit: exporting / making components
+[33m63ac87d[m HEAD@{11}: commit: finishing up menu
+[33m37ae301[m HEAD@{12}: commit: menu / lights
+[33md30b731[m HEAD@{13}: commit: fixed color change
+[33mc2b421f[m HEAD@{14}: checkout: moving from 78f2802af12ee5b7c357bf3cc867dd1a90491b51 to Out-of-the-Loop-GMTK-2025
+[33m78f2802[m HEAD@{15}: checkout: moving from Out-of-the-Loop-GMTK-2025 to 78f2802af12ee5b7c357bf3cc867dd1a90491b51
+[33mc2b421f[m HEAD@{16}: commit: working on level1
+[33m78f2802[m HEAD@{17}: commit: particle/light stuff
+[33m2caa9e0[m HEAD@{18}: commit: working on intro scene
+[33m5523b33[m HEAD@{19}: commit: tweens
+[33m8a709ff[m HEAD@{20}: commit: potentially change chain
+[33m9eccb3f[m HEAD@{21}: commit: easier to climb the chain now
+[33m663b9aa[m HEAD@{22}: commit: action instead of callable
+[33m70cdc5f[m HEAD@{23}: commit: chain can be unfixed (untested)
+[33m88ce83e[m HEAD@{24}: commit: chain is fixed on better
+[33mad90e97[m HEAD@{25}: commit: color is correct for slips
+[33mfe3bcd8[m HEAD@{26}: commit: color recording playback, depricated some gd stuff
+[33m2fcd6ad[m HEAD@{27}: commit: colors / player loops / more
+[33mb7220e6[m HEAD@{28}: commit: player is looped correctly
+[33m976a250[m HEAD@{29}: commit: more chain stuff, now improving rays
+[33m46ca332[m HEAD@{30}: commit: made a chain
+[33m771718d[m HEAD@{31}: commit: improved raycast, added some signs
+[33m7fa5e98[m HEAD@{32}: commit: color components
+[33mba6c567[m HEAD@{33}: reset: moving to ba6c567d287bdfeb68280097830d2d83a1f8cae3
+[33m701e043[m HEAD@{34}: commit: color components
+[33mba6c567[m HEAD@{35}: commit: c# files working, beginnings of color component
+[33m08c5021[m HEAD@{36}: commit: created more c# files
+[33m12b533c[m HEAD@{37}: commit: box and sprite stuff
+[33mac72f4d[m HEAD@{38}: commit: i dont even know
+[33mec47def[m HEAD@{39}: commit: beginnings of collision response, however it is not working great
+[33md9b94ae[m HEAD@{40}: commit: body playback takes snapshots of physics data for more perfect replay
+[33m43f1821[m HEAD@{41}: commit: body playback
+[33ma523e22[m HEAD@{42}: commit: resised player and scenes, c# distance constraints
+[33m6887eae[m HEAD@{43}: reset: moving to HEAD
+[33m6887eae[m HEAD@{44}: commit: integrated `Recording` and `ReversableBody` functionality, added playback/reverse capabilities, and transitioned `Recording` to a `Node` implementation
+[33me3eef23[m HEAD@{45}: commit: timeplayback moved into cs
+[33m0e3d34a[m HEAD@{46}: commit (amend): deprecated GD `CustomPhysicsBody` class, `implemented C# variant, and time reversable variant
+[33mf9a8505[m[33m ([m[1;31morigin/Out-of-the-Loop-GMTK-2025[m[33m)[m HEAD@{47}: commit: deprecated GD `CustomPhysicsBody` class, `implemented C# variant, and time reversable variant
+[33m944d541[m HEAD@{48}: commit: experimenting with time playback
+[33m50a4e83[m[33m ([m[1;31morigin/falling-sand-(23-7-25)[m[33m, [m[1;32mfalling-sand-(23-7-25)[m[33m)[m HEAD@{49}: checkout: moving from falling-sand-(23-7-25) to Out-of-the-Loop-GMTK-2025
+[33m50a4e83[m[33m ([m[1;31morigin/falling-sand-(23-7-25)[m[33m, [m[1;32mfalling-sand-(23-7-25)[m[33m)[m HEAD@{50}: commit: i have no clue
+[33m35139ad[m HEAD@{51}: commit: refactored pixel and behavior logic into modular components, introduced `UpdateContext` for improved state handling, and streamlined material update dispatch mechanics
+[33m6f1d0f3[m HEAD@{52}: commit: refactored movement logic, added density-based displacement, and reorganized material properties for improved particle behavior and modularity
+[33m2f19ebf[m HEAD@{53}: commit: added some todos
+[33m9f89968[m HEAD@{54}: commit: randomised pixel colors!
+[33m7136a1d[m HEAD@{55}: commit: - reduced buggyness / lag, by alternating sand/water sideway checks rather than randomising for every pixel
+[33maaedd30[m HEAD@{56}: commit: improved gravity scaling and velocity limiting, added shuffled lateral movement for more natural flow
+[33m9154329[m HEAD@{57}: commit: adjusted water flow logic to use random lateral offsets
+[33ma424c88[m HEAD@{58}: commit: sand no longer moves along diagonal during fall, by checking for LastActive
+[33m8606197[m HEAD@{59}: commit: expanded simulation mechanics with brush tool, added `LastActive` state tracking, and improved material update logic
+[33mba429d6[m HEAD@{60}: commit: added water mechanics, velocity-based movement, and utility methods for matrix and pixel processing
+[33m2f4fd9a[m HEAD@{61}: commit: organised files
+[33m2192f11[m HEAD@{62}: commit: sand working,
+[33m3c93714[m HEAD@{63}: checkout: moving from c42f9d8287f36f583adf2551d2a04aee5c3690f8 to falling-sand-(23-7-25)
+[33mc42f9d8[m HEAD@{64}: checkout: moving from falling-sand-(23-7-25) to c42f9d8287f36f583adf2551d2a04aee5c3690f8
+[33m3c93714[m HEAD@{65}: commit: problems with c#, begun matrix object
+[33m46ce62c[m HEAD@{66}: reset: moving to 46ce62cf8fc5e23dce48d7e943261d1cc5b19375
+[33ma33372b[m HEAD@{67}: commit: trying to fix sdk
+[33m46ce62c[m HEAD@{68}: commit: moved to mono godot (for c#)
+[33m970b318[m HEAD@{69}: reset: moving to 970b3184e15f071f750903d4c360b0ac5366da65
+[33mfccf050[m HEAD@{70}: commit: moved to mono godot (for c#)
+[33m970b318[m HEAD@{71}: commit: trying out new materials
+[33mc42f9d8[m HEAD@{72}: commit: sand moved out of the way when touched by dynamic body
+[33m5258edd[m HEAD@{73}: commit: refactored, now both static and dynamic body bitmaps are used
+[33md57ab69[m HEAD@{74}: commit: global transform fully applied to shapes
+[33m106b5a0[m HEAD@{75}: reset: moving to 106b5a08faaa82ecc688d8c4b4a691c93b3e59a3
+[33md913f81[m HEAD@{76}: commit: global transform fully applied to shapes
+[33m106b5a0[m HEAD@{77}: commit: uses physicsserver2d to get collision bitmaps
+[33m1748aca[m HEAD@{78}: reset: moving to 1748acad78f61479280cab737887b2cfb5696655
+[33m6062f90[m HEAD@{79}: commit: uses physicsserver2d to get collision bitmaps
+[33m1748aca[m HEAD@{80}: commit: better water flow
+[33m934a6a7[m HEAD@{81}: commit: ground pixels are no longer processed
+[33md6d0c9f[m HEAD@{82}: commit: refactoring
+[33mdabb573[m HEAD@{83}: commit: uses bresenham line
+[33m32f1439[m HEAD@{84}: commit: slightly cleaner
+[33m04ba219[m HEAD@{85}: commit: finally functioning collisions with physics bodies,
+[33m8abdf4d[m HEAD@{86}: commit: bitmap working for detecting whether squares are solid/empty
+[33mddff5ef[m HEAD@{87}: commit: bitmap stuff beginning, can left/right click to place material
+[33m5122936[m HEAD@{88}: commit: using shaders
+[33m3df5336[m HEAD@{89}: commit: finally pixels divided into classes
+[33mfd76216[m HEAD@{90}: commit: refactor: replace grid-based pixel management with `Image`-based approach for improved efficiency and add `Sprite2D` integration
+[33mbc95fc2[m HEAD@{91}: reset: moving to bc95fc2e834441eec596142593b4e5375d3729a8
+[33m82028b3[m HEAD@{92}: revert: Revert "idont know"
+[33m28b2d63[m HEAD@{93}: checkout: moving from bc95fc2e834441eec596142593b4e5375d3729a8 to falling-sand-(23-7-25)
+[33mbc95fc2[m HEAD@{94}: checkout: moving from falling-sand-(23-7-25) to bc95fc2e834441eec596142593b4e5375d3729a8
+[33m28b2d63[m HEAD@{95}: commit: idont know
+[33mbc95fc2[m HEAD@{96}: checkout: moving from c56d2eeccef694f69601546832fa83f0e8351c54 to falling-sand-(23-7-25)
+[33mc56d2ee[m HEAD@{97}: checkout: moving from falling-sand-(23-7-25) to c56d2eeccef694f69601546832fa83f0e8351c54
+[33mbc95fc2[m HEAD@{98}: commit (amend): refactor: improve pixel state handling and introduce `PixelState` class for better encapsulation
+[33m5a3d541[m HEAD@{99}: commit: refactor: improve pixel state handling and introduce `PixelState` class for better encapsulation
+[33mc56d2ee[m HEAD@{100}: checkout: moving from master to falling-sand-(23-7-25)
+[33m5a4890e[m[33m ([m[1;32mmaster[m[33m)[m HEAD@{101}: reset: moving to HEAD
+[33m5a4890e[m[33m ([m[1;32mmaster[m[33m)[m HEAD@{102}: checkout: moving from falling-sand-(23-7-25) to master
+[33mc56d2ee[m HEAD@{103}: commit: pixels drawn to screen
+[33m5a4890e[m[33m ([m[1;32mmaster[m[33m)[m HEAD@{104}: checkout: moving from master to falling-sand-(23-7-25)
+[33m5a4890e[m[33m ([m[1;32mmaster[m[33m)[m HEAD@{105}: checkout: moving from ik-(22/07/25) to master
+[33m29a1519[m[33m ([m[1;32mik-(22/07/25)[m[33m)[m HEAD@{106}: commit: removed timer
+[33m44c31ab[m[33m ([m[1;31morigin/ik-(22/07/25)[m[33m)[m HEAD@{107}: commit: fabrik working
+[33m5a4890e[m[33m ([m[1;32mmaster[m[33m)[m HEAD@{108}: Branch: renamed refs/heads/ik to refs/heads/ik-(22/07/25)
+[33m5a4890e[m[33m ([m[1;32mmaster[m[33m)[m HEAD@{110}: checkout: moving from master to ik
+[33m5a4890e[m[33m ([m[1;32mmaster[m[33m)[m HEAD@{111}: commit: merging
+[33m1a6a344[m HEAD@{112}: commit (merge): Merge branch 'custom-physics'
+[33m8d56b2d[m[33m ([m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{113}: checkout: moving from custom-physics to master
+[33me1d0379[m[33m ([m[1;31morigin/custom-physics[m[33m, [m[1;32mcustom-physics-(21/07/25)[m[33m)[m HEAD@{114}: commit: recolor
+[33m19fdbe3[m HEAD@{115}: commit: godot texture
+[33m7ebd956[m HEAD@{116}: commit: get_points() refactor
+[33m13c8f4c[m HEAD@{117}: commit: - apply forces
+[33m4eb6555[m HEAD@{118}: commit: cleaned up code a bit more, should be better optimised
+[33mcbea560[m HEAD@{119}: commit: constraints applied 10 times per second
+[33mc76167d[m HEAD@{120}: commit: constraints applied to target point not starting point
+[33mbe68eab[m HEAD@{121}: commit: beginning of circle constraint, but is not working fully
+[33m52534eb[m HEAD@{122}: commit: distance constraints more stable with multiple
+[33mf68256a[m HEAD@{123}: commit: reorganisation / distance constraint beginning
+[33md79a0d0[m HEAD@{124}: commit: verlet working on bouncy ball
+[33m20178a1[m HEAD@{125}: commit: folders for new branch
+[33m96c9826[m HEAD@{126}: checkout: moving from master to custom-physics
+[33m8d56b2d[m[33m ([m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{127}: checkout: moving from custom-physics to master
+[33m3ba092b[m HEAD@{128}: reset: moving to HEAD
+[33m3ba092b[m HEAD@{129}: checkout: moving from master to custom-physics
+[33m8d56b2d[m[33m ([m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{130}: commit: target player for a little bit longer, locate state
+[33m364d239[m HEAD@{131}: commit: wolf can damage player
+[33mcdea729[m HEAD@{132}: commit: wolf hunting / sprites
+[33mf647695[m HEAD@{133}: commit: line of sight script
+[33m12fe660[m HEAD@{134}: commit: can override attack on the way back
+[33m9b157bb[m HEAD@{135}: commit: improved katana swing animations
+[33m34d5518[m HEAD@{136}: commit: state/wolf entity
+[33m1c7329d[m HEAD@{137}: commit: wolf enemy and state machine
+[33m1ea3bf6[m HEAD@{138}: commit: low quality defend action
+[33m9c0e4b5[m HEAD@{139}: commit: correct damage applied, depending on Katana.Attack
+[33m802c989[m HEAD@{140}: commit: katana know has Attack class, automatically calls attacks from list in order
+[33m84499e8[m HEAD@{141}: commit: beginnings of dash/dodge
+[33m64271a9[m HEAD@{142}: reset: moving to 64271a9307f74ce230bf9cfc45e82b9404402850
+[33mb3cb0e5[m HEAD@{143}: commit: beginnings of dash/dodge
+[33m64271a9[m HEAD@{144}: commit: slug entity, made up of segments, dies when percentage dealt
+[33m01b15c5[m HEAD@{145}: commit: entitites can be damaged twice now
+[33m86aac82[m HEAD@{146}: commit: improved animations
+[33m475312f[m HEAD@{147}: commit: version had changed for some reason?
+[33ma80a7d7[m HEAD@{148}: commit: stabs towards mouse
+[33mca7d923[m HEAD@{149}: reset: moving to ca7d923f36d0a6b6a4151947148cc8d438e4e116
+[33m27aa0b4[m HEAD@{150}: commit: stabs towards a direction
+[33mca7d923[m HEAD@{151}: commit: stab / swing anim, can kill dummy
+[33m662a485[m HEAD@{152}: commit: attacks / entities beginning
+[33m1413b7f[m HEAD@{153}: commit: inventory and pickup items named better
+[33m1c2554a[m HEAD@{154}: commit: items are held
+[33m80f2514[m HEAD@{155}: commit: some pixelation code
+[33m802060e[m HEAD@{156}: commit: changed movement a bit more again
+[33md9cbe3f[m HEAD@{157}: commit: slightly more powerful wall jump
+[33m611be0e[m HEAD@{158}: commit: added katana item
+[33mdd38cba[m HEAD@{159}: commit: improved running/walking
+[33mb619abd[m HEAD@{160}: commit: improved movement scripts
+[33m432d3fd[m HEAD@{161}: checkout: moving from edffecab1cf6f4379f779a38dc9869e60ebcfa08 to master
+[33medffeca[m HEAD@{162}: checkout: moving from master to edffecab1cf6f4379f779a38dc9869e60ebcfa08
+[33m432d3fd[m HEAD@{163}: commit: refactored movement
+[33medffeca[m HEAD@{164}: commit: interact icon shows up, reduced ledge bugginess
+[33mfc4c7f2[m HEAD@{165}: commit: item changes color when mouse is close
+[33meae948d[m HEAD@{166}: commit: item class interactable in world
+[33m67e0229[m HEAD@{167}: commit (amend): beginning to work on creating items
+[33m1a5a2cc[m HEAD@{168}: commit: beginning to work on creating items
+[33mf15c5dc[m HEAD@{169}: commit: can auto climb ledges now
+[33m9510aea[m HEAD@{170}: commit: climbable walls functional
+[33m330b651[m HEAD@{171}: commit (amend): basic movement script
+[33m6d6f266[m HEAD@{172}: commit (amend): basic movement script
+[33m78d6a61[m HEAD@{173}: commit: basic movement script
+[33mf4880d5[m HEAD@{174}: commit: player movement scene
+[33m88d7ff4[m HEAD@{175}: commit: Improved elastic string
+[33m65df181[m HEAD@{176}: reset: moving to 65df18123507008cb1b3eb1f5dbd848ba3badcd6
+[33m1ba81cb[m HEAD@{177}: commit: Improved elastic string
+[33m65df181[m HEAD@{178}: commit: Falling sand pixels functioning with sim chunks
+[33m24b8808[m HEAD@{179}: commit: Improved grouping of chunks for simulation
+[33m993b9a8[m HEAD@{180}: commit: Began making elastic string object
+[33mfa1f2be[m HEAD@{181}: commit: Began chunking simulated pixels and collision bodies
+[33m96c9826[m HEAD@{182}: commit: organised file structure
+[33m125722c[m HEAD@{183}: commit: Created some test scenes
+[33m3ba092b[m HEAD@{184}: commit: Cloned and installed two addons
+[33m56cc226[m HEAD@{185}: reset: moving to 56cc2260113081a6c5f770d5ab8cb71fa3dfbabb
+[33m1f53fb5[m HEAD@{186}: commit: Cloned and installed two addons
+[33m56cc226[m HEAD@{187}: reset: moving to 56cc2260113081a6c5f770d5ab8cb71fa3dfbabb
+[33ma6ce016[m HEAD@{188}: commit: Cloned and installed two addons
+[33m56cc226[m HEAD@{189}: reset: moving to 56cc2260113081a6c5f770d5ab8cb71fa3dfbabb
+[33m0ab9e25[m HEAD@{190}: commit: Cloned and installed two addons
+[33m56cc226[m HEAD@{191}: reset: moving to 56cc2260113081a6c5f770d5ab8cb71fa3dfbabb
+[33m8847329[m HEAD@{192}: commit: Cloned and installed two addons
+[33m56cc226[m HEAD@{193}: commit (initial): Initialised git on the project
