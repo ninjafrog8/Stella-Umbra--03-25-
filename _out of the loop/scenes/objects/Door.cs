@@ -34,8 +34,7 @@ public partial class Door : AnimatableBody2D, IComponent
 
 	public void Reset()
 	{
-		tween.Kill();
-		tween = null;
+		tween = TweenStuff.KillTween(tween);
 		isActivated = false;
 		GlobalPosition = startPos;
 	}
@@ -53,5 +52,11 @@ class TweenStuff
 			.SetEase(ease);
 
 		return tween;
+	}
+
+	public static Tween KillTween(Tween tween)
+	{
+		if (tween != null) tween.Kill();
+		return null;
 	}
 }
