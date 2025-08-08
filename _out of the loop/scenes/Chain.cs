@@ -96,7 +96,7 @@ public partial class Chain : Node2D
 		
 		Player p = Player.RealPlayer;
 		
-		Vector2 playerPos = p.GlobalPosition + Vector2.Up * 20;
+		Vector2 playerPos = p.GlobalPosition + Vector2.Up * 15;
 		Vector2 pos = ClosestInLine(playerPos);
 		
 		if (HasPlayer)
@@ -112,8 +112,10 @@ public partial class Chain : Node2D
 			return;
 		}
 
-		float yPos = pos.Y;
-		if ((yPos > _startPos.Y && yPos < _endPos.Y) || (yPos > _endPos.Y && yPos < _startPos.Y))
+		float yPos = playerPos.Y;
+		
+		const int diff = 16; // -309.5 <- -116.5 -> -116.51
+		if ((yPos > _startPos.Y - diff && yPos < _endPos.Y + diff) || (yPos > _endPos.Y - diff && yPos < _startPos.Y + diff))
 		{
 
 			PlayerAutoload.EmitInteraction(pos, player => { HasPlayer = true; });
