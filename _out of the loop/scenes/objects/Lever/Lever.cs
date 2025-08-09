@@ -1,7 +1,7 @@
 
 using Godot;
 
-public partial class Button : Node2D
+public partial class Lever : Node2D
 {
 	[Export] public AnimationPlayer Anim;
 	[Export] public Door Comp;

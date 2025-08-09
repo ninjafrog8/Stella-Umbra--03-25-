@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4ixlt0mhx52q"
-path="res://.godot/imported/space.png-ba0641d7a390a54c5bb64fbef17b6079.ctex"
+uid="uid://bvbtgo4m0qnh1"
+path="res://.godot/imported/empty.png-91d93f2af3fb795d24d5cdd1d8dd1c41.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://_out of the loop/scenes/signs/space.png"
-dest_files=["res://.godot/imported/space.png-ba0641d7a390a54c5bb64fbef17b6079.ctex"]
+source_file="res://_out of the loop/scenes/objects/signs/empty.png"
+dest_files=["res://.godot/imported/empty.png-91d93f2af3fb795d24d5cdd1d8dd1c41.ctex"]
 
 [params]
 

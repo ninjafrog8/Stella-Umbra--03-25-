@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jb3dqm2aino0"
-path="res://.godot/imported/awsd.png-4d7f31508849bd7e58de7d216910e66e.ctex"
+uid="uid://4bwi86q4rgnd"
+path="res://.godot/imported/interact.png-0176584946555d98dba57b5ca6751933.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://_out of the loop/scenes/signs/awsd.png"
-dest_files=["res://.godot/imported/awsd.png-4d7f31508849bd7e58de7d216910e66e.ctex"]
+source_file="res://_out of the loop/scenes/objects/signs/interact.png"
+dest_files=["res://.godot/imported/interact.png-0176584946555d98dba57b5ca6751933.ctex"]
 
 [params]
 

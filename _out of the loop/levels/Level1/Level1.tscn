@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dy3ivj5sim03p" path="res://_out of the loop/world/particles/particles.tscn" id="11_d53b4"]
 [ext_resource type="PackedScene" uid="uid://b6pj0lwai5lpc" path="res://_out of the loop/scenes/objects/Box/Box.tscn" id="11_n6vkb"]
 [ext_resource type="Script" uid="uid://t6vuvr73uu04" path="res://_out of the loop/scenes/objects/Sensor.cs" id="12_d1stb"]
-[ext_resource type="Script" uid="uid://eoat4t5q3bwg" path="res://_out of the loop/levels/Level1/Level1Real.cs" id="12_il7s6"]
+[ext_resource type="Script" uid="uid://eoat4t5q3bwg" path="res://_out of the loop/levels/Level1/Level1.cs" id="12_il7s6"]
 [ext_resource type="Script" uid="uid://bxhne3jb76ddk" path="res://_out of the loop/detection/Player/Variations/Checkpoint.cs" id="12_lqgsk"]
 [ext_resource type="Script" uid="uid://b22uh8r5kvnc" path="res://_out of the loop/detection/Player/PlayerDetector.cs" id="13_aq2n1"]
 [ext_resource type="Script" uid="uid://cnxqfnymnlb2p" path="res://_out of the loop/detection/Player/Variations/NextLevel.cs" id="14_0toxw"]
@@ -39,11 +39,14 @@ position = Vector2(48, -117)
 
 [node name="Recording" type="Node" parent="Player"]
 script = ExtResource("3_5uid6")
+ExportSyncGlobal = null
 
 [node name="ColorComponent" parent="Player" instance=ExtResource("4_pc4nb")]
+syncGlobal = null
 
 [node name="PlayerColorRecording" type="Node" parent="Player/ColorComponent"]
 script = ExtResource("5_il7s6")
+ExportSyncGlobal = null
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 offset = Vector2(0, -100)
@@ -69,9 +72,11 @@ tile_map_data = PackedByteArray("AADs/+r/AAABAAEAAADs/+v/AAABAAEAAADs/+z/AAABAAE
 tile_set = ExtResource("6_fytlm")
 
 [node name="ColorComponent" parent="EnvironmentColor" instance=ExtResource("4_pc4nb")]
+syncGlobal = null
 
 [node name="EnvironmentColorRecording" type="Node" parent="EnvironmentColor/ColorComponent"]
 script = ExtResource("5_il7s6")
+ExportSyncGlobal = null
 
 [node name="FadeOut" type="Sprite2D" parent="EnvironmentColor"]
 light_mask = 524288
@@ -107,6 +112,7 @@ position = Vector2(0, 132)
 [node name="Box" parent="EnvironmentColor/Objects" instance=ExtResource("11_n6vkb")]
 position = Vector2(-65, -272)
 Bouncyness = 0.0
+Mass = null
 
 [node name="BoxSensor" type="RayCast2D" parent="EnvironmentColor/Objects" node_paths=PackedStringArray("Line")]
 visible = false
@@ -117,6 +123,7 @@ collision_mask = 7
 hit_from_inside = true
 script = ExtResource("12_d1stb")
 Line = NodePath("Line2D")
+oneShot = null
 
 [node name="Line2D" type="Line2D" parent="EnvironmentColor/Objects/BoxSensor"]
 points = PackedVector2Array(0, 0, 0, 0)
@@ -126,13 +133,13 @@ end_cap_mode = 2
 
 [node name="Level 1" type="Node" parent="." node_paths=PackedStringArray("Checkpoint", "TimeSlip", "ChangeEnvironment", "EndAnim", "door", "GlobalRecording", "ChainThing")]
 script = ExtResource("12_il7s6")
-EnvironmentColor = Color(0.433777, 0.00223866, 0.924473, 1)
 Checkpoint = NodePath("Checkpoint")
 TimeSlip = NodePath("Timeslip")
 ChangeEnvironment = NodePath("ChangeEnvironment")
 EndAnim = NodePath("NextLevel/EndAnim")
 door = NodePath("../EnvironmentColor/Objects/Comp/Door")
 GlobalRecording = NodePath("GlobalRecording")
+EnvironmentColor = Color(0.433777, 0.00223866, 0.924473, 1)
 ChainThing = NodePath("../EnvironmentColor/Objects/Chain")
 
 [node name="ChangeEnvironment" type="RayCast2D" parent="Level 1"]
@@ -164,6 +171,7 @@ position = Vector2(47, -286)
 target_position = Vector2(0, 200)
 collision_mask = 128
 script = ExtResource("13_aq2n1")
+Enabled = null
 
 [node name="NextLevel" type="RayCast2D" parent="Level 1"]
 position = Vector2(122, -348)
@@ -171,18 +179,22 @@ target_position = Vector2(100, 0)
 collision_mask = 128
 script = ExtResource("14_0toxw")
 NextLevelScene = ExtResource("19_il7s6")
+Enabled = null
 
 [node name="EndAnim" type="RayCast2D" parent="Level 1/NextLevel"]
 position = Vector2(0, 50)
 target_position = Vector2(100, 0)
 collision_mask = 128
 script = ExtResource("13_aq2n1")
+Enabled = null
 
 [node name="Unpause" type="RayCast2D" parent="Level 1"]
 position = Vector2(-440, -273)
 target_position = Vector2(200, 0)
 collision_mask = 128
 script = ExtResource("13_aq2n1")
+Enabled = null
 
 [node name="GlobalRecording" type="Node" parent="Level 1"]
 script = ExtResource("16_k6n46")
+ExportSyncGlobal = null

@@ -3,7 +3,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-public partial class Level1 : Node
+public partial class Intro : Node
 {
 	[Export] public PlayerDetector Checkpoint;
 	[Export] public PlayerDetector TimeSlip;

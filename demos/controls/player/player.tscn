@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://bd24cyjgamwv1" path="res://demos/controls/cs/Player.cs" id="1_vxh8r"]
 [ext_resource type="Script" uid="uid://cii080v66ev3w" path="res://demos/controls/cs/LedgeRaycast.cs" id="2_vxh8r"]
 [ext_resource type="Texture2D" uid="uid://bv244ucwswd8d" path="res://assets/art/mini circle.png" id="3_vxh8r"]
-[ext_resource type="Texture2D" uid="uid://bvbtgo4m0qnh1" path="res://_out of the loop/scenes/signs/empty.png" id="4_qp4r2"]
+[ext_resource type="Texture2D" uid="uid://bvbtgo4m0qnh1" path="res://_out of the loop/scenes/objects/signs/empty.png" id="4_qp4r2"]
 [ext_resource type="Texture2D" uid="uid://dtu4gpx5y4usx" path="res://assets/art/playersprite.png" id="4_vxh8r"]
-[ext_resource type="Texture2D" uid="uid://4bwi86q4rgnd" path="res://_out of the loop/scenes/signs/interact.png" id="5_qp4r2"]
+[ext_resource type="Texture2D" uid="uid://4bwi86q4rgnd" path="res://_out of the loop/scenes/objects/signs/interact.png" id="5_qp4r2"]
 [ext_resource type="Texture2D" uid="uid://bdjvf66g2338e" path="res://assets/art/playerpointer.png" id="7_gel7c"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f6l6u"]

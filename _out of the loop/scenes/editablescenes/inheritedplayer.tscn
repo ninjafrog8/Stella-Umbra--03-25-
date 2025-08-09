@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://bbci8ptomvnfk"]
+
+[ext_resource type="PackedScene" uid="uid://b4aethifayxrp" path="res://demos/controls/player/player.tscn" id="1_f2o8l"]
+[ext_resource type="Script" uid="uid://drst88py4j8kt" path="res://_out of the loop/Recordings/SnapshotRecording.cs" id="2_6b2u5"]
+[ext_resource type="PackedScene" uid="uid://6l386un0hc6v" path="res://_out of the loop/components/Color Component/colorcomponent.tscn" id="3_2sm4x"]
+[ext_resource type="Script" uid="uid://c4lk27cdnanfd" path="res://_out of the loop/Recordings/ColorRecording.cs" id="4_6vw3o"]
+
+[node name="Player" instance=ExtResource("1_f2o8l")]
+
+[node name="Recording" type="Node" parent="." index="6"]
+script = ExtResource("2_6b2u5")
+
+[node name="ColorComponent" parent="." index="7" instance=ExtResource("3_2sm4x")]
+
+[node name="PlayerColorRecording" type="Node" parent="ColorComponent" index="0"]
+script = ExtResource("4_6vw3o")
+
+[node name="Camera2D" type="Camera2D" parent="." index="8"]
+offset = Vector2(0, -100)
+zoom = Vector2(3.5, 3.5)
+position_smoothing_enabled = true
+drag_vertical_enabled = true
+drag_top_margin = 0.9
+drag_bottom_margin = 0.0
