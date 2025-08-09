@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://c8ag7xy8cplao"]
+[gd_scene load_steps=4 format=3 uid="uid://c8ag7xy8cplao"]
 
 [ext_resource type="PackedScene" uid="uid://btmfyp8a6hg3e" path="res://_out of the loop/scenes/editablescenes/level_event.tscn" id="1_4x1n1"]
 [ext_resource type="Script" uid="uid://eoat4t5q3bwg" path="res://_out of the loop/levels/Level1/Level1.cs" id="1_jim6g"]
+[ext_resource type="PackedScene" uid="uid://63n8r46jre2t" path="res://_out of the loop/levels/Level2/Level2.tscn" id="8_4rasi"]
 
 [node name="Level1Events" node_paths=PackedStringArray("TimeSlip", "ChangeEnvironment") instance=ExtResource("1_4x1n1")]
 script = ExtResource("1_jim6g")
@@ -11,3 +12,6 @@ _environmentColor = Color(0.435294, 0.00392157, 0.92549, 1)
 
 [node name="ChangeEnvironment" parent="." index="0"]
 ChangeTo = Color(0, 0.541176, 0.396078, 1)
+
+[node name="NextLevel" parent="." index="2"]
+NextLevelScene = ExtResource("8_4rasi")

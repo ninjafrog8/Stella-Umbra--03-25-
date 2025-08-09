@@ -3,16 +3,19 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-public partial class Level2 : Node
+public partial class Level2 : BaseLevel
 {
-	[Export] public PlayerDetector Checkpoint;
-	[Export] public PlayerDetector TimeSlip;
-	[Export] public ChangeEnvironment ChangeEnvironment;
+	/*
 	[Export] public PlayerDetector EndAnim;
-	[Export] public Door door;
-		
 	[Export] public GlobalRecording GlobalRecording;
-	[Export] public Color EnvironmentColor = Color.FromString("#0070e5", Colors.White);
+	[Export] public Color EnvironmentColor = Color.FromString("#0070e5", Colors.White);*/
+	//c38408
+	
+	[Export] public PlayerDetector StartRecord;
+	[Export] public PlayerDetector EndRecord;
+	[Export] public ChangeEnvironment ChangeEnvironment;
+	
+	[Export] public Door door;
 	
 	[Export] public Chain ChainThing;
 	
@@ -20,20 +23,18 @@ public partial class Level2 : Node
 	public override void _Ready()
 	{
 		AnimationPlayer.Play("move");
-		/*Checkpoint.OnDetect += (Player p) =>
+		/*StartRecord.OnDetect += (Player p) =>
 		{
 		};*/
 
-		ChangeEnvironment.OnDetect += (Player p) =>
+		StartRecord.OnDetect += (Player p) =>
 		{
 			GlobalRecording.Record();
 			
 			p.GetNode<ColorRecording>("ColorComponent/PlayerColorRecording").EndRecording();
 		};
 		
-		
-		
-		Checkpoint.OnDetect += (Player p) =>
+		EndRecord.OnDetect += (Player p) =>
 		{
 			// disconnect on slip todo color=age so you should be delayed
 			p.GetNode<ColorComponent>("ColorComponent").syncGlobal = false;
