@@ -4,14 +4,15 @@ using System.Threading;
 using System.Threading.Tasks;
 
 
-public partial class Intro : Node
+public partial class Intro : BaseLevel
 {
-	
+	/*
 	[Export] public Color EnvironmentColor = Color.FromString("#0070e5", Colors.White);
 	
 	[Export] public PlayerDetector EndAnim;
 	
 	[Export] public GlobalRecording GlobalRecording;
+	*/
 	
 	[Export] public PlayerDetector Checkpoint;
 	

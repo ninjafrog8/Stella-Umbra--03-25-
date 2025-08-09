@@ -5,10 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5f997d22-8256-49ed-9acd-1adae8ebd337" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/_out of the loop/levels/BaseLevel.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Intro/Intro.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Intro/Intro.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Intro/Intro.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Intro/Intro.tscn" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/levels/BaseLevel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/BaseLevel.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,9 +40,7 @@
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/c7102cd0ffb8973777e61b1942c3fffac7e14016a511d055c3adf73ff91748/ThrowHelper.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/e22bcf169adb524555a64f74392d7b4eba35ddbdb0126ae71bf1508fd2ce/Math.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/edc9f4e22ff1aba1c721eff3d96e4d7b64e739c/TimePlayback_ScriptSignals.generated.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/tomas/OneDrive/Desktop/Other stuff/Coding/Godot Projects/Stella Umbra/stella-umbra-(03-25)/_out of the loop/levels/Intro/Intro.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/tomas/OneDrive/Desktop/Other stuff/Coding/Godot Projects/Stella Umbra/stella-umbra-(03-25)/_out of the loop/scenes/objects/Lever/Lever.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/tomas/OneDrive/Desktop/Other stuff/Coding/Godot Projects/Stella Umbra/stella-umbra-(03-25)/_out of the loop/scenes/objects/Lever/Lever.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/tomas/OneDrive/Desktop/Other stuff/Coding/Godot Projects/Stella Umbra/stella-umbra-(03-25)/_out of the loop/levels/BaseLevel.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/demos/custom-physics/CustomPhysicsBody.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
@@ -173,7 +169,7 @@
       <workItem from="1754234943361" duration="6374000" />
       <workItem from="1754659631072" duration="5724000" />
       <workItem from="1754690106085" duration="3020000" />
-      <workItem from="1754735304653" duration="2813000" />
+      <workItem from="1754735304653" duration="3465000" />
     </task>
     <task id="LOCAL-00001" summary="added water mechanics, velocity-based movement, and utility methods for matrix and pixel processing">
       <option name="closed" value="true" />
@@ -375,7 +371,23 @@
       <option name="project" value="LOCAL" />
       <updated>1754736165768</updated>
     </task>
-    <option name="localTasksCounter" value="26" />
+    <task id="LOCAL-00026" summary="made base level, trying to change inherited scenes">
+      <option name="closed" value="true" />
+      <created>1754741653899</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1754741653899</updated>
+    </task>
+    <task id="LOCAL-00027" summary="made base level, trying to change inherited scenes">
+      <option name="closed" value="true" />
+      <created>1754741661879</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1754741661879</updated>
+    </task>
+    <option name="localTasksCounter" value="28" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -396,7 +408,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="added water mechanics, velocity-based movement, and utility methods for matrix and pixel processing" />
     <MESSAGE value="expanded simulation mechanics with brush tool, added `LastActive` state tracking, and improved material update logic" />
     <MESSAGE value="sand no longer moves along diagonal during fall, by checking for LastActive&#10;&#10;refactored `IsEmpty` to `IsAvailable`, split logic into smaller utility methods for improved readability and reuse" />
     <MESSAGE value="adjusted water flow logic to use random lateral offsets" />
@@ -421,7 +432,8 @@
     <MESSAGE value="moved files" />
     <MESSAGE value="contiuing to move files, fixing all bools being reset in the scenes, beginning of inherited scenes" />
     <MESSAGE value="level2 uses inherited scenes" />
-    <option name="LAST_COMMIT_MESSAGE" value="level2 uses inherited scenes" />
+    <MESSAGE value="made base level, trying to change inherited scenes" />
+    <option name="LAST_COMMIT_MESSAGE" value="made base level, trying to change inherited scenes" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
