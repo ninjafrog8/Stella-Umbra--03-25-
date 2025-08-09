@@ -5,12 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5f997d22-8256-49ed-9acd-1adae8ebd337" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/Recordings/SnapshotRecording.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/Recordings/SnapshotRecording.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Intro/Intro.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Intro/Intro.tscn" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Level1/Level1.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Level1/Level1.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/editablescenes/inheritedplayer.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/editablescenes/inheritedplayer.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/project.godot" beforeDir="false" afterPath="$PROJECT_DIR$/project.godot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/editablescenes/environment_objects.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/editablescenes/environment_objects.tscn" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -175,6 +172,7 @@
       <workItem from="1754234943361" duration="6374000" />
       <workItem from="1754659631072" duration="5724000" />
       <workItem from="1754690106085" duration="3020000" />
+      <workItem from="1754735304653" duration="707000" />
     </task>
     <task id="LOCAL-00001" summary="added water mechanics, velocity-based movement, and utility methods for matrix and pixel processing">
       <option name="closed" value="true" />
