@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://ya2euxc68hyv"]
 
-[ext_resource type="Script" uid="uid://d2tn4aps7qgl6" path="res://_out of the loop/scenes/objects/Button.cs" id="1_rsuh1"]
+[ext_resource type="Script" uid="uid://d2tn4aps7qgl6" path="res://_out of the loop/scenes/objects/Lever/Lever.cs" id="1_rsuh1"]
 [ext_resource type="Texture2D" uid="uid://dskcn1s8wk152" path="res://assets/art/lever.png" id="2_d3f2j"]
 
 [sub_resource type="Animation" id="Animation_x5cy1"]
@@ -41,10 +41,9 @@ _data = {
 &"RESET": SubResource("Animation_m5p8c")
 }
 
-[node name="Button" type="Node2D" node_paths=PackedStringArray("Anim", "Comp")]
+[node name="Lever" type="Node2D" node_paths=PackedStringArray("Anim")]
 script = ExtResource("1_rsuh1")
 Anim = NodePath("Anim")
-Comp = NodePath("")
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_d3f2j")

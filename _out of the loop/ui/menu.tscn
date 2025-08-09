@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://calucpa1dg65r"]
 
-[ext_resource type="Script" uid="uid://brl38vv5i4mf1" path="res://_out of the loop/levels/Menu.cs" id="1_7j5ni"]
+[ext_resource type="Script" uid="uid://brl38vv5i4mf1" path="res://_out of the loop/ui/Menu.cs" id="1_7j5ni"]
 [ext_resource type="Texture2D" uid="uid://cmrlu82g43mvp" path="res://assets/art/ui/pause.png" id="2_4rch7"]
 [ext_resource type="FontFile" uid="uid://bfgvqtpil7iwy" path="res://assets/Font/PixelifySans-Regular.ttf" id="3_4rch7"]
 [ext_resource type="Texture2D" uid="uid://b2817fi0euhc5" path="res://assets/art/ui/9 patch.png" id="3_76ade"]

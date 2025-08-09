@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://6l386un0hc6v"]
+
+[ext_resource type="Script" uid="uid://o6al1wnfckol" path="res://_out of the loop/components/Color Component/ColorComponent.cs" id="1_8g3ov"]
+
+[node name="ColorComponent" type="Node"]
+script = ExtResource("1_8g3ov")

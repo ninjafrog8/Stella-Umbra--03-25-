@@ -1,21 +1,21 @@
 [gd_scene load_steps=22 format=4 uid="uid://7dah23gkgnu3"]
 
-[ext_resource type="PackedScene" uid="uid://calucpa1dg65r" path="res://_out of the loop/scenes/menu.tscn" id="1_sgwx0"]
+[ext_resource type="PackedScene" uid="uid://calucpa1dg65r" path="res://_out of the loop/ui/menu.tscn" id="1_sgwx0"]
 [ext_resource type="PackedScene" uid="uid://b4aethifayxrp" path="res://demos/controls/player/player.tscn" id="2_pswjm"]
-[ext_resource type="Script" uid="uid://drst88py4j8kt" path="res://_out of the loop/SnapshotRecording.cs" id="3_asjul"]
-[ext_resource type="PackedScene" uid="uid://6l386un0hc6v" path="res://_out of the loop/color/colorcomponent.tscn" id="4_ajnwl"]
+[ext_resource type="Script" uid="uid://drst88py4j8kt" path="res://_out of the loop/Recordings/SnapshotRecording.cs" id="3_asjul"]
+[ext_resource type="PackedScene" uid="uid://6l386un0hc6v" path="res://_out of the loop/components/Color Component/colorcomponent.tscn" id="4_ajnwl"]
 [ext_resource type="Script" uid="uid://c4lk27cdnanfd" path="res://_out of the loop/Recordings/ColorRecording.cs" id="5_ucyk0"]
-[ext_resource type="TileSet" uid="uid://3yn15f7bcvfn" path="res://_out of the loop/tileset.tres" id="6_shk3v"]
-[ext_resource type="PackedScene" uid="uid://432a2ef00lcv" path="res://_out of the loop/scenes/chain.tscn" id="7_yq8ij"]
-[ext_resource type="Script" uid="uid://bm5vdbr0u52tx" path="res://_out of the loop/detection/Level1.cs" id="8_bwrvd"]
-[ext_resource type="Script" uid="uid://bjqvm63gxt7hq" path="res://_out of the loop/detection/ChangeEnvironment.cs" id="9_7bn4x"]
-[ext_resource type="Script" uid="uid://cme56c0od5eb" path="res://_out of the loop/detection/TimeSlip.cs" id="10_hp66s"]
-[ext_resource type="PackedScene" uid="uid://dy3ivj5sim03p" path="res://_out of the loop/scenes/particles.tscn" id="11_r2a5p"]
-[ext_resource type="Script" uid="uid://bxhne3jb76ddk" path="res://_out of the loop/detection/Checkpoint.cs" id="12_gm4io"]
-[ext_resource type="Script" uid="uid://b22uh8r5kvnc" path="res://_out of the loop/detection/PlayerDetector.cs" id="13_2iyia"]
-[ext_resource type="Script" uid="uid://cnxqfnymnlb2p" path="res://_out of the loop/detection/NextLevel.cs" id="14_bnk7i"]
-[ext_resource type="Script" uid="uid://btsw21oueg4p8" path="res://_out of the loop/GlobalRecording.cs" id="15_0n1a6"]
-[ext_resource type="PackedScene" uid="uid://dspxy4e7nkjt7" path="res://_out of the loop/levels/Level1 Real.tscn" id="15_asjul"]
+[ext_resource type="TileSet" uid="uid://3yn15f7bcvfn" path="res://_out of the loop/world/tileset.tres" id="6_shk3v"]
+[ext_resource type="PackedScene" uid="uid://432a2ef00lcv" path="res://_out of the loop/scenes/objects/chain/chain.tscn" id="7_yq8ij"]
+[ext_resource type="Script" uid="uid://bm5vdbr0u52tx" path="res://_out of the loop/levels/Intro/Intro.cs" id="8_bwrvd"]
+[ext_resource type="Script" uid="uid://bjqvm63gxt7hq" path="res://_out of the loop/detection/Player/Variations/ChangeEnvironment.cs" id="9_7bn4x"]
+[ext_resource type="Script" uid="uid://cme56c0od5eb" path="res://_out of the loop/detection/Player/Variations/TimeSlip.cs" id="10_hp66s"]
+[ext_resource type="PackedScene" uid="uid://dy3ivj5sim03p" path="res://_out of the loop/world/particles/particles.tscn" id="11_r2a5p"]
+[ext_resource type="Script" uid="uid://bxhne3jb76ddk" path="res://_out of the loop/detection/Player/Variations/Checkpoint.cs" id="12_gm4io"]
+[ext_resource type="Script" uid="uid://b22uh8r5kvnc" path="res://_out of the loop/detection/Player/PlayerDetector.cs" id="13_2iyia"]
+[ext_resource type="Script" uid="uid://cnxqfnymnlb2p" path="res://_out of the loop/detection/Player/Variations/NextLevel.cs" id="14_bnk7i"]
+[ext_resource type="Script" uid="uid://btsw21oueg4p8" path="res://_out of the loop/Recordings/GlobalRecording.cs" id="15_0n1a6"]
+[ext_resource type="PackedScene" uid="uid://dspxy4e7nkjt7" path="res://_out of the loop/levels/Level1/Level1 Real.tscn" id="15_asjul"]
 [ext_resource type="FontFile" uid="uid://bfgvqtpil7iwy" path="res://assets/Font/PixelifySans-Regular.ttf" id="17_ajnwl"]
 [ext_resource type="Texture2D" uid="uid://b2817fi0euhc5" path="res://assets/art/ui/9 patch.png" id="17_asjul"]
 
@@ -133,6 +133,7 @@ vertical_alignment = 1
 
 [node name="Intro" type="Node" parent="." node_paths=PackedStringArray("Checkpoint", "TimeSlip", "Chainfall", "ChangeEnvironment", "Unpause", "EndAnim", "GlobalRecording", "ChainThing")]
 script = ExtResource("8_bwrvd")
+EnvironmentColor = Color(0.836693, 0, 0.361985, 1)
 Checkpoint = NodePath("Record")
 TimeSlip = NodePath("Timeslip")
 Chainfall = NodePath("Chainfall")
@@ -140,7 +141,6 @@ ChangeEnvironment = NodePath("ChangeEnvironment")
 Unpause = NodePath("Unpause")
 EndAnim = NodePath("NextLevel/EndAnim")
 GlobalRecording = NodePath("GlobalRecording")
-EnvironmentColor = Color(0.836693, 0, 0.361985, 1)
 ChainThing = NodePath("../EnvironmentColor/Chain")
 
 [node name="ChangeEnvironment" type="RayCast2D" parent="Intro"]

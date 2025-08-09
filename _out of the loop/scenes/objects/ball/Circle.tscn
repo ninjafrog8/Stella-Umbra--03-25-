@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://5vsnea6b3r3k"]
 
-[ext_resource type="Script" uid="uid://rlgmk3vl2v0j" path="res://_out of the loop/ReversableBody.cs" id="1_qpvpr"]
+[ext_resource type="Script" uid="uid://rlgmk3vl2v0j" path="res://_out of the loop/physics/ReversableBody.cs" id="1_qpvpr"]
 [ext_resource type="Texture2D" uid="uid://bvdlm75xgd208" path="res://assets/art/circle.png" id="2_pd2g6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s2r2o"]

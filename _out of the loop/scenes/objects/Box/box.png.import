@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brkcrqrlvosm4"
-path="res://.godot/imported/door.png-15f8bffdcfbbc920b9b37d3b1ef99232.ctex"
+uid="uid://5hd3tjb1l7jk"
+path="res://.godot/imported/box.png-3e452beeb519010a829c5f33590b8871.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://_out of the loop/scenes/door.png"
-dest_files=["res://.godot/imported/door.png-15f8bffdcfbbc920b9b37d3b1ef99232.ctex"]
+source_file="res://_out of the loop/scenes/objects/Box/box.png"
+dest_files=["res://.godot/imported/box.png-3e452beeb519010a829c5f33590b8871.ctex"]
 
 [params]
 

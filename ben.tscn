@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://d1kglh2junrye"]
 
 [ext_resource type="Script" uid="uid://cea61om7ftdj1" path="res://Ben.cs" id="1_ndlc6"]
-[ext_resource type="Script" uid="uid://rlgmk3vl2v0j" path="res://_out of the loop/ReversableBody.cs" id="1_pnsgp"]
+[ext_resource type="Script" uid="uid://rlgmk3vl2v0j" path="res://_out of the loop/physics/ReversableBody.cs" id="1_pnsgp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ndlc6"]
 size = Vector2(800, 40)

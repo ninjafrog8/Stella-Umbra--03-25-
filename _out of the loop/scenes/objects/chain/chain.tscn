@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=3 uid="uid://432a2ef00lcv"]
 
-[ext_resource type="Script" uid="uid://d2td3rgmn3ub8" path="res://_out of the loop/scenes/Chain.cs" id="1_l8iva"]
+[ext_resource type="Script" uid="uid://d2td3rgmn3ub8" path="res://_out of the loop/scenes/objects/chain/Chain.cs" id="1_l8iva"]
 [ext_resource type="Script" uid="uid://mlnidw17x4ou" path="res://demos/custom-physics/DistanceConstraint.cs" id="2_ex555"]
 [ext_resource type="Texture2D" uid="uid://cgt1pxt4g35fs" path="res://assets/art/chain.png" id="2_lvcd4"]
-[ext_resource type="Script" uid="uid://rlgmk3vl2v0j" path="res://_out of the loop/ReversableBody.cs" id="3_l8iva"]
+[ext_resource type="Script" uid="uid://rlgmk3vl2v0j" path="res://_out of the loop/physics/ReversableBody.cs" id="3_l8iva"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pw5oa"]
 radius = 2.0
