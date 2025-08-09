@@ -69,11 +69,9 @@ end_cap_mode = 2
 [node name="Level1Events" parent="." node_paths=PackedStringArray("door", "ChainThing") instance=ExtResource("8_8e02j")]
 door = NodePath("../EnvironmentObjects/Objects/Comp/Door")
 ChainThing = NodePath("../EnvironmentObjects/Chain")
-_environmentColor = Color(0.435294, 0.00392157, 0.92549, 1)
 
 [node name="ChangeEnvironment" parent="Level1Events" index="0"]
 position = Vector2(-45, -256)
-ChangeTo = Color(0, 0.541176, 0.396078, 1)
 
 [node name="Timeslip" parent="Level1Events" index="1"]
 position = Vector2(-44, -72)
