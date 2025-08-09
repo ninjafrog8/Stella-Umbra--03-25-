@@ -5,9 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5f997d22-8256-49ed-9acd-1adae8ebd337" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/_out of the loop/levels/BaseLevel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Stella Umbra (03-25)/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Intro/Intro.cs" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Intro/Intro.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Intro/Intro.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Intro/Intro.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/levels/Level1/Level1.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/levels/Level1/Level1.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_out of the loop/scenes/editablescenes/environment_objects.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/_out of the loop/scenes/editablescenes/environment_objects.tscn" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -172,7 +173,7 @@
       <workItem from="1754234943361" duration="6374000" />
       <workItem from="1754659631072" duration="5724000" />
       <workItem from="1754690106085" duration="3020000" />
-      <workItem from="1754735304653" duration="707000" />
+      <workItem from="1754735304653" duration="2813000" />
     </task>
     <task id="LOCAL-00001" summary="added water mechanics, velocity-based movement, and utility methods for matrix and pixel processing">
       <option name="closed" value="true" />
@@ -366,7 +367,15 @@
       <option name="project" value="LOCAL" />
       <updated>1754733644101</updated>
     </task>
-    <option name="localTasksCounter" value="25" />
+    <task id="LOCAL-00025" summary="level2 uses inherited scenes">
+      <option name="closed" value="true" />
+      <created>1754736165768</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1754736165768</updated>
+    </task>
+    <option name="localTasksCounter" value="26" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -411,7 +420,8 @@
     <MESSAGE value="- more perfecting" />
     <MESSAGE value="moved files" />
     <MESSAGE value="contiuing to move files, fixing all bools being reset in the scenes, beginning of inherited scenes" />
-    <option name="LAST_COMMIT_MESSAGE" value="contiuing to move files, fixing all bools being reset in the scenes, beginning of inherited scenes" />
+    <MESSAGE value="level2 uses inherited scenes" />
+    <option name="LAST_COMMIT_MESSAGE" value="level2 uses inherited scenes" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

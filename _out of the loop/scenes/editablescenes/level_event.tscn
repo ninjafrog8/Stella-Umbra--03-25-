@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3 uid="uid://btmfyp8a6hg3e"]
+
+[ext_resource type="Script" uid="uid://bjqvm63gxt7hq" path="res://_out of the loop/detection/Player/Variations/ChangeEnvironment.cs" id="2_qdum8"]
+[ext_resource type="Script" uid="uid://cme56c0od5eb" path="res://_out of the loop/detection/Player/Variations/TimeSlip.cs" id="3_shgwk"]
+[ext_resource type="PackedScene" uid="uid://dy3ivj5sim03p" path="res://_out of the loop/world/particles/particles.tscn" id="4_2moqq"]
+[ext_resource type="Script" uid="uid://b22uh8r5kvnc" path="res://_out of the loop/detection/Player/PlayerDetector.cs" id="6_loogo"]
+[ext_resource type="Script" uid="uid://cnxqfnymnlb2p" path="res://_out of the loop/detection/Player/Variations/NextLevel.cs" id="7_cf5go"]
+[ext_resource type="PackedScene" uid="uid://dspxy4e7nkjt7" path="res://_out of the loop/levels/Level1/Level1.tscn" id="8_huqh7"]
+[ext_resource type="Script" uid="uid://btsw21oueg4p8" path="res://_out of the loop/Recordings/GlobalRecording.cs" id="9_4jb8w"]
+
+[node name="LevelEvents" type="Node"]
+
+[node name="ChangeEnvironment" type="RayCast2D" parent="."]
+position = Vector2(26, -316)
+target_position = Vector2(0, 200)
+collision_mask = 128
+script = ExtResource("2_qdum8")
+
+[node name="Timeslip" type="RayCast2D" parent="." node_paths=PackedStringArray("Particles")]
+position = Vector2(-56, -121)
+target_position = Vector2(0, 150)
+collision_mask = 128
+hit_from_inside = true
+script = ExtResource("3_shgwk")
+Particles = NodePath("Particles")
+
+[node name="Particles" parent="Timeslip" instance=ExtResource("4_2moqq")]
+position = Vector2(-28, 80)
+
+[node name="NextLevel" type="RayCast2D" parent="."]
+position = Vector2(122, -348)
+target_position = Vector2(100, 0)
+collision_mask = 128
+script = ExtResource("7_cf5go")
+NextLevelScene = ExtResource("8_huqh7")
+
+[node name="EndAnim" type="RayCast2D" parent="NextLevel"]
+position = Vector2(0, 50)
+target_position = Vector2(100, 0)
+collision_mask = 128
+script = ExtResource("6_loogo")
+
+[node name="GlobalRecording" type="Node" parent="."]
+script = ExtResource("9_4jb8w")

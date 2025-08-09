@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://dm4ransu7gqkc"]
+
+[ext_resource type="PackedScene" uid="uid://btmfyp8a6hg3e" path="res://_out of the loop/scenes/editablescenes/level_event.tscn" id="1_4tj3o"]
+[ext_resource type="Script" uid="uid://bxhne3jb76ddk" path="res://_out of the loop/detection/Player/Variations/Checkpoint.cs" id="2_poxpi"]
+[ext_resource type="Script" uid="uid://b22uh8r5kvnc" path="res://_out of the loop/detection/Player/PlayerDetector.cs" id="3_kogyc"]
+
+[node name="LevelEvents" instance=ExtResource("1_4tj3o")]
+
+[node name="ChangeEnvironment" parent="." index="0"]
+ChangeTo = Color(0, 0.439216, 0.898039, 1)
+
+[node name="Record" type="RayCast2D" parent="." index="4"]
+position = Vector2(-228, -318)
+target_position = Vector2(0, 180)
+collision_mask = 128
+script = ExtResource("2_poxpi")
+
+[node name="Chainfall" type="RayCast2D" parent="." index="5"]
+position = Vector2(-99, -326)
+target_position = Vector2(0, 200)
+collision_mask = 128
+script = ExtResource("3_kogyc")
+
+[node name="Unpause" type="RayCast2D" parent="." index="6"]
+position = Vector2(-11, -136)
+target_position = Vector2(0, 200)
+collision_mask = 128
+script = ExtResource("3_kogyc")

@@ -3,17 +3,24 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
+
 public partial class Intro : Node
 {
+	
+	[Export] public Color EnvironmentColor = Color.FromString("#0070e5", Colors.White);
+	
+	[Export] public PlayerDetector EndAnim;
+	
+	[Export] public GlobalRecording GlobalRecording;
+	
 	[Export] public PlayerDetector Checkpoint;
+	
 	[Export] public PlayerDetector TimeSlip;
 	[Export] public PlayerDetector Chainfall;
 	[Export] public ChangeEnvironment ChangeEnvironment;
 	[Export] public PlayerDetector Unpause;
-	[Export] public PlayerDetector EndAnim;
-		
-	[Export] public GlobalRecording GlobalRecording;
-	[Export] public Color EnvironmentColor = Color.FromString("#0070e5", Colors.White);
+	
+	
 	[Export] public Chain ChainThing;
 
 	public override void _Ready()
