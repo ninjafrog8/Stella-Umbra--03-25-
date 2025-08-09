@@ -69,6 +69,7 @@ public partial class SnapshotRecording : Recording<Player>
 		{
 			ColorComponent CComp = Target.GetNode<ColorComponent>("ColorComponent");
 			
+			// this is causing errors
 			Projected = Target.Duplicate() as Player;
 			
 			CComp.Target = Projected;

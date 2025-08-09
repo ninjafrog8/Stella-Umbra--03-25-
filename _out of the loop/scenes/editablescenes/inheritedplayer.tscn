@@ -5,17 +5,17 @@
 [ext_resource type="PackedScene" uid="uid://6l386un0hc6v" path="res://_out of the loop/components/Color Component/colorcomponent.tscn" id="3_2sm4x"]
 [ext_resource type="Script" uid="uid://c4lk27cdnanfd" path="res://_out of the loop/Recordings/ColorRecording.cs" id="4_6vw3o"]
 
-[node name="Player" instance=ExtResource("1_f2o8l")]
+[node name="PlayerInherited" instance=ExtResource("1_f2o8l")]
 
-[node name="Recording" type="Node" parent="." index="6"]
+[node name="Recording" type="Node" parent="." index="0"]
 script = ExtResource("2_6b2u5")
 
-[node name="ColorComponent" parent="." index="7" instance=ExtResource("3_2sm4x")]
+[node name="ColorComponent" parent="." index="1" instance=ExtResource("3_2sm4x")]
 
 [node name="PlayerColorRecording" type="Node" parent="ColorComponent" index="0"]
 script = ExtResource("4_6vw3o")
 
-[node name="Camera2D" type="Camera2D" parent="." index="8"]
+[node name="Camera2D" type="Camera2D" parent="." index="2"]
 offset = Vector2(0, -100)
 zoom = Vector2(3.5, 3.5)
 position_smoothing_enabled = true
