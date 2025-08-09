@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://calucpa1dg65r" path="res://_out of the loop/ui/menu.tscn" id="1_sgwx0"]
 [ext_resource type="PackedScene" uid="uid://bbci8ptomvnfk" path="res://_out of the loop/scenes/editablescenes/inheritedplayer.tscn" id="2_28sy0"]
 [ext_resource type="PackedScene" uid="uid://bpcartkw46sry" path="res://_out of the loop/scenes/editablescenes/environment_objects.tscn" id="3_sddjn"]
-[ext_resource type="PackedScene" uid="uid://dm4ransu7gqkc" path="res://_out of the loop/levels/Intro/intro_events2.tscn" id="6_yq1jm"]
+[ext_resource type="PackedScene" uid="uid://dm4ransu7gqkc" path="res://_out of the loop/levels/Intro/intro_events.tscn" id="6_yq1jm"]
 [ext_resource type="FontFile" uid="uid://bfgvqtpil7iwy" path="res://assets/Font/PixelifySans-Regular.ttf" id="17_ajnwl"]
 [ext_resource type="Texture2D" uid="uid://b2817fi0euhc5" path="res://assets/art/ui/9 patch.png" id="17_asjul"]
 
@@ -73,3 +73,4 @@ vertical_alignment = 1
 ChainThing = NodePath("../EnvironmentObjects/Chain")
 
 [editable path="EnvironmentObjects"]
+[editable path="LevelEvents"]
