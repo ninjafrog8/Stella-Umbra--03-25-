@@ -12,7 +12,7 @@ public interface ILevel
 	public abstract GlobalRecording GlobalRecording { get; }
 }
 
-public abstract partial class BaseLevel : Node, ILevel
+public partial class BaseLevel : Node, ILevel
 {
 	[Export] private PlayerDetector _endAnim;
 	[Export] private GlobalRecording _globalRecording;

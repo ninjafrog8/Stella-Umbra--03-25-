@@ -1,10 +1,18 @@
-[gd_scene load_steps=4 format=3 uid="uid://dm4ransu7gqkc"]
+[gd_scene load_steps=5 format=3 uid="uid://dm4ransu7gqkc"]
 
 [ext_resource type="PackedScene" uid="uid://btmfyp8a6hg3e" path="res://_out of the loop/scenes/editablescenes/level_event.tscn" id="1_4tj3o"]
+[ext_resource type="Script" uid="uid://bm5vdbr0u52tx" path="res://_out of the loop/levels/Intro/Intro.cs" id="2_kogyc"]
 [ext_resource type="Script" uid="uid://bxhne3jb76ddk" path="res://_out of the loop/detection/Player/Variations/Checkpoint.cs" id="2_poxpi"]
 [ext_resource type="Script" uid="uid://b22uh8r5kvnc" path="res://_out of the loop/detection/Player/PlayerDetector.cs" id="3_kogyc"]
 
-[node name="LevelEvents" instance=ExtResource("1_4tj3o")]
+[node name="LevelEvents" node_paths=PackedStringArray("StartRecording", "TimeSlip", "Chainfall", "ChangeEnvironment", "Unpause") instance=ExtResource("1_4tj3o")]
+script = ExtResource("2_kogyc")
+StartRecording = NodePath("Record")
+TimeSlip = NodePath("Timeslip")
+Chainfall = NodePath("Chainfall")
+ChangeEnvironment = NodePath("ChangeEnvironment")
+Unpause = NodePath("Unpause")
+_environmentColor = Color(0, 0.439216, 0.898039, 1)
 
 [node name="ChangeEnvironment" parent="." index="0"]
 ChangeTo = Color(0, 0.439216, 0.898039, 1)

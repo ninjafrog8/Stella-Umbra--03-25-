@@ -14,19 +14,18 @@ public partial class Intro : BaseLevel
 	[Export] public GlobalRecording GlobalRecording;
 	*/
 	
-	[Export] public PlayerDetector Checkpoint;
+	[Export] public PlayerDetector StartRecording;
 	
 	[Export] public PlayerDetector TimeSlip;
 	[Export] public PlayerDetector Chainfall;
 	[Export] public ChangeEnvironment ChangeEnvironment;
 	[Export] public PlayerDetector Unpause;
 	
-	
 	[Export] public Chain ChainThing;
 
 	public override void _Ready()
 	{
-		Checkpoint.OnDetect += (Player p) =>
+		StartRecording.OnDetect += (Player p) =>
 		{
 			GlobalRecording.Record();
 		};
