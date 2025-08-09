@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://dm4ransu7gqkc"]
+[gd_scene load_steps=6 format=3 uid="uid://dm4ransu7gqkc"]
 
 [ext_resource type="PackedScene" uid="uid://btmfyp8a6hg3e" path="res://_out of the loop/scenes/editablescenes/level_event.tscn" id="1_4tj3o"]
 [ext_resource type="Script" uid="uid://bm5vdbr0u52tx" path="res://_out of the loop/levels/Intro/Intro.cs" id="2_kogyc"]
 [ext_resource type="Script" uid="uid://bxhne3jb76ddk" path="res://_out of the loop/detection/Player/Variations/Checkpoint.cs" id="2_poxpi"]
+[ext_resource type="PackedScene" uid="uid://dspxy4e7nkjt7" path="res://_out of the loop/levels/Level1/Level1.tscn" id="3_4csnu"]
 [ext_resource type="Script" uid="uid://b22uh8r5kvnc" path="res://_out of the loop/detection/Player/PlayerDetector.cs" id="3_kogyc"]
 
 [node name="LevelEvents" node_paths=PackedStringArray("StartRecording", "TimeSlip", "Chainfall", "ChangeEnvironment", "Unpause") instance=ExtResource("1_4tj3o")]
@@ -16,6 +17,9 @@ _environmentColor = Color(0.835294, 0, 0.360784, 1)
 
 [node name="ChangeEnvironment" parent="." index="0"]
 ChangeTo = Color(0, 0.439216, 0.898039, 1)
+
+[node name="NextLevel" parent="." index="2"]
+NextLevelScene = ExtResource("3_4csnu")
 
 [node name="Record" type="RayCast2D" parent="." index="4"]
 position = Vector2(-228, -318)

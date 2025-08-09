@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://dspxy4e7nkjt7"]
+[gd_scene load_steps=9 format=4 uid="uid://dspxy4e7nkjt7"]
 
 [ext_resource type="PackedScene" uid="uid://calucpa1dg65r" path="res://_out of the loop/ui/menu.tscn" id="1_e2fv4"]
 [ext_resource type="PackedScene" uid="uid://bbci8ptomvnfk" path="res://_out of the loop/scenes/editablescenes/inheritedplayer.tscn" id="2_yqu8s"]
@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://dhn5qdqidl4mi" path="res://_out of the loop/scenes/objects/Door/door.tscn" id="9_rlfrs"]
 [ext_resource type="PackedScene" uid="uid://b6pj0lwai5lpc" path="res://_out of the loop/scenes/objects/Box/Box.tscn" id="11_n6vkb"]
 [ext_resource type="Script" uid="uid://t6vuvr73uu04" path="res://_out of the loop/scenes/objects/Sensor.cs" id="12_d1stb"]
-[ext_resource type="PackedScene" uid="uid://63n8r46jre2t" path="res://_out of the loop/levels/Level2/Level2.tscn" id="19_il7s6"]
 
 [node name="Level 1" type="Node2D"]
 process_mode = 1
@@ -48,7 +47,7 @@ position = Vector2(0, 132)
 
 [node name="Box" parent="EnvironmentObjects/Objects" instance=ExtResource("11_n6vkb")]
 position = Vector2(-65, -272)
-Bouncyness = 0.0
+Bouncyness = 0.1
 
 [node name="BoxSensor" type="RayCast2D" parent="EnvironmentObjects/Objects" node_paths=PackedStringArray("Line")]
 visible = false
@@ -78,9 +77,6 @@ position = Vector2(-44, -72)
 
 [node name="Particles" parent="Level1Events/Timeslip" index="0"]
 position = Vector2(42, 42)
-
-[node name="NextLevel" parent="Level1Events" index="2"]
-NextLevelScene = ExtResource("19_il7s6")
 
 [editable path="EnvironmentObjects"]
 [editable path="Level1Events"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://btmfyp8a6hg3e"]
+[gd_scene load_steps=8 format=3 uid="uid://btmfyp8a6hg3e"]
 
 [ext_resource type="Script" uid="uid://csr4ami1q7ixn" path="res://_out of the loop/levels/BaseLevel.cs" id="1_vp10r"]
 [ext_resource type="Script" uid="uid://bjqvm63gxt7hq" path="res://_out of the loop/detection/Player/Variations/ChangeEnvironment.cs" id="2_qdum8"]
@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://dy3ivj5sim03p" path="res://_out of the loop/world/particles/particles.tscn" id="4_2moqq"]
 [ext_resource type="Script" uid="uid://b22uh8r5kvnc" path="res://_out of the loop/detection/Player/PlayerDetector.cs" id="6_loogo"]
 [ext_resource type="Script" uid="uid://cnxqfnymnlb2p" path="res://_out of the loop/detection/Player/Variations/NextLevel.cs" id="7_cf5go"]
-[ext_resource type="PackedScene" uid="uid://dspxy4e7nkjt7" path="res://_out of the loop/levels/Level1/Level1.tscn" id="8_huqh7"]
 [ext_resource type="Script" uid="uid://btsw21oueg4p8" path="res://_out of the loop/Recordings/GlobalRecording.cs" id="9_4jb8w"]
 
 [node name="LevelEvents" type="Node" node_paths=PackedStringArray("_endAnim", "_globalRecording")]
@@ -36,7 +35,6 @@ position = Vector2(122, -348)
 target_position = Vector2(100, 0)
 collision_mask = 128
 script = ExtResource("7_cf5go")
-NextLevelScene = ExtResource("8_huqh7")
 
 [node name="EndAnim" type="RayCast2D" parent="NextLevel"]
 position = Vector2(0, 50)
