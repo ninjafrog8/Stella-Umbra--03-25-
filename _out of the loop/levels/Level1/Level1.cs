@@ -3,30 +3,29 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-public partial class Level1 : Node
+public partial class Level1 : BaseLevel
 {
-	[Export] public PlayerDetector Checkpoint;
+	/*
+	[Export] public PlayerDetector EndAnim;
+	[Export] public GlobalRecording GlobalRecording;
+	[Export] public Color EnvironmentColor = Color.FromString("#0070e5", Colors.White);*/
+	
+	//6f01ec
+	
+	//[Export] public PlayerDetector StartRecording;
 	[Export] public PlayerDetector TimeSlip;
 	[Export] public ChangeEnvironment ChangeEnvironment;
-	[Export] public PlayerDetector EndAnim;
 	[Export] public Door door;
-		
-	[Export] public GlobalRecording GlobalRecording;
-	[Export] public Color EnvironmentColor = Color.FromString("#0070e5", Colors.White);
 	
 	[Export] public Chain ChainThing;
 	public override void _Ready()
 	{
-		Checkpoint.OnDetect += (Player p) =>
-		{
-			GlobalRecording.Record();
-		};
+		//StartRecording.OnDetect += (Player p) =>
+		//{
+		
+		//};
 
-		ChangeEnvironment.OnDetect += (Player p) =>
-		{
-		};
-		
-		
+		new Callable(GlobalRecording, nameof(GlobalRecording.Record)).CallDeferred();
 		
 		TimeSlip.OnDetect += (Player p) =>
 		{

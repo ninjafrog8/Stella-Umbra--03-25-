@@ -1,20 +1,13 @@
-[gd_scene load_steps=17 format=4 uid="uid://dspxy4e7nkjt7"]
+[gd_scene load_steps=10 format=4 uid="uid://dspxy4e7nkjt7"]
 
 [ext_resource type="PackedScene" uid="uid://calucpa1dg65r" path="res://_out of the loop/ui/menu.tscn" id="1_e2fv4"]
 [ext_resource type="PackedScene" uid="uid://bbci8ptomvnfk" path="res://_out of the loop/scenes/editablescenes/inheritedplayer.tscn" id="2_yqu8s"]
 [ext_resource type="PackedScene" uid="uid://bpcartkw46sry" path="res://_out of the loop/scenes/editablescenes/environment_objects.tscn" id="3_v7w3y"]
+[ext_resource type="PackedScene" uid="uid://c8ag7xy8cplao" path="res://_out of the loop/levels/Level1/level1_events.tscn" id="8_8e02j"]
 [ext_resource type="PackedScene" uid="uid://ya2euxc68hyv" path="res://_out of the loop/scenes/objects/Lever/lever.tscn" id="8_fytlm"]
-[ext_resource type="Script" uid="uid://bjqvm63gxt7hq" path="res://_out of the loop/detection/Player/Variations/ChangeEnvironment.cs" id="9_n6vkb"]
 [ext_resource type="PackedScene" uid="uid://dhn5qdqidl4mi" path="res://_out of the loop/scenes/objects/Door/door.tscn" id="9_rlfrs"]
-[ext_resource type="Script" uid="uid://cme56c0od5eb" path="res://_out of the loop/detection/Player/Variations/TimeSlip.cs" id="10_d1stb"]
-[ext_resource type="PackedScene" uid="uid://dy3ivj5sim03p" path="res://_out of the loop/world/particles/particles.tscn" id="11_d53b4"]
 [ext_resource type="PackedScene" uid="uid://b6pj0lwai5lpc" path="res://_out of the loop/scenes/objects/Box/Box.tscn" id="11_n6vkb"]
 [ext_resource type="Script" uid="uid://t6vuvr73uu04" path="res://_out of the loop/scenes/objects/Sensor.cs" id="12_d1stb"]
-[ext_resource type="Script" uid="uid://eoat4t5q3bwg" path="res://_out of the loop/levels/Level1/Level1.cs" id="12_il7s6"]
-[ext_resource type="Script" uid="uid://bxhne3jb76ddk" path="res://_out of the loop/detection/Player/Variations/Checkpoint.cs" id="12_lqgsk"]
-[ext_resource type="Script" uid="uid://b22uh8r5kvnc" path="res://_out of the loop/detection/Player/PlayerDetector.cs" id="13_aq2n1"]
-[ext_resource type="Script" uid="uid://cnxqfnymnlb2p" path="res://_out of the loop/detection/Player/Variations/NextLevel.cs" id="14_0toxw"]
-[ext_resource type="Script" uid="uid://btsw21oueg4p8" path="res://_out of the loop/Recordings/GlobalRecording.cs" id="16_k6n46"]
 [ext_resource type="PackedScene" uid="uid://63n8r46jre2t" path="res://_out of the loop/levels/Level2/Level2.tscn" id="19_il7s6"]
 
 [node name="Level 1" type="Node2D"]
@@ -73,67 +66,23 @@ width = 2.0
 begin_cap_mode = 2
 end_cap_mode = 2
 
-[node name="Level 1" type="Node" parent="." node_paths=PackedStringArray("Checkpoint", "TimeSlip", "ChangeEnvironment", "EndAnim", "door", "GlobalRecording", "ChainThing")]
-script = ExtResource("12_il7s6")
-Checkpoint = NodePath("Checkpoint")
-TimeSlip = NodePath("Timeslip")
-ChangeEnvironment = NodePath("ChangeEnvironment")
-EndAnim = NodePath("NextLevel/EndAnim")
+[node name="Level1Events" parent="." node_paths=PackedStringArray("door", "ChainThing") instance=ExtResource("8_8e02j")]
 door = NodePath("../EnvironmentObjects/Objects/Comp/Door")
-GlobalRecording = NodePath("GlobalRecording")
-EnvironmentColor = Color(0.433777, 0.00223866, 0.924473, 1)
 ChainThing = NodePath("../EnvironmentObjects/Chain")
+_environmentColor = Color(0.435294, 0.00392157, 0.92549, 1)
 
-[node name="ChangeEnvironment" type="RayCast2D" parent="Level 1"]
-position = Vector2(-14, -242)
-target_position = Vector2(0, 200)
-collision_mask = 128
-script = ExtResource("9_n6vkb")
-ChangeTo = Color(1.44392e-07, 0.542086, 0.395752, 1)
+[node name="ChangeEnvironment" parent="Level1Events" index="0"]
+position = Vector2(-45, -256)
+ChangeTo = Color(0, 0.541176, 0.396078, 1)
 
-[node name="Timeslip" type="RayCast2D" parent="Level 1" node_paths=PackedStringArray("Particles")]
-position = Vector2(-24, -82)
-target_position = Vector2(0, 100)
-collision_mask = 128
-hit_from_inside = true
-script = ExtResource("10_d1stb")
-Particles = NodePath("Particles")
+[node name="Timeslip" parent="Level1Events" index="1"]
+position = Vector2(-44, -72)
 
-[node name="Particles" parent="Level 1/Timeslip" instance=ExtResource("11_d53b4")]
-position = Vector2(12, 61)
+[node name="Particles" parent="Level1Events/Timeslip" index="0"]
+position = Vector2(42, 42)
 
-[node name="Record" type="RayCast2D" parent="Level 1"]
-position = Vector2(-307, -326)
-target_position = Vector2(0, 180)
-collision_mask = 128
-script = ExtResource("12_lqgsk")
-
-[node name="Checkpoint" type="RayCast2D" parent="Level 1"]
-position = Vector2(47, -286)
-target_position = Vector2(0, 200)
-collision_mask = 128
-script = ExtResource("13_aq2n1")
-
-[node name="NextLevel" type="RayCast2D" parent="Level 1"]
-position = Vector2(122, -348)
-target_position = Vector2(100, 0)
-collision_mask = 128
-script = ExtResource("14_0toxw")
+[node name="NextLevel" parent="Level1Events" index="2"]
 NextLevelScene = ExtResource("19_il7s6")
 
-[node name="EndAnim" type="RayCast2D" parent="Level 1/NextLevel"]
-position = Vector2(0, 50)
-target_position = Vector2(100, 0)
-collision_mask = 128
-script = ExtResource("13_aq2n1")
-
-[node name="Unpause" type="RayCast2D" parent="Level 1"]
-position = Vector2(-440, -273)
-target_position = Vector2(200, 0)
-collision_mask = 128
-script = ExtResource("13_aq2n1")
-
-[node name="GlobalRecording" type="Node" parent="Level 1"]
-script = ExtResource("16_k6n46")
-
 [editable path="EnvironmentObjects"]
+[editable path="Level1Events"]
