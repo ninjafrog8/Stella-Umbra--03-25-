@@ -12,11 +12,13 @@ config_version=5
 
 config/name="Stella Umbra (03-25)"
 config/version="0.0"
-run/main_scene="res://demos/tests/shaders/shader test.tscn"
-config/features=PackedStringArray("4.4", "Forward Plus")
+run/main_scene="uid://dvy68ps1xvkdu"
+config/features=PackedStringArray("4.4", "C#", "Forward Plus")
 
 [autoload]
 
+Signals="*res://global/autoload scripts/signals.gd"
+PlayerState="*res://global/autoload scripts/player_state.gd"
 PhysicsManager="*res://demos/custom-physics/globals/physics_manager_autoload.gd"
 Signals="*res://global/autoload scripts/signals.gd"
 PlayerState="*res://global/autoload scripts/player_state.gd"
@@ -38,6 +40,10 @@ window/size/viewport_height=300
 window/size/initial_position_type=3
 window/stretch/mode="viewport"
 window/stretch/aspect="keep_height"
+
+[dotnet]
+
+project/assembly_name="Stella Umbra (03-25)"
 
 [editor_plugins]
 
