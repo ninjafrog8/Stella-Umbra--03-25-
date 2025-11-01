@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.4", "Forward Plus")
 
 [autoload]
 
+PhysicsManager="*res://demos/custom-physics/globals/physics_manager_autoload.gd"
 Signals="*res://global/autoload scripts/signals.gd"
 PlayerState="*res://global/autoload scripts/player_state.gd"
 
