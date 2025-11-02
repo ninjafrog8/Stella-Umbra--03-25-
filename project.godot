@@ -20,6 +20,7 @@ config/features=PackedStringArray("4.5", "C#", "Forward Plus")
 Signals="*res://global/autoload scripts/signals.gd"
 PlayerState="*res://global/autoload scripts/player_state.gd"
 PhysicsManager="*res://demos/custom-physics/globals/physics_manager_autoload.gd"
+PhysicsManagerAutoload="*res://demos/custom-physics/c#/globals/PhysicsManagerAutoload.cs"
 
 [debug]
 
@@ -45,7 +46,7 @@ project/assembly_name="Stella Umbra (03-25)"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/MagicMacros/plugin.cfg", "res://addons/script-ide/addons/script-ide/plugin.cfg")
+enabled=PackedStringArray()
 
 [input]
 
