@@ -1,20 +1,20 @@
 extends Node2D
-class_name DistanceConstraint
+class_name DistanceConstraintGD
 
 @export var constraint_length : float = 100
 @export var on : bool = true
 
 @onready var line = $"Line2D"
 
-@export var body1 : CustomPhysicsBody
-@export var body2 : CustomPhysicsBody
+@export var body1 : CustomPhysicsBodyGD
+@export var body2 : CustomPhysicsBodyGD
 
-var children_bodies : Array[CustomPhysicsBody]
+var children_bodies : Array[CustomPhysicsBodyGD]
 
 #func _init(body1_, body2_, d : float) -> void:
-#	if body1_ is CustomPhysicsBody:
+#	if body1_ is CustomPhysicsBodyGD:
 #		body1 = body1_
-#	if body1_ is CustomPhysicsBody:
+#	if body1_ is CustomPhysicsBodyGD:
 #		body2 = body2_
 #	else:
 #		print(" custom physics not body recieved")

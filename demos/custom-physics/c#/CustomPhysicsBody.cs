@@ -154,7 +154,7 @@ public partial class CustomPhysicsBody : CharacterBody2D
 	public Vector2 GetVelocity(Vector2 deltaTime) => GetDisplacement() / deltaTime;
 	public Vector2 GetDisplacement() => GlobalPosition - LastPos;
 
-	static class SolverMath
+	public static class SolverMath
 	{
 		public static Vector2 SumV(Vector2?[] array) => array.Aggregate(
 			Vector2.Zero,

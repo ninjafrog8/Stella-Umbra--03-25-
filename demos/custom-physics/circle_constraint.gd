@@ -1,10 +1,10 @@
 extends Node2D
-class_name CircleConstraint
+class_name CircleConstraintGD
 
-var particles : Array[CustomPhysicsBody] = []
+var particles : Array[CustomPhysicsBodyGD] = []
 
-@export var child_particle : CustomPhysicsBody
-@export var child_constraint : DistanceConstraint
+@export var child_particle : CustomPhysicsBodyGD
+@export var child_constraint : DistanceConstraintGD
 @export var radius : float = 50
 @export var point_count : int = 10
 @export var start_dg : float = 0.0
