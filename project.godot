@@ -140,12 +140,7 @@ dodge={
 
 [physics]
 
-common/physics_ticks_per_second=240
-common/max_physics_steps_per_frame=32
-2d/solver/solver_iterations=256
-2d/solver/contact_recycle_radius=0.5
-2d/solver/contact_max_separation=0.1
-2d/solver/contact_max_allowed_penetration=0.01
+common/physics_ticks_per_second=120
 
 [rendering]
 
