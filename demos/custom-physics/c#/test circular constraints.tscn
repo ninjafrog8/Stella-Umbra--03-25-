@@ -66,11 +66,9 @@ position = Vector2(211, 134)
 script = ExtResource("3_idgb0")
 ChildParticle = NodePath("../Ball1")
 ChildConstraint = NodePath("../DistanceConstraint")
-Radius = 100.0
-PointCount = 50
 
 [node name="Polygon2D" type="Polygon2D" parent="CS"]
-color = Color(0, 0.38678733, 0.6239925, 1)
+color = Color(0, 0.386787, 0.623993, 1)
 texture = ExtResource("4_jg5t5")
 texture_offset = Vector2(-130, -50)
 texture_scale = Vector2(0.8, 0.8)
