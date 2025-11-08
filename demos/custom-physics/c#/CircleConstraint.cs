@@ -111,7 +111,7 @@ public partial class CircleConstraint : Node2D
         Vector2 next = _particles[WrapParticleIndex(index + 1)].GlobalPosition;
         Vector2 before = _particles[(index - 1 + _particles.Count) % _particles.Count].GlobalPosition;
 
-        Vector2 fromTo = CustomPhysicsBody.SolverMath.FromToV(before, next);
+        Vector2 fromTo = CustomPhysicsBody.SolverMathDEPRICATED.FromToV(before, next);
         Vector2 normal = fromTo.Normalized();
         Vector2 perp = normal.Rotated(Mathf.DegToRad(-90));
         
@@ -142,7 +142,7 @@ public partial class CircleConstraint : Node2D
         Vector2[] original = GetPoints();
         Vector2?[] nullableArray = original.Select(v => (Vector2?)v).ToArray();
         
-        return CustomPhysicsBody.SolverMath.AverageV(nullableArray);
+        return CustomPhysicsBody.SolverMathDEPRICATED.AverageV(nullableArray);
     }
 
     static class SolverMath //todo probably should be merged with CustomPhysicsBody.SolverMath (like the original file)

@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Vector2 = Godot.Vector2;
@@ -8,15 +9,15 @@ using Vector2 = Godot.Vector2;
 public partial class CustomPhysicsBody : CharacterBody2D
 {
 	public static readonly Vector2 Gravity = Vector2.Down * 980;
-	public static readonly Vector2?[] ConstantForces = [Gravity];
+	public static readonly List<Vector2> ConstantForces = [Gravity];
 	
-	public Vector2?[] Forces = new Vector2?[20];
+	public List<Vector2> Forces = new List<Vector2>();
 
 	[Export] public float Bouncyness = 0.6f;
 	[Export] public float Mass = 1.0f;
 
 	// rename this to impulse forces?
-	public Vector2?[] ConstraintAdjustments = new Vector2?[20];
+	public List<Vector2> ConstraintAdjustments = new List<Vector2>();
 	
 	public Vector2 LastPos;
 	public PhysicsManagerAutoload PhysicsManager;
@@ -38,11 +39,13 @@ public partial class CustomPhysicsBody : CharacterBody2D
 		PhysicsManager.EnforceConstraintProcess -= PhysicsConstraintStep;
 	}
 
-	public Vector2 CalculateAcceleration()
+	public Vector2 PopAcceleration()
 	{
-		Vector2 f = SolverMath.SumV(Forces) + SolverMath.SumV(ConstantForces);
-
-		SolverMath.Clear(Forces);
+		// Vector2 f = SolverMath.SumV(Forces) + SolverMath.SumV(ConstantForces);
+		Vector2 f = SolverMath2.SumV(Forces) + SolverMath2.SumV(ConstantForces);
+		
+		// SolverMath.Clear(Forces);
+		Forces.Clear();
 		
 		return f;
 	}
@@ -51,7 +54,9 @@ public partial class CustomPhysicsBody : CharacterBody2D
 
 	public virtual void Process(float deltaTime)
 	{
-		ConcisePhysicsStep(deltaTime, CalculateAcceleration());
+		ConcisePhysicsStep(deltaTime, PopAcceleration());
+
+		GD.Print(GlobalPosition);
 	}
 	
 	public void PhysicsStep(float deltaTime, Vector2 acceleration)
@@ -60,7 +65,7 @@ public partial class CustomPhysicsBody : CharacterBody2D
 
 		// todo use last delta time for more accuracy??
 
-		Vector2 implicitVelocity = SolverMath.FromToV(LastPos, startPos) / deltaTime;
+		Vector2 implicitVelocity = SolverMathDEPRICATED.FromToV(LastPos, startPos) / deltaTime;
 
 		Vector2 deltaVelocity = acceleration * deltaTime;
 		Vector2 displacement = (deltaVelocity + implicitVelocity) * deltaTime;
@@ -127,8 +132,11 @@ public partial class CustomPhysicsBody : CharacterBody2D
 	
 	public void PhysicsConstraintStep(float _DeltaTime)
 	{
-		var adjust = SolverMath.AverageV(ConstraintAdjustments);
-		SolverMath.Clear(ConstraintAdjustments);
+		// var adjust = SolverMath.AverageV(ConstraintAdjustments);
+		// SolverMath.Clear(ConstraintAdjustments);
+
+		var adjust = SolverMath2.AverageV(ConstraintAdjustments);
+		ConstraintAdjustments.Clear();
 		
 		Vector2 relativePos = adjust;
 
@@ -137,12 +145,14 @@ public partial class CustomPhysicsBody : CharacterBody2D
 
 	public void ApplyForce(Vector2 force)
 	{
-		SolverMath.Insert(Forces, force);
+		// SolverMath.Insert(Forces, force);
+		Forces.Add(force);
 	}
 	
 	public void ApplyImpulse(Vector2 force)
 	{
-		SolverMath.Insert(ConstraintAdjustments, force);
+		// SolverMath.Insert(ConstraintAdjustments, force);
+		ConstraintAdjustments.Add(force);
 	}
 	
 	public void OverrideVelocity(Vector2 velocity, float deltaTime) =>
@@ -154,7 +164,19 @@ public partial class CustomPhysicsBody : CharacterBody2D
 	public Vector2 GetVelocity(Vector2 deltaTime) => GetDisplacement() / deltaTime;
 	public Vector2 GetDisplacement() => GlobalPosition - LastPos;
 
-	public static class SolverMath
+	public static class SolverMath2
+	{
+		public static Vector2 SumV(List<Vector2> array) => array.Aggregate(
+			Vector2.Zero,
+			(acc, v) => acc + v
+		);
+
+		public static Vector2 AverageV(List<Vector2> array) => SumV(array) / Math.Max(array.Count, 1);
+		
+		public static Vector2 FromToV(Vector2 from, Vector2 to) => to - from;
+
+	}
+	public static class SolverMathDEPRICATED //todo refactor it and extract it out
 	{
 		public static Vector2 SumV(Vector2?[] array) => array.Aggregate(
 			Vector2.Zero,
