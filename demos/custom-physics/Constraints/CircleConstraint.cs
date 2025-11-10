@@ -61,7 +61,7 @@ public partial class CircleConstraint : Node2D
         ChildConstraint.QueueFree();
 
         var points = GetPoints();
-        _desiredArea = SolverMath.AreaOfPolygon2(points);
+        _desiredArea = PhysicsUtil.AreaOfPolygon(points);
 
         PhysicsManager.PhysicsConstraintProcess += ConstraintProcess;
         PhysicsManager.PhysicsObjectProcess += ObjectProcess;
@@ -74,7 +74,7 @@ public partial class CircleConstraint : Node2D
 
     public override void _Process(double delta)
     {
-        _polygon.Polygon = GetPoints();
+        _polygon.Polygon = GetPoints().ToArray();
     }
 
     private void ConstraintProcess(float delta)
@@ -97,7 +97,7 @@ public partial class CircleConstraint : Node2D
     private void Dilation(float delta)
     {
         var points = GetPoints();
-        float currentArea = SolverMath.AreaOfPolygon2(points);
+        float currentArea = PhysicsUtil.AreaOfPolygon(points);
         float scaleMultiplicand = ScalingCoefficient * (_desiredArea - currentArea);
 
         for (int i = 0; i < _particles.Count; i++)
@@ -111,7 +111,7 @@ public partial class CircleConstraint : Node2D
         Vector2 next = _particles[WrapParticleIndex(index + 1)].GlobalPosition;
         Vector2 before = _particles[(index - 1 + _particles.Count) % _particles.Count].GlobalPosition;
 
-        Vector2 fromTo = CustomPhysicsBody.SolverMathDEPRICATED.FromToV(before, next);
+        Vector2 fromTo = UtilV.FromToV(before, next);
         Vector2 normal = fromTo.Normalized();
         Vector2 perp = normal.Rotated(Mathf.DegToRad(-90));
         
@@ -132,39 +132,18 @@ public partial class CircleConstraint : Node2D
         }
     }
 
-    private Vector2[] GetPoints()
+    private List<Vector2> GetPoints()
     {
-        return SolverMath.NodePositions(_particles);
+        return PhysicsUtil.NodePositions(_particles);
     }
 
     private Vector2 GetCenter()
     {
-        Vector2[] original = GetPoints();
-        Vector2?[] nullableArray = original.Select(v => (Vector2?)v).ToArray();
+        // Vector2[] original = GetPoints();
+        // Vector2?[] nullableArray = original.Select(v => (Vector2?)v).ToArray();
+
+        List<Vector2> original = GetPoints();
         
-        return CustomPhysicsBody.SolverMathDEPRICATED.AverageV(nullableArray);
-    }
-
-    static class SolverMath //todo probably should be merged with CustomPhysicsBody.SolverMath (like the original file)
-    {
-        public static Vector2[] NodePositions(List<CustomPhysicsBody> nodes)
-        {
-            return nodes.ConvertAll(x => x.GlobalPosition).ToArray();
-        }
-
-        public static float AreaOfPolygon2(Vector2[] points)
-        {
-            float area = 0.0f;
-            int count = points.Length;
-            for (int i = 0; i < count; i++)
-            {
-                Vector2 p1 = points[i];
-                Vector2 p2 = points[(i + 1) % count];
-                area += (p1.X * p2.Y) - (p2.X * p1.Y);
-            }
-
-            return Math.Abs(area) * 0.5f;
-        }
-        
+        return UtilV.AverageV(original);
     }
 }
