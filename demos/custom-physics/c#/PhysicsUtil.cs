@@ -37,6 +37,17 @@ public static class PhysicsUtil
 	}
 	
 	
-	public static PhysicsManagerAutoload GetPhysicsManager(Node TreeNode) =>
-		TreeNode.GetNode<PhysicsManagerAutoload>("/root/PhysicsManagerAutoload");
+	public static PhysicsManagerAutoload GetPhysicsManager(Node TreeNode)
+	{
+
+		PhysicsManagerAutoload PhysicsManager; 
+		
+		PhysicsManager = TreeNode.GetNodeOrNull<PhysicsManagerAutoload>("/root/PhysicsManagerAutoload");
+		if (PhysicsManager == null)
+		{
+			GD.PushError("PhysicsManagerAutoload not found.");
+		}
+
+		return PhysicsManager;
+	}
 }

@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-public partial class CircleConstraint : Node2D
+public partial class CircleConstraint : AbstractConstraint
 {
     private List<CustomPhysicsBody> _particles = new();
 
@@ -21,14 +21,10 @@ public partial class CircleConstraint : Node2D
     
     public PhysicsManagerAutoload PhysicsManager;
 
-    public override void _Ready()
+    public override void ConstraintInit()
     {
         _polygon = GetParent().GetNode<Polygon2D>("Polygon2D");
-        
-        PhysicsManager = GetNodeOrNull<PhysicsManagerAutoload>("/root/PhysicsManagerAutoload");
-        if (PhysicsManager == null)
-            GD.PushError("PhysicsManagerAutoload not found.");
-        
+
         Vector2 start = Vector2.Up.Rotated(Mathf.DegToRad(StartDg)) * Radius;
 
         for (int i = 0; i < PointCount; i++)
@@ -37,8 +33,7 @@ public partial class CircleConstraint : Node2D
             newParticle.Position = start;
             start = start.Rotated(2 * Mathf.Pi / PointCount);
 
-            AddChild(newParticle);
-            _particles.Add(newParticle);
+            AddParticle(newParticle);
         }
 
         float particleDistance = _particles[1].GlobalPosition.DistanceTo(_particles[2].GlobalPosition);
@@ -56,9 +51,6 @@ public partial class CircleConstraint : Node2D
 
             GetTree().Root.CallDeferred("add_child", constraint);
         }
-
-        ChildParticle.QueueFree();
-        ChildConstraint.QueueFree();
 
         var points = GetPoints();
         _desiredArea = PhysicsUtil.AreaOfPolygon(points);

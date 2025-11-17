@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3 uid="uid://nptuvsasex8u"]
 
 [ext_resource type="Script" uid="uid://edegdffbv1d1" path="res://demos/custom-physics/c#/CustomPhysicsBody.cs" id="1_84ack"]
-[ext_resource type="Script" uid="uid://du87nim76lned" path="res://demos/custom-physics/c#/TriangleConstraint.cs" id="2_tcacg"]
-[ext_resource type="Script" uid="uid://lb03p5b8pj3p" path="res://demos/custom-physics/c#/DistanceConstraint.cs" id="3_7wmqy"]
+[ext_resource type="Script" path="res://demos/custom-physics/c#/TriangleConstraint.cs" id="2_tcacg"]
+[ext_resource type="Script" path="res://demos/custom-physics/c#/DistanceConstraint.cs" id="3_7wmqy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tcacg"]
 size = Vector2(480, 8)
