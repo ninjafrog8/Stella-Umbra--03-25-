@@ -5,10 +5,7 @@ using System.Linq;
 
 public partial class CircleConstraint : AbstractConstraint
 {
-    private List<CustomPhysicsBody> _particles = new();
 
-    [Export] public CustomPhysicsBody ChildParticle;
-    [Export] public DistanceConstraint ChildConstraint;
     [Export] public float Radius = 60;
     [Export] public int PointCount = 16;
     [Export] public float StartDg = 0.0f;
@@ -16,14 +13,11 @@ public partial class CircleConstraint : AbstractConstraint
     private float _desiredArea;
     [Export] public float ScalingCoefficient = 0.01f;
 
-    private Polygon2D _polygon;
-    
-    
-    public PhysicsManagerAutoload PhysicsManager;
+    [Export] private Polygon2D _polygon;
 
     public override void ConstraintInit()
     {
-        _polygon = GetParent().GetNode<Polygon2D>("Polygon2D");
+        // _polygon = GetParent().GetNode<Polygon2D>("Polygon2D");
 
         Vector2 start = Vector2.Up.Rotated(Mathf.DegToRad(StartDg)) * Radius;
 
@@ -38,6 +32,8 @@ public partial class CircleConstraint : AbstractConstraint
 
         float particleDistance = _particles[1].GlobalPosition.DistanceTo(_particles[2].GlobalPosition);
 
+        
+        Callable AddChildToTree = Callable.From((Node constraint) => GetTree().Root.AddChild(constraint));
         for (int i = 0; i < PointCount; i++)
         {
             var b1 = _particles[(i - 1 + PointCount) % PointCount];
@@ -49,7 +45,10 @@ public partial class CircleConstraint : AbstractConstraint
             constraint.On = true;
             constraint.ConstraintLength = particleDistance;
 
-            GetTree().Root.CallDeferred("add_child", constraint);
+
+            AddChildToTree.CallDeferred(constraint);
+            
+            // GetTree().Root.CallDeferred("add_child", constraint);
         }
 
         var points = GetPoints();
