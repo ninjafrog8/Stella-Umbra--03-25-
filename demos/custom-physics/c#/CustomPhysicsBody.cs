@@ -54,8 +54,6 @@ public partial class CustomPhysicsBody : CharacterBody2D
 	public virtual void Process(float deltaTime)
 	{
 		ConcisePhysicsStep(deltaTime, PopAcceleration());
-
-		GD.Print(GlobalPosition);
 	}
 
 	public void PhysicsStep(float deltaTime, Vector2 acceleration)
