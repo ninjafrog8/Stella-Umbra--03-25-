@@ -75,13 +75,19 @@ public partial class CircleConstraint : AbstractConstraint
 
     private void ObjectProcess(float _delta)
     {
+        Vector2 target = GetGlobalMousePosition();
+        Vector2 avgPos = GetCenter();
+        Vector2 dir = avgPos.DirectionTo(target);
+        
         if (Input.IsMouseButtonPressed(MouseButton.Left))
         {
-            Vector2 target = GetGlobalMousePosition();
-            Vector2 avgPos = GetCenter();
-            Vector2 dir = avgPos.DirectionTo(target);
 
             ApplyForce(dir * 2000);
+        }
+        
+        if (Input.IsActionJustPressed("jump")) 
+        {
+            ApplyImpulse(dir * 50);
         }
     }
 
@@ -120,6 +126,14 @@ public partial class CircleConstraint : AbstractConstraint
         foreach (var p in _particles)
         {
             p.ApplyForce(force);
+        }
+    }
+    
+    private void ApplyImpulse(Vector2 impulse)
+    {
+        foreach (var p in _particles)
+        {
+            p.ApplyImpulse(impulse);
         }
     }
 
