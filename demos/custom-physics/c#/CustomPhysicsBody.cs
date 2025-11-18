@@ -11,17 +11,16 @@ public partial class CustomPhysicsBody : CharacterBody2D, MyPhysicsObject
 	public static readonly Vector2 Gravity = Vector2.Down * 980;
 	public static readonly List<Vector2> ConstantForces = [Gravity];
 
-	public List<Vector2> Forces = new();
-
 	[Export] public float Bouncyness = 0.6f;
 	[Export] public float Mass = 1.0f;
-
+	
+	public List<Vector2> Forces = new();
 	public List<Vector2> Impulses = new();
-
 	public Vector2 LastPos;
+	
 	public PhysicsManagerAutoload PhysicsManager;
 	
-	public Vector2 Center
+	public virtual Vector2 Center
 	{
 		get { return GlobalPosition; }
 	}
