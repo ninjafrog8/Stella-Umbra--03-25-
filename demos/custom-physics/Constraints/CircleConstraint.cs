@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-public partial class CircleConstraint : AbstractConstraint
+public partial class CircleConstraint : AbstractConstraint, MyPhysicsObject
 {
 
     [Export] public float Radius = 60;
@@ -55,10 +55,9 @@ public partial class CircleConstraint : AbstractConstraint
         _desiredArea = PhysicsUtil.AreaOfPolygon(points);
 
         PhysicsManager.PhysicsConstraintProcess += ConstraintProcess;
-        PhysicsManager.PhysicsObjectProcess += ObjectProcess;
+        // PhysicsManager.PhysicsObjectProcess += ObjectProcess;
 
         // Vector2 largestPoint = ; idk what this is for but its not being used
-        
         
         _polygon.UV = points.ToArray();
     }
@@ -73,23 +72,7 @@ public partial class CircleConstraint : AbstractConstraint
         Dilation((float)delta);
     }
 
-    private void ObjectProcess(float _delta)
-    {
-        Vector2 target = GetGlobalMousePosition();
-        Vector2 avgPos = GetCenter();
-        Vector2 dir = avgPos.DirectionTo(target);
-        
-        if (Input.IsMouseButtonPressed(MouseButton.Left))
-        {
 
-            ApplyForce(dir * 2000);
-        }
-        
-        if (Input.IsActionJustPressed("jump")) 
-        {
-            ApplyImpulse(dir * 50);
-        }
-    }
 
     private void Dilation(float delta)
     {
@@ -121,7 +104,7 @@ public partial class CircleConstraint : AbstractConstraint
         return index % _particles.Count;
     }
 
-    private void ApplyForce(Vector2 force)
+    public void ApplyForce(Vector2 force)
     {
         foreach (var p in _particles)
         {
@@ -129,7 +112,7 @@ public partial class CircleConstraint : AbstractConstraint
         }
     }
     
-    private void ApplyImpulse(Vector2 impulse)
+    public void ApplyImpulse(Vector2 impulse)
     {
         foreach (var p in _particles)
         {
@@ -142,13 +125,13 @@ public partial class CircleConstraint : AbstractConstraint
         return PhysicsUtil.NodePositions(_particles);
     }
 
-    private Vector2 GetCenter()
+    public Vector2 Center
     {
-        // Vector2[] original = GetPoints();
-        // Vector2?[] nullableArray = original.Select(v => (Vector2?)v).ToArray();
+        get
+        {
+            List<Vector2> original = GetPoints();
 
-        List<Vector2> original = GetPoints();
-        
-        return UtilV.AverageV(original);
+            return UtilV.AverageV(original);
+        }
     }
 }

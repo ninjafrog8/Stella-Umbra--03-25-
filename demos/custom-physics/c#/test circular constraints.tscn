@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://s1oyvbiwqbmj"]
+[gd_scene load_steps=8 format=3 uid="uid://s1oyvbiwqbmj"]
 
 [ext_resource type="Script" uid="uid://edegdffbv1d1" path="res://demos/custom-physics/c#/CustomPhysicsBody.cs" id="1_fxl3t"]
 [ext_resource type="Script" uid="uid://lb03p5b8pj3p" path="res://demos/custom-physics/Constraints/DistanceConstraint.cs" id="2_0kf4b"]
 [ext_resource type="Script" uid="uid://dq27g8hyqwpjf" path="res://demos/custom-physics/Constraints/CircleConstraint.cs" id="3_idgb0"]
+[ext_resource type="Script" uid="uid://dbmbyet1sofut" path="res://demos/custom-physics/c#/Components/MouseControlledComponent.cs" id="4_0kf4b"]
 [ext_resource type="Texture2D" uid="uid://ced72jjlbdxbo" path="res://assets/art/icon.svg" id="4_jg5t5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsum1"]
@@ -67,6 +68,9 @@ script = ExtResource("3_idgb0")
 _polygon = NodePath("../Polygon2D")
 ChildParticle = NodePath("../Ball1")
 ChildConstraint = NodePath("../DistanceConstraint")
+
+[node name="Node" type="Node" parent="CS/CircleConstraint"]
+script = ExtResource("4_0kf4b")
 
 [node name="Polygon2D" type="Polygon2D" parent="CS"]
 color = Color(0, 0.386787, 0.623993, 1)

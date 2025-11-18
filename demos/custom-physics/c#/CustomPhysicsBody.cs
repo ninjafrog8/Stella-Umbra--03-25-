@@ -6,7 +6,7 @@ using System.Numerics;
 using Vector2 = Godot.Vector2;
 
 [GlobalClass]
-public partial class CustomPhysicsBody : CharacterBody2D
+public partial class CustomPhysicsBody : CharacterBody2D, MyPhysicsObject
 {
 	public static readonly Vector2 Gravity = Vector2.Down * 980;
 	public static readonly List<Vector2> ConstantForces = [Gravity];
@@ -21,6 +21,11 @@ public partial class CustomPhysicsBody : CharacterBody2D
 
 	public Vector2 LastPos;
 	public PhysicsManagerAutoload PhysicsManager;
+	
+	public Vector2 Center
+	{
+		get { return GlobalPosition; }
+	}
 
 	public override void _Ready()
 	{
