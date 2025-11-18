@@ -16,8 +16,7 @@ public partial class CustomPhysicsBody : CharacterBody2D, MyPhysicsObject
 	[Export] public float Bouncyness = 0.6f;
 	[Export] public float Mass = 1.0f;
 
-	// rename this to impulse forces?
-	public List<Vector2> ConstraintAdjustments = new();
+	public List<Vector2> Impulses = new();
 
 	public Vector2 LastPos;
 	public PhysicsManagerAutoload PhysicsManager;
@@ -53,8 +52,8 @@ public partial class CustomPhysicsBody : CharacterBody2D, MyPhysicsObject
 		return f;
 	}
 
-	public void MouseImpulse(float magnitude = 5f) =>
-		ApplyImpulse(GlobalPosition.DirectionTo(GetGlobalMousePosition()) * magnitude);
+	// public void MouseImpulse(float magnitude = 5f) =>
+	// 	ApplyImpulse(GlobalPosition.DirectionTo(GetGlobalMousePosition()) * magnitude);
 
 	public virtual void Process(float deltaTime)
 	{
@@ -135,8 +134,8 @@ public partial class CustomPhysicsBody : CharacterBody2D, MyPhysicsObject
 
 	public void PhysicsConstraintStep(float _DeltaTime)
 	{
-		var adjust = UtilV.AverageV(ConstraintAdjustments);
-		ConstraintAdjustments.Clear();
+		var adjust = UtilV.AverageV(Impulses);
+		Impulses.Clear();
 
 		Vector2 relativePos = adjust;
 
@@ -147,7 +146,7 @@ public partial class CustomPhysicsBody : CharacterBody2D, MyPhysicsObject
 		Forces.Add(force);
 
 	public void ApplyImpulse(Vector2 force) => 
-		ConstraintAdjustments.Add(force);
+		Impulses.Add(force);
 
 	public void OverrideVelocity(Vector2 velocity, float deltaTime) =>
 		OverrideDisplacement(velocity * deltaTime);
