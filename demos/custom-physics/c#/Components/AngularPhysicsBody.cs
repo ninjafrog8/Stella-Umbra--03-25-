@@ -19,8 +19,8 @@ public partial class AngularPhysicsBody : CustomPhysicsBody
 
 	public Angle Rotation
 	{ //note that this may be slightly more complex as the center of mass is not necessarily the origin
-		get {}
-		set {}
+		get => GlobalRotationDegrees;
+		set => GlobalRotationDegrees = (float)value;
 	}
 	
 	public List<Angle> AngularForces = new();
@@ -61,12 +61,12 @@ public partial class AngularPhysicsBody : CustomPhysicsBody
 			new Angle(a.value - b.value);
 
 		public override string ToString() => $"{value}°";
-	}
-
+		
+		
 		//todo include stuff like wrapping, overloads, etc
 	}
-	
+		
 	//maybe move to physicsutl
-	public record struct OffsetForce(Vector2 Offset, Vector2 Force);
-
+	public readonly struct OffsetForce(Vector2 Offset, Vector2 Force);
 }
+

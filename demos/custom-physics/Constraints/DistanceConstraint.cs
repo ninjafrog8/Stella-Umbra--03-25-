@@ -27,8 +27,9 @@ public partial class DistanceConstraint : Node2D
 		_line = GetNodeOrNull<Line2D>("Line2D");
 
 		// Get the singleton instance of the PhysicsManager
-		_physicsManager = GetNode<PhysicsManagerAutoload>("/root/PhysicsManagerAutoload");
-
+		// _physicsManager = GetNode<PhysicsManagerAutoload>("/root/PhysicsManagerAutoload");
+		_physicsManager = PhysicsUtil.GetPhysicsManager(this);
+		
 		if (On)
 		{
 			// Ensure both bodies are assigned in the editor

@@ -3,19 +3,17 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-public abstract partial class AbstractConstraint : Node2D
+public abstract partial class AbstractConstraint : PhysicsObject
 {
 	
 	protected List<CustomPhysicsBody> _particles = new();
-	
-	public PhysicsManagerAutoload PhysicsManager;
 	
 	[Export] public CustomPhysicsBody ChildParticle;
 	[Export] public DistanceConstraint ChildConstraint;
 
 	public override void _Ready()
 	{
-		PhysicsManager = PhysicsUtil.GetPhysicsManager(this);
+		base._Ready();
 		
 		ConstraintInit();
 		

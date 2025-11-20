@@ -6,7 +6,7 @@ using System.Numerics;
 using Vector2 = Godot.Vector2;
 
 [GlobalClass]
-public partial class CustomPhysicsBody : CharacterBody2D, MyPhysicsObject
+public partial class CustomPhysicsBody : PhysicsObject
 {
 	public static readonly Vector2 Gravity = Vector2.Down * 980;
 	public static readonly List<Vector2> ConstantForces = [Gravity];
@@ -17,27 +17,16 @@ public partial class CustomPhysicsBody : CharacterBody2D, MyPhysicsObject
 	public List<Vector2> Forces = new();
 	public List<Vector2> Impulses = new();
 	public Vector2 LastPos;
-	
-	public PhysicsManagerAutoload PhysicsManager;
-	
-	public virtual Vector2 Center
+
+	public override Vector2 Center
 	{
 		get { return GlobalPosition; }
 	}
 
 	public override void _Ready()
 	{
-		PhysicsManager = PhysicsUtil.GetPhysicsManager(this);
-		PhysicsManager.PhysicsObjectProcess += Process;
-		PhysicsManager.EnforceConstraintProcess += PhysicsConstraintStep;
-
+		base._Ready();
 		LastPos = GlobalPosition;
-	}
-
-	public override void _ExitTree()
-	{
-		PhysicsManager.PhysicsObjectProcess -= Process;
-		PhysicsManager.EnforceConstraintProcess -= PhysicsConstraintStep;
 	}
 
 	public Vector2 PopAcceleration()
@@ -54,7 +43,7 @@ public partial class CustomPhysicsBody : CharacterBody2D, MyPhysicsObject
 	// public void MouseImpulse(float magnitude = 5f) =>
 	// 	ApplyImpulse(GlobalPosition.DirectionTo(GetGlobalMousePosition()) * magnitude);
 
-	public virtual void Process(float deltaTime)
+	public override void ObjectProcess(float deltaTime)
 	{
 		ConcisePhysicsStep(deltaTime, PopAcceleration());
 	}
@@ -131,7 +120,7 @@ public partial class CustomPhysicsBody : CharacterBody2D, MyPhysicsObject
 		CollisionResponse(col, movement);
 	}
 
-	public void PhysicsConstraintStep(float _DeltaTime)
+	public override void ApplyConstraintProcess(float _DeltaTime)
 	{
 		var adjust = UtilV.AverageV(Impulses);
 		Impulses.Clear();
@@ -141,10 +130,10 @@ public partial class CustomPhysicsBody : CharacterBody2D, MyPhysicsObject
 		GlobalPosition += relativePos;
 	}
 
-	public void ApplyForce(Vector2 force) => 
+	public override void ApplyForce(Vector2 force) => 
 		Forces.Add(force);
 
-	public void ApplyImpulse(Vector2 force) => 
+	public override void ApplyImpulse(Vector2 force) => 
 		Impulses.Add(force);
 
 	public void OverrideVelocity(Vector2 velocity, float deltaTime) =>

@@ -2,30 +2,19 @@ using Godot;
 using System;
 
 
-public interface MyPhysicsObject
-{
-	void ApplyForce(Vector2 force);
-	void ApplyImpulse(Vector2 impulse);
-
-	/// <summary>
-	/// Return the center of the phyiscs object
-	/// </summary>
-	/// <returns></returns>
-	Vector2 Center { get; }
-}
 
 public partial class MouseControlledComponent : Node
 {
-	PhysicsManagerAutoload PhysicsManager;
+	PhysicsManagerAutoload _physicsManager;
 
-	private MyPhysicsObject _parent;
+	private IPhysicsObject _parent;
 	
 	public override void _Ready()
 	{
-		PhysicsManager = PhysicsUtil.GetPhysicsManager(this);
-		PhysicsManager.PhysicsObjectProcess += ObjectProcess;
+		_physicsManager = PhysicsUtil.GetPhysicsManager(this);
+		_physicsManager.PhysicsObjectProcess += ObjectProcess;
 		
-		_parent = GetParent<MyPhysicsObject>();
+		_parent = GetParent<IPhysicsObject>();
 	}
 
 	private void ObjectProcess(float _delta)

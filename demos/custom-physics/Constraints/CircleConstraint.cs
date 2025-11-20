@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-public partial class CircleConstraint : AbstractConstraint, MyPhysicsObject
+public partial class CircleConstraint : AbstractConstraint
 {
 
     [Export] public float Radius = 60;
@@ -17,7 +17,6 @@ public partial class CircleConstraint : AbstractConstraint, MyPhysicsObject
 
     public override void ConstraintInit()
     {
-        // _polygon = GetParent().GetNode<Polygon2D>("Polygon2D");
 
         Vector2 start = Vector2.Up.Rotated(Mathf.DegToRad(StartDg)) * Radius;
 
@@ -33,7 +32,7 @@ public partial class CircleConstraint : AbstractConstraint, MyPhysicsObject
         float particleDistance = _particles[1].GlobalPosition.DistanceTo(_particles[2].GlobalPosition);
 
         
-        Callable AddChildToTree = Callable.From((Node constraint) => GetTree().Root.AddChild(constraint));
+        Callable addChildToTree = Callable.From((Node constraint) => GetTree().Root.AddChild(constraint));
         for (int i = 0; i < PointCount; i++)
         {
             var b1 = _particles[(i - 1 + PointCount) % PointCount];
@@ -46,16 +45,13 @@ public partial class CircleConstraint : AbstractConstraint, MyPhysicsObject
             constraint.ConstraintLength = particleDistance;
 
 
-            AddChildToTree.CallDeferred(constraint);
+            addChildToTree.CallDeferred(constraint);
             
             // GetTree().Root.CallDeferred("add_child", constraint);
         }
 
         var points = GetPoints();
         _desiredArea = PhysicsUtil.AreaOfPolygon(points);
-
-        PhysicsManager.PhysicsConstraintProcess += ConstraintProcess;
-        // PhysicsManager.PhysicsObjectProcess += ObjectProcess;
 
         // Vector2 largestPoint = ; idk what this is for but its not being used
         
@@ -67,7 +63,7 @@ public partial class CircleConstraint : AbstractConstraint, MyPhysicsObject
         _polygon.Polygon = GetPoints().ToArray();
     }
 
-    private void ConstraintProcess(float delta)
+    public override void ConstraintProcess(float delta)
     {
         Dilation((float)delta);
     }
@@ -104,7 +100,7 @@ public partial class CircleConstraint : AbstractConstraint, MyPhysicsObject
         return index % _particles.Count;
     }
 
-    public void ApplyForce(Vector2 force)
+    public override void ApplyForce(Vector2 force)
     {
         foreach (var p in _particles)
         {
@@ -112,7 +108,7 @@ public partial class CircleConstraint : AbstractConstraint, MyPhysicsObject
         }
     }
     
-    public void ApplyImpulse(Vector2 impulse)
+    public override void ApplyImpulse(Vector2 impulse)
     {
         foreach (var p in _particles)
         {
@@ -125,7 +121,7 @@ public partial class CircleConstraint : AbstractConstraint, MyPhysicsObject
         return PhysicsUtil.NodePositions(_particles);
     }
 
-    public Vector2 Center
+    public override Vector2 Center
     {
         get
         {
