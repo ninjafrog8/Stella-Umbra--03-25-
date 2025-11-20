@@ -27,26 +27,46 @@ public partial class AngularPhysicsBody : CustomPhysicsBody
 	public List<Angle> AngularImpulses = new();
 	public Vector2 LastAngle;
 	
-	
-	/// <summary>
-	/// angle in degrees
-	/// </summary>
-	public record Angle(float angleDegrees)
-	{
-		// maybe move to physicsutil or general util
-		//include stuff like wrapping, overloads, etc
-	}
-	
-	//maybe move to physicsutl
-	public record struct OffsetForce(Vector2 Offset, Vector2 Force );
-
-
-	public void ApplyRotationalForce(Angle angle) {}
-	public void ApplyRotationalImpulse(Angle angle) {}
+	public void ApplyAngularForce(Angle angle) =>
+		AngularForces.Add(angle);
+	public void ApplyAngularImpulse(Angle angle) =>
+		AngularImpulses.Add(angle);
 	
 	//this should decompose the offset force into the linear force and the rotation based on its center of mass
 	public void ApplyOffsetForce(OffsetForce offsetForce) {}  
 	public void ApplyOffsetImpulse(OffsetForce offsetForce) {}
 	
 	//todo update collision response to use offset force 
+	
+	/// <summary>
+	/// angle in degrees
+	/// </summary>
+	public readonly struct Angle
+	{
+		// maybe move to physicsutil or general util
+		private readonly float value;
+
+		public Angle(float angleDegrees)
+		{
+			value = angleDegrees % 360.0f;
+		}
+		public static implicit operator Angle(float value) => new Angle(value);
+
+		public static explicit operator float(Angle angle) => angle.value;
+		
+		public static Angle operator +(Angle a, Angle b) =>
+			new Angle(a.value + b.value);
+
+		public static Angle operator -(Angle a, Angle b) =>
+			new Angle(a.value - b.value);
+
+		public override string ToString() => $"{value}°";
+	}
+
+		//todo include stuff like wrapping, overloads, etc
+	}
+	
+	//maybe move to physicsutl
+	public record struct OffsetForce(Vector2 Offset, Vector2 Force);
+
 }
