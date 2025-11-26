@@ -45,10 +45,10 @@ public partial class CustomPhysicsBody : PhysicsObject
 
 	public override void ObjectProcess(float deltaTime)
 	{
-		ConcisePhysicsStep(deltaTime, PopAcceleration());
+		ConcisePhysicsStep(deltaTime, PopAcceleration()); //todo simplify some things (too many methods)
 	}
 
-	public void PhysicsStep(float deltaTime, Vector2 acceleration)
+	public void PhysicsStepDepricated(float deltaTime, Vector2 acceleration)
 	{
 		Vector2 startPos = this.GlobalPosition;
 
@@ -110,9 +110,7 @@ public partial class CustomPhysicsBody : PhysicsObject
 	{
 		// x_t+1 = 2x_t - x_t-1 + a_t
 		// new_pos = 2x current_pos - 1x last_pos + acceleration
-
-		Vector2 velocity = (GlobalPosition - LastPos) / deltaTime;
-
+		
 		Vector2 movement = GlobalPosition - LastPos + acceleration * deltaTime * deltaTime;
 		LastPos = GlobalPosition;
 

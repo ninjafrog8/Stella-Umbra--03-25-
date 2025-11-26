@@ -17,7 +17,7 @@ public partial class AngularPhysicsBody : CustomPhysicsBody
 		get { return GlobalPosition + CentreOfMass;  }
 	}
 
-	public Angle Rotation
+	public Angle CentreRotation
 	{ //note that this may be slightly more complex as the center of mass is not necessarily the origin
 		get => GlobalRotationDegrees;
 		set => GlobalRotationDegrees = (float)value;
@@ -70,3 +70,24 @@ public partial class AngularPhysicsBody : CustomPhysicsBody
 	public readonly struct OffsetForce(Vector2 Offset, Vector2 Force);
 }
 
+
+public partial class AngularPhysicsBody
+{
+
+	public KinematicCollision2D Rotate(Angle rotation)
+	{
+		
+	}
+	public override void ObjectProcess(float deltaTime)
+	{
+		base.ObjectProcess(deltaTime);
+		
+		// x_t+1 = 2x_t - x_t-1 + a_t
+		// new_pos = 2x current_pos - 1x last_pos + acceleration
+		
+		Vector2 movement = GlobalPosition - LastPos + acceleration * deltaTime * deltaTime;
+		LastPos = GlobalPosition;
+
+		KinematicCollision2D col = Move(movement);
+	}
+}
