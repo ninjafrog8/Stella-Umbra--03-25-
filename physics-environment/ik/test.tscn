@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://dnec72qwju652"]
 
-[ext_resource type="Script" uid="uid://i11yme5vk8h6" path="res://demos/ik/ik_chain.gd" id="1_pw7kh"]
-[ext_resource type="Script" uid="uid://bd3quxp4wsavx" path="res://demos/ik/ik_point.gd" id="2_8qbf2"]
+[ext_resource type="Script" uid="uid://i11yme5vk8h6" path="res://physics-environment/ik/ik_chain.gd" id="1_pw7kh"]
+[ext_resource type="Script" uid="uid://bd3quxp4wsavx" path="res://physics-environment/ik/ik_point.gd" id="2_8qbf2"]
 
 [node name="Test" type="Node2D"]
 

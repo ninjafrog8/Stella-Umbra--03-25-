@@ -13,14 +13,14 @@ config_version=5
 config/name="Stella Umbra (03-25)"
 config/version="0.0"
 run/main_scene="uid://dvy68ps1xvkdu"
-config/features=PackedStringArray("4.5", "C#", "Forward Plus")
+config/features=PackedStringArray("4.4", "C#", "Forward Plus")
 
 [autoload]
 
 Signals="*res://global/autoload scripts/signals.gd"
 PlayerState="*res://global/autoload scripts/player_state.gd"
-PhysicsManager="*res://demos/custom-physics/globals/physics_manager_autoload.gd"
-PhysicsManagerAutoload="*res://demos/custom-physics/c#/globals/PhysicsManagerAutoload.cs"
+PhysicsManager="*res://physics-environment/custom-physics/globals/physics_manager_autoload.gd"
+PhysicsManagerAutoload="*res://physics-environment/custom-physics/c#/globals/PhysicsManagerAutoload.cs"
 
 [debug]
 

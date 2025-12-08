@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://dvy68ps1xvkdu"]
 
-[ext_resource type="Script" uid="uid://ba3imnht3m8ua" path="res://demos/custom-physics/custom_physics.gd" id="3_6tri8"]
-[ext_resource type="Script" uid="uid://bjlgcfyviqhiq" path="res://demos/falling sand/c#/FallingSand.cs" id="4_fny0m"]
+[ext_resource type="Script" uid="uid://ba3imnht3m8ua" path="res://physics-environment/custom-physics/custom_physics.gd" id="3_6tri8"]
+[ext_resource type="Script" uid="uid://bjlgcfyviqhiq" path="res://physics-environment/falling sand/c#/FallingSand.cs" id="4_fny0m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_okpq2"]
 size = Vector2(600, 20)

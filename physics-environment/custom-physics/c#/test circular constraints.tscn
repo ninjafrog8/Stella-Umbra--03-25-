@@ -1,9 +1,9 @@
 [gd_scene load_steps=8 format=3 uid="uid://s1oyvbiwqbmj"]
 
-[ext_resource type="Script" uid="uid://edegdffbv1d1" path="res://demos/custom-physics/c#/CustomPhysicsBody.cs" id="1_fxl3t"]
-[ext_resource type="Script" uid="uid://lb03p5b8pj3p" path="res://demos/custom-physics/Constraints/DistanceConstraint.cs" id="2_0kf4b"]
-[ext_resource type="Script" uid="uid://dq27g8hyqwpjf" path="res://demos/custom-physics/Constraints/CircleConstraint.cs" id="3_idgb0"]
-[ext_resource type="Script" uid="uid://dbmbyet1sofut" path="res://demos/custom-physics/c#/Components/MouseControlledComponent.cs" id="4_0kf4b"]
+[ext_resource type="Script" uid="uid://edegdffbv1d1" path="res://physics-environment/custom-physics/c#/CustomPhysicsBody.cs" id="1_fxl3t"]
+[ext_resource type="Script" uid="uid://lb03p5b8pj3p" path="res://physics-environment/custom-physics/Constraints/DistanceConstraint.cs" id="2_0kf4b"]
+[ext_resource type="Script" uid="uid://dq27g8hyqwpjf" path="res://physics-environment/custom-physics/Constraints/CircleConstraint.cs" id="3_idgb0"]
+[ext_resource type="Script" uid="uid://c2tog4ajutdap" path="res://physics-environment/custom-physics/c#/Components/MouseControlledComponent.cs" id="4_0kf4b"]
 [ext_resource type="Texture2D" uid="uid://ced72jjlbdxbo" path="res://assets/art/icon.svg" id="4_jg5t5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsum1"]
