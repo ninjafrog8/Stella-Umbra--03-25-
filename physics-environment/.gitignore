@@ -1,0 +1,16 @@
+*.uid
+*.import
+*.cache
+/.godot/mono/temp
+*.md5
+*.cfg
+/.godot/editor
+*.scn
+/.godot/exported
+*.ctex
+*.image
+/.godot/imported
+*.bin
+/.godot/mono/metadata
+*.xml
+*.1

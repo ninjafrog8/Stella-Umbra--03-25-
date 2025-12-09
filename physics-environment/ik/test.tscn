@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3 uid="uid://dnec72qwju652"]
+
+[ext_resource type="Script" uid="uid://i11yme5vk8h6" path="res://physics-environment/ik/ik_chain.gd" id="1_pw7kh"]
+[ext_resource type="Script" uid="uid://bd3quxp4wsavx" path="res://physics-environment/ik/ik_point.gd" id="2_8qbf2"]
+
+[node name="Test" type="Node2D"]
+
+[node name="Chain" type="Node2D" parent="." node_paths=PackedStringArray("point", "line")]
+position = Vector2(214, 118)
+script = ExtResource("1_pw7kh")
+point = NodePath("IKPoint")
+lengths = Array[float]([50.0, 50.0, 50.0, 50.0])
+line = NodePath("../Line2D")
+
+[node name="IKPoint" type="Node2D" parent="Chain"]
+script = ExtResource("2_8qbf2")
+debug_color = Color(0.133333, 0.521569, 1, 0.396078)
+
+[node name="Root" type="Node2D" parent="Chain"]
+script = ExtResource("2_8qbf2")
+debug_color = Color(1.2514e-06, 0.543357, 0.209017, 1)
+metadata/_custom_type_script = "uid://bd3quxp4wsavx"
+
+[node name="End Effector" type="Node2D" parent="Chain"]
+script = ExtResource("2_8qbf2")
+debug_color = Color(0.839216, 0, 0.243137, 0.501961)
+metadata/_custom_type_script = "uid://bd3quxp4wsavx"
+
+[node name="Line2D" type="Line2D" parent="."]
+width = 2.0
+begin_cap_mode = 2
+end_cap_mode = 2
